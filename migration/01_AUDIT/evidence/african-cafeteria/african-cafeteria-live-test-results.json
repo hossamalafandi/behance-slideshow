@@ -67,27 +67,27 @@
     {
       "name": "jsDelivr: material-clay.jpg resolves",
       "passed": true,
-      "detail": "{\"name\":\"material-clay.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":64082}"
+      "detail": "{\"name\":\"material-clay.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":60803}"
     },
     {
       "name": "jsDelivr: material-wood.jpg resolves",
       "passed": true,
-      "detail": "{\"name\":\"material-wood.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":71107}"
+      "detail": "{\"name\":\"material-wood.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":126406}"
     },
     {
       "name": "jsDelivr: material-brick.jpg resolves",
       "passed": true,
-      "detail": "{\"name\":\"material-brick.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":105148}"
+      "detail": "{\"name\":\"material-brick.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":178032}"
     },
     {
       "name": "jsDelivr: material-straw.jpg resolves",
       "passed": true,
-      "detail": "{\"name\":\"material-straw.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":65787}"
+      "detail": "{\"name\":\"material-straw.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":136082}"
     },
     {
       "name": "jsDelivr: material-plants.jpg resolves",
       "passed": true,
-      "detail": "{\"name\":\"material-plants.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":78764}"
+      "detail": "{\"name\":\"material-plants.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":44874}"
     },
     {
       "name": "route: ?page=african-cafeteria returns the standalone page",
@@ -245,7 +245,7 @@
       "detail": "grid"
     },
     {
-      "name": "desktop 987x3980: five material crops use the production project images",
+      "name": "desktop 987x3980: five material photographs use the production material images",
       "passed": true,
       "detail": "https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/african-cafeteria/material-clay.jpg, https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/african-cafeteria/material-wood.jpg, https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/african-cafeteria/material-brick.jpg, https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/african-cafeteria/material-straw.jpg, https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/african-cafeteria/material-plants.jpg"
     },
@@ -370,7 +370,7 @@
       "detail": "flex"
     },
     {
-      "name": "phone 390x3980: five material crops use the production project images",
+      "name": "phone 390x3980: five material photographs use the production material images",
       "passed": true,
       "detail": "https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/african-cafeteria/material-clay.jpg, https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/african-cafeteria/material-wood.jpg, https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/african-cafeteria/material-brick.jpg, https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/african-cafeteria/material-straw.jpg, https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/african-cafeteria/material-plants.jpg"
     },
