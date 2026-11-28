@@ -68,7 +68,7 @@ function staticChecks() {
     attr(tag, 'loading') === 'lazy');
   const tools = images.filter(tag => / Logo$/.test(attr(tag, 'alt')));
   const materialImages = data.MATERIALS.map(material =>
-    data.PRODUCTION_ASSET_BASE + material.file + '.jpg');
+    data.PRODUCTION_ASSET_BASE + material.file + '.jpg?v=2');
 
   check('page title is exact',
     production.includes('<title>' + data.PAGE_TITLE + '</title>'));
@@ -299,7 +299,7 @@ async function runViewport(browser, base, label, width) {
     check(label + ': five material photographs use the local material images',
       state.materialImgs.length === 5 &&
         state.materialImgs.every((src, index) =>
-          src.includes(data.PREVIEW_ASSET_BASE + data.MATERIALS[index].file + '.jpg')),
+          src.includes(data.PREVIEW_ASSET_BASE + data.MATERIALS[index].file + '.jpg?v=2')),
       state.materialImgs.join(', '));
     check(label + ': all eight renders use the right Imgur source',
       state.slides.length === 8 &&

@@ -89,10 +89,11 @@ function introMarkup() {
 }
 
 function materialsMarkup(assetBase) {
+  const MATERIAL_VERSION = '2';
   const cards = data.MATERIALS.map((material, index) => [
     '      <article class="material material--' + material.key + ' reveal">',
     '        <div class="swatch">',
-    '          <img src="' + assetBase + material.file + '.jpg" alt="' +
+    '          <img src="' + assetBase + material.file + '.jpg?v=' + MATERIAL_VERSION + '" alt="' +
       escapeHtml(material.alt) + '" loading="eager" decoding="async">',
     '          <span>' + pad2(index + 1) + '</span>',
     '        </div>',

@@ -328,7 +328,7 @@ async function runViewport(browser, label, width) {
     check(label + ': five material photographs use the production material images',
       state.materialImgs.length === 5 &&
         state.materialImgs.every((src, index) =>
-          src === data.PRODUCTION_ASSET_BASE + data.MATERIALS[index].file + '.jpg'),
+          src === data.PRODUCTION_ASSET_BASE + data.MATERIALS[index].file + '.jpg?v=2'),
       state.materialImgs.join(', '));
     check(label + ': all eight renders use the right Imgur source',
       state.slides.length === 8 &&

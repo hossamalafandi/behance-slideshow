@@ -1,7 +1,7 @@
 # African Cafeteria — standalone Behance embed
 
 Status: **ready for manual copy/paste. Nothing has been published or replaced.**
-Built 2026-11-28 and deployed as version 31 under the existing deployment ID.
+Built 2026-11-28 and deployed as version 32 under the existing deployment ID.
 This page is independent of the 48 slideshow embeds, the 38 TOOLS USED strips,
 and the other standalone project pages.
 
@@ -11,7 +11,7 @@ Paste this whole block into the African Cafeteria Behance project as one embed.
 
 ```html
 <iframe
-  src="https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec?page=african-cafeteria"
+  src="https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec?page=african-cafeteria&amp;v=32"
   width="100%"
   height="3980"
   style="border:0;overflow:hidden"
@@ -21,7 +21,8 @@ Paste this whole block into the African Cafeteria Behance project as one embed.
 </iframe>
 ```
 
-Keep `width="100%"` and `height="3980"`.
+Keep `width="100%"` and `height="3980"`. Keep the `v=32` parameter — it
+forces browsers and Behance to load the updated page instead of a cached copy.
 
 ## What is on the page
 
@@ -95,7 +96,7 @@ at the page end.
 
 The page uses the existing standalone Apps Script deployment under the same
 deployment ID, with the new `?page=african-cafeteria` route. It is live as
-version 31:
+version 32:
 
 ```
 https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec?page=african-cafeteria
@@ -140,7 +141,7 @@ frames, and the board and render viewers. Result: **86/86**.
 
 - **Remove the embed only:** delete the iframe block from the Behance project.
 - **Revert the page:** revert the African Cafeteria commit and deploy the
-  previous Apps Script version (version 30) under the same deployment ID. The
+  previous Apps Script version (version 31) under the same deployment ID. The
   other project-page routes, 48 `?slide=`, and 38 `?tools=` routes are
   unaffected.
 - **Keep the other pages:** do not replace or edit the existing embeds.

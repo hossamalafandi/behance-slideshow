@@ -15,7 +15,7 @@
   "checks": 75,
   "passed": 75,
   "failed": 0,
-  "blockedImgurRequests": 31,
+  "blockedImgurRequests": 32,
   "failures": [],
   "results": [
     {
@@ -196,7 +196,7 @@
     {
       "name": "desktop 987x3980: five material photographs use the local material images",
       "passed": true,
-      "detail": "http://127.0.0.1:57271/assets/african-cafeteria/material-clay.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-wood.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-brick.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-straw.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-plants.jpg"
+      "detail": "http://127.0.0.1:49897/assets/african-cafeteria/material-clay.jpg?v=2, http://127.0.0.1:49897/assets/african-cafeteria/material-wood.jpg?v=2, http://127.0.0.1:49897/assets/african-cafeteria/material-brick.jpg?v=2, http://127.0.0.1:49897/assets/african-cafeteria/material-straw.jpg?v=2, http://127.0.0.1:49897/assets/african-cafeteria/material-plants.jpg?v=2"
     },
     {
       "name": "desktop 987x3980: all eight renders use the right Imgur source",
@@ -316,7 +316,7 @@
     {
       "name": "phone 390x3980: five material photographs use the local material images",
       "passed": true,
-      "detail": "http://127.0.0.1:57271/assets/african-cafeteria/material-clay.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-wood.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-brick.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-straw.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-plants.jpg"
+      "detail": "http://127.0.0.1:49897/assets/african-cafeteria/material-clay.jpg?v=2, http://127.0.0.1:49897/assets/african-cafeteria/material-wood.jpg?v=2, http://127.0.0.1:49897/assets/african-cafeteria/material-brick.jpg?v=2, http://127.0.0.1:49897/assets/african-cafeteria/material-straw.jpg?v=2, http://127.0.0.1:49897/assets/african-cafeteria/material-plants.jpg?v=2"
     },
     {
       "name": "phone 390x3980: all eight renders use the right Imgur source",
