@@ -1,7 +1,7 @@
 # African Cafeteria — standalone Behance embed
 
 Status: **ready for manual copy/paste. Nothing has been published or replaced.**
-Built 2026-11-28 and deployed as version 30 under the existing deployment ID.
+Built 2026-11-28 and deployed as version 31 under the existing deployment ID.
 This page is independent of the 48 slideshow embeds, the 38 TOOLS USED strips,
 and the other standalone project pages.
 
@@ -29,7 +29,7 @@ Keep `width="100%"` and `height="3980"`.
 |---|---|
 | Hero | Original Google Sites ceiling render, `ACADEMIC PROJECT`, `African Cafeteria`, `5TH YEAR, FIRST SEMESTER`, `- 2024 -`, and a Tea House stamp |
 | Concept | The original three-paragraph project description, split into Proposal / Materiality / Atmosphere, with the original social-and-cultural-hub line as a pull quote |
-| Material palette | Clay, wood, brick, straw and plants, each with a real crop from the project's own renders and a short descriptor from the research |
+| Material palette | Clay, wood, brick, straw and plants, each with a real material photograph sourced from Pexels and a short descriptor from the research |
 | Presentation boards | The two original boards, side by side on desktop and stacked on phones |
 | Renders | The eight original interior renders in the original order |
 | Tools used | 3ds Max, AutoCAD, Corona, Photoshop |
@@ -44,11 +44,10 @@ ochre, rust, clay and moss, a Fraunces serif display face, mono technical
 labels, a triangular textile motif, and a Tea House stamp taken from the
 project's own boards.
 
-- The material palette is a tactile row of five real project crops. On phones it
-  becomes a horizontal swipe rail so it does not consume a full column of
-  height. The five crops come from the project's own renders — clay pottery,
-  the live-edge timber table, the brick arches, the thatch/woven pendant, and
-  the cactus garden.
+- The material palette is a tactile row of five real material photographs from
+  Pexels. On phones it becomes a horizontal swipe rail so it does not consume a
+  full column of height. The five images are terracotta bowls, natural wood
+  grain, a weathered red brick wall, a thatched roof, and a prickly pear cactus.
 - Each presentation board opens an in-page full-screen viewer with zoom
   (buttons, wheel, pinch), drag-to-pan, double-click reset, and previous/next
   plate controls. The viewer uses the 2048 px board file on desktop and the
@@ -63,10 +62,13 @@ project's own boards.
 - The **eight renders** keep their exact Imgur IDs and order:
   `mqO7Tux`, `5yiTXg8`, `JqSmE5t`, `dOOMI2U`, `vXf69lo`, `9ihs7gg`,
   `GWAWab9`, `ZrLYu6n`.
-- The **hero image**, the **two presentation boards** and the **five material
-  crops** are copied from Google Sites or cropped from the project's own
-  renders because Google Sites blocks cross-site hotlinking. Thirteen optimized
-  derivatives live under `assets/african-cafeteria/`:
+- The **hero image** and the **two presentation boards** are copied from Google
+  Sites because Google Sites blocks cross-site hotlinking.
+- The **five material photographs** are sourced from Pexels under the Pexels
+  License (free to use, no attribution required): photo IDs `34004102`
+  (clay), `36081877` (wood), `11030938` (brick), `10900771` (straw) and
+  `923548` (plants). They are cropped to 720×560 for the palette.
+- Thirteen optimized derivatives live under `assets/african-cafeteria/`:
   - `hero-1920.jpg`, `hero-768.jpg`
   - `board-1-2048.jpg`, `board-1-1280.jpg`, `board-1-768.jpg`
   - `board-2-2048.jpg`, `board-2-1280.jpg`, `board-2-768.jpg`
@@ -93,7 +95,7 @@ at the page end.
 
 The page uses the existing standalone Apps Script deployment under the same
 deployment ID, with the new `?page=african-cafeteria` route. It is live as
-version 30:
+version 31:
 
 ```
 https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec?page=african-cafeteria
@@ -138,7 +140,7 @@ frames, and the board and render viewers. Result: **86/86**.
 
 - **Remove the embed only:** delete the iframe block from the Behance project.
 - **Revert the page:** revert the African Cafeteria commit and deploy the
-  previous Apps Script version (version 28) under the same deployment ID. The
+  previous Apps Script version (version 30) under the same deployment ID. The
   other project-page routes, 48 `?slide=`, and 38 `?tools=` routes are
   unaffected.
 - **Keep the other pages:** do not replace or edit the existing embeds.

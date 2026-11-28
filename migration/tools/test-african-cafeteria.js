@@ -119,7 +119,7 @@ function staticChecks() {
       tools.every((tag, index) => attr(tag, 'src') === data.toolUrl(data.TOOLS[index].id)));
   check('page has 5 material cards',
     (production.match(/class="material material--/g) || []).length === 5);
-  check('all 5 material cards use project-render crops',
+  check('all 5 material cards use the Pexels material photographs',
     materialImages.every(src => production.includes('src="' + src + '"')));
   check('page has no anchors or popup navigation',
     !/<a\b|window\.open|target="_blank"/i.test(production));
@@ -296,7 +296,7 @@ async function runViewport(browser, base, label, width) {
       state.materials.length === 5 &&
         (width <= 700 ? state.materialsDisplay === 'flex' : state.materialsDisplay === 'grid'),
       state.materialsDisplay);
-    check(label + ': five material crops use the local project images',
+    check(label + ': five material photographs use the local material images',
       state.materialImgs.length === 5 &&
         state.materialImgs.every((src, index) =>
           src.includes(data.PREVIEW_ASSET_BASE + data.MATERIALS[index].file + '.jpg')),

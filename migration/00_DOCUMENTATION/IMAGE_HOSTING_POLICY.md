@@ -220,8 +220,9 @@ cross-site blocking headers, so they cannot be loaded inside a Behance iframe:
 
 - 13 optimized JPEG derivatives live in `assets/african-cafeteria/`: a 1920/768
   px hero, 2048/1280/768 px versions of each of the two presentation boards,
-  and five 720×560 material crops taken from the project's own renders (clay,
-  wood, brick, straw, plants).
+  and five 720×560 material photographs sourced from Pexels (photo IDs
+  34004102, 36081877, 11030938, 10900771, 923548; Pexels License) for the clay,
+  wood, brick, straw and plants cards.
 - They are served through jsDelivr at
   `https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/african-cafeteria/`.
 - The 8 interior renders and the 4 tool logos keep their exact Imgur URLs.

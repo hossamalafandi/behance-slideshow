@@ -73,35 +73,35 @@ const MATERIALS = [
     note: 'EARTHEN PLASTER & HAND-FORMED VESSELS',
     key: 'clay',
     file: 'material-clay',
-    alt: 'Hand-formed clay vessels and a clay planter'
+    alt: 'Hand-formed terracotta bowls and pots'
   },
   {
     name: 'WOOD',
     note: 'CARVED SCREENS, BEAMS & LIVE-EDGE TABLES',
     key: 'wood',
     file: 'material-wood',
-    alt: 'Live-edge timber table and carved wooden chairs'
+    alt: 'Close-up of natural wood grain'
   },
   {
     name: 'BRICK',
     note: 'WARM MASONRY ARCHES & RECLAIMED WALLS',
     key: 'brick',
     file: 'material-brick',
-    alt: 'Warm brick arches in the dining hall'
+    alt: 'Weathered red brick wall with mortar'
   },
   {
     name: 'STRAW',
     note: 'THATCHED CANOPIES & WOVEN LIGHTING',
     key: 'straw',
     file: 'material-straw',
-    alt: 'Thatched ceiling and a woven pendant light'
+    alt: 'Thatched roof made of dried grass and bamboo'
   },
   {
     name: 'PLANTS',
     note: 'CACTI & AFRICAN GREENERY',
     key: 'plants',
     file: 'material-plants',
-    alt: 'Cactus garden beside the lounge seating'
+    alt: 'Prickly pear cactus against a dark background'
   }
 ];
 

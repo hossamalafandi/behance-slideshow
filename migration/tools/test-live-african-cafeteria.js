@@ -325,7 +325,7 @@ async function runViewport(browser, label, width) {
       state.materials === 5 &&
         (width <= 700 ? state.materialsDisplay === 'flex' : state.materialsDisplay === 'grid'),
       state.materialsDisplay);
-    check(label + ': five material crops use the production project images',
+    check(label + ': five material photographs use the production material images',
       state.materialImgs.length === 5 &&
         state.materialImgs.every((src, index) =>
           src === data.PRODUCTION_ASSET_BASE + data.MATERIALS[index].file + '.jpg'),

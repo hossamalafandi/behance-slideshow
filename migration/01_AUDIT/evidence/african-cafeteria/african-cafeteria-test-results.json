@@ -99,7 +99,7 @@
       "detail": null
     },
     {
-      "name": "all 5 material cards use project-render crops",
+      "name": "all 5 material cards use the Pexels material photographs",
       "passed": true,
       "detail": null
     },
@@ -194,9 +194,9 @@
       "detail": "grid"
     },
     {
-      "name": "desktop 987x3980: five material crops use the local project images",
+      "name": "desktop 987x3980: five material photographs use the local material images",
       "passed": true,
-      "detail": "http://127.0.0.1:62667/assets/african-cafeteria/material-clay.jpg, http://127.0.0.1:62667/assets/african-cafeteria/material-wood.jpg, http://127.0.0.1:62667/assets/african-cafeteria/material-brick.jpg, http://127.0.0.1:62667/assets/african-cafeteria/material-straw.jpg, http://127.0.0.1:62667/assets/african-cafeteria/material-plants.jpg"
+      "detail": "http://127.0.0.1:57271/assets/african-cafeteria/material-clay.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-wood.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-brick.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-straw.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-plants.jpg"
     },
     {
       "name": "desktop 987x3980: all eight renders use the right Imgur source",
@@ -314,9 +314,9 @@
       "detail": "flex"
     },
     {
-      "name": "phone 390x3980: five material crops use the local project images",
+      "name": "phone 390x3980: five material photographs use the local material images",
       "passed": true,
-      "detail": "http://127.0.0.1:62667/assets/african-cafeteria/material-clay.jpg, http://127.0.0.1:62667/assets/african-cafeteria/material-wood.jpg, http://127.0.0.1:62667/assets/african-cafeteria/material-brick.jpg, http://127.0.0.1:62667/assets/african-cafeteria/material-straw.jpg, http://127.0.0.1:62667/assets/african-cafeteria/material-plants.jpg"
+      "detail": "http://127.0.0.1:57271/assets/african-cafeteria/material-clay.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-wood.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-brick.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-straw.jpg, http://127.0.0.1:57271/assets/african-cafeteria/material-plants.jpg"
     },
     {
       "name": "phone 390x3980: all eight renders use the right Imgur source",
