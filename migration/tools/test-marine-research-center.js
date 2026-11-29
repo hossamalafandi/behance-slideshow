@@ -96,8 +96,9 @@ function staticChecks() {
       production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-1', 768)) &&
       production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-2', 1280)) &&
       production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-2', 768)));
-  check('poster uses the 2048 and 768 local assets',
-    production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'poster', 2048)) &&
+  check('poster uses the 1280, 2048 and 768 local assets',
+    production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'poster', 1280)) &&
+      production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'poster', 2048)) &&
       production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'poster', 768)));
   check('all 14 dossier pages use the exact Imgur URLs',
     data.BROCHURE.every(page => production.includes(data.brochureUrl(page))));
@@ -283,7 +284,8 @@ async function runViewport(browser, base, label, width) {
       state.brief.length === 2 &&
         state.brief.every(src => src.includes(width <= 700 ? '-768.jpg' : '-1280.jpg')));
     check(label + ': poster uses the right source',
-      state.poster.includes(width <= 700 ? 'poster-768.jpg' : 'poster-2048.jpg'));
+      state.poster.includes(width <= 700 ? 'poster-768.jpg'
+        : (state.poster.includes('poster-2048.jpg') ? 'poster-2048.jpg' : 'poster-1280.jpg')));
     check(label + ': dossier starts on page one',
       state.dossier === data.brochureUrl(data.BROCHURE[0]));
     check(label + ': render stage starts with the first render',

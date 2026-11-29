@@ -132,8 +132,11 @@ function posterMarkup(assetBase) {
     '      <picture>',
     '        <source media="(max-width: 700px)" srcset="' +
       data.assetUrl(assetBase, data.POSTER.file, 768) + '">',
-    '        <img src="' + data.assetUrl(assetBase, data.POSTER.file, 2048) + '" alt="' +
-      escapeHtml(data.POSTER.alt) + '" loading="lazy" decoding="async">',
+    '        <img src="' + data.assetUrl(assetBase, data.POSTER.file, 1280) + '"',
+    '             srcset="' + data.assetUrl(assetBase, data.POSTER.file, 1280) + ' 1280w, ' +
+      data.assetUrl(assetBase, data.POSTER.file, 2048) + ' 2048w"',
+    '             sizes="(max-width: 700px) 100vw, 1000px"',
+    '             alt="' + escapeHtml(data.POSTER.alt) + '" loading="lazy" decoding="async">',
     '      </picture>',
     '      <figcaption>' + escapeHtml(data.POSTER.caption) +
       ' — the complete project on one sheet. Detailed plans continue in the dossier below.</figcaption>',

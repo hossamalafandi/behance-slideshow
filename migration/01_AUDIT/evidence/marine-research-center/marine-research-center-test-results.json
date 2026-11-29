@@ -70,7 +70,7 @@
       "detail": null
     },
     {
-      "name": "poster uses the 2048 and 768 local assets",
+      "name": "poster uses the 1280, 2048 and 768 local assets",
       "passed": true,
       "detail": null
     },

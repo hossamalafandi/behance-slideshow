@@ -1,7 +1,7 @@
 # Marine Research Center — standalone Behance embed
 
 Status: **ready for manual copy/paste. Nothing has been published or replaced.**
-Built 2026-11-30 and deployed as version 34 under the existing deployment ID.
+Built 2026-11-30 and deployed as version 35 under the existing deployment ID.
 This page is independent of the 48 slideshow embeds, the 38 TOOLS USED strips,
 and the other standalone project pages.
 
@@ -108,7 +108,7 @@ at the page end.
 
 The page uses the existing standalone Apps Script deployment under the same
 deployment ID, with the new `?page=marine-research-center` route. It is live as
-version 34:
+version 35:
 
 ```
 https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec?page=marine-research-center

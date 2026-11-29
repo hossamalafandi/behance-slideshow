@@ -328,7 +328,8 @@ async function runViewport(browser, label, width) {
       state.brief.length === 2 &&
         state.brief.every(src => src.includes(width <= 700 ? '-768.jpg' : '-1280.jpg')));
     check(label + ': poster uses the right source',
-      state.poster.includes(width <= 700 ? 'poster-768.jpg' : 'poster-2048.jpg'));
+      state.poster.includes(width <= 700 ? 'poster-768.jpg'
+        : (state.poster.includes('poster-2048.jpg') ? 'poster-2048.jpg' : 'poster-1280.jpg')));
     check(label + ': dossier starts on page one',
       state.dossier === data.brochureUrl(data.BROCHURE[0]));
     check(label + ': render stage starts with the first render',
@@ -361,11 +362,11 @@ async function runViewport(browser, label, width) {
     await frame.click('.dossier-index-item[data-index="1"]');
     await wait(300);
     check(label + ': dossier page selection works',
-      await frame.evaluate(() =>
+      await frame.evaluate(expected =>
         document.getElementById('dossierPage').textContent === 'PAGE 02 / 14' &&
         document.getElementById('dossierTitle').textContent === 'CONCEPT' &&
-        document.getElementById('dossierImage').getAttribute('src') ===
-          data.brochureUrl(data.BROCHURE[1])));
+        document.getElementById('dossierImage').getAttribute('src') === expected,
+        data.brochureUrl(data.BROCHURE[1])));
 
     await frame.click('#dossierFull');
     await wait(600);
