@@ -1,0 +1,448 @@
+{
+  "scope": {
+    "page": "?page=marine-research-center",
+    "behanceFrames": [
+      "987x6550",
+      "390x6550"
+    ],
+    "levels": 7,
+    "dossierPages": 14,
+    "renders": 14,
+    "sketches": 8,
+    "tools": 5,
+    "assets": 9
+  },
+  "browser": "Chrome 158.0.8127.88",
+  "checks": 85,
+  "passed": 85,
+  "failed": 0,
+  "blockedImgurRequests": 54,
+  "failures": [],
+  "results": [
+    {
+      "name": "page title is exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has no Google Sites chrome",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has no Drive, Vimeo or YouTube embeds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all three original brief paragraphs are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original award text is present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has 1 hero, 2 brief images, 1 poster and 5 tools",
+      "passed": true,
+      "detail": "1/2/1/5"
+    },
+    {
+      "name": "page has 36 images",
+      "passed": true,
+      "detail": "36"
+    },
+    {
+      "name": "only the hero, dossier cover and render stage are eager",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "hero uses the 1920 desktop file and 768 phone source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "both brief images use the right local assets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "poster uses the 2048 and 768 local assets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all 14 dossier pages use the exact Imgur URLs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all 14 renders use the exact Imgur originals and h thumbnails",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all 8 sketches use the exact Imgur URLs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all 5 tool logos use the exact Imgur PNGs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has 14 dossier buttons",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has 14 film buttons",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has 8 sketch cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has 7 level slabs and 7 level panels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has 4 project stats",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "external links match the award and project sites",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page uses no storage, cookies, or messaging",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has no external scripts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page keeps the fixed 6550 px embed height",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has the phone breakpoint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has one dossier viewer and one render viewer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page keeps the exact copyright",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all 9 page assets exist on disk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "preview uses local page assets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: the sandboxed page frame loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: frame viewport is 987x6550",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: page fills exactly 6550 px",
+      "passed": true,
+      "detail": "{\"scroll\":[987,6550],\"body\":[987,6550],\"main\":6550}"
+    },
+    {
+      "name": "desktop 987x6550: no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: hero uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: brief images use the right sources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: poster uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: dossier starts on page one",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: render stage starts with the first render",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: first three film thumbs use the right sources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: five tool logos are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: four project stats are present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: seven levels and eight sketches are present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: level 01 is active by default",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: all reveals are visible without an inner scroll",
+      "passed": true,
+      "detail": "35/35"
+    },
+    {
+      "name": "desktop 987x6550: hovering a level changes the programme panel",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: dossier page selection works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: dossier full-screen opens at page two",
+      "passed": true,
+      "detail": "{\"open\":true,\"height\":900,\"top\":3512,\"page\":\"PAGE 02 / 14\",\"title\":\"CONCEPT\",\"src\":\"https://i.imgur.com/2P8JKHl.png\",\"zoom\":\"100%\",\"body\":true}"
+    },
+    {
+      "name": "desktop 987x6550: dossier zoom works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: dossier full-screen page navigation works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: dossier full-screen closes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: render film selection works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: render full-screen opens on frame five",
+      "passed": true,
+      "detail": "{\"open\":true,\"height\":900,\"top\":4444,\"code\":\"MRC-05\",\"count\":\"05 / 14\",\"src\":\"https://i.imgur.com/PE8Te7r.jpeg\",\"body\":true}"
+    },
+    {
+      "name": "desktop 987x6550: render full-screen navigation works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: render full-screen closes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: process rail scrolls",
+      "passed": true,
+      "detail": "0 -> 624"
+    },
+    {
+      "name": "desktop 987x6550: external links are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x6550: no page errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone 390x6550: the sandboxed page frame loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: frame viewport is 390x6550",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: page fills exactly 6550 px",
+      "passed": true,
+      "detail": "{\"scroll\":[390,6550],\"body\":[390,6550],\"main\":6550}"
+    },
+    {
+      "name": "phone 390x6550: no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: hero uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: brief images use the right sources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: poster uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: dossier starts on page one",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: render stage starts with the first render",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: first three film thumbs use the right sources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: five tool logos are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: four project stats are present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: seven levels and eight sketches are present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: level 01 is active by default",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: all reveals are visible without an inner scroll",
+      "passed": true,
+      "detail": "35/35"
+    },
+    {
+      "name": "phone 390x6550: hovering a level changes the programme panel",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: dossier page selection works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: dossier full-screen opens at page two",
+      "passed": true,
+      "detail": "{\"open\":true,\"height\":900,\"top\":3898,\"page\":\"PAGE 02 / 14\",\"title\":\"CONCEPT\",\"src\":\"https://i.imgur.com/2P8JKHl.png\",\"zoom\":\"100%\",\"body\":true}"
+    },
+    {
+      "name": "phone 390x6550: dossier zoom works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: dossier full-screen page navigation works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: dossier full-screen closes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: render film selection works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: render full-screen opens on frame five",
+      "passed": true,
+      "detail": "{\"open\":true,\"height\":900,\"top\":4676,\"code\":\"MRC-05\",\"count\":\"05 / 14\",\"src\":\"https://i.imgur.com/PE8Te7rh.jpg\",\"body\":true}"
+    },
+    {
+      "name": "phone 390x6550: render full-screen navigation works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: render full-screen closes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: process rail scrolls",
+      "passed": true,
+      "detail": "0 -> 524"
+    },
+    {
+      "name": "phone 390x6550: external links are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x6550: no page errors",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

@@ -31,7 +31,8 @@ const PAGE_PREVIEWS = {
     'college-of-architecture-and-arts.html'),
   'african-cafeteria': path.join(PREVIEW_DIR, 'african-cafeteria.html'),
   'residentia-neighborhood-in-hama-1': path.join(PREVIEW_DIR,
-    'residentia-neighborhood-in-hama-1.html')
+    'residentia-neighborhood-in-hama-1.html'),
+  'marine-research-center': path.join(PREVIEW_DIR, 'marine-research-center.html')
 };
 const PAGE_PREVIEW = PAGE_PREVIEWS['al-rashed'];
 const ASSET_DIR = path.resolve(ROOT, '..', 'assets', 'al-rashed');
@@ -42,6 +43,7 @@ const COLLEGE_ASSET_DIR = path.resolve(ROOT, '..', 'assets',
   'college-of-architecture-and-arts');
 const AFRICAN_ASSET_DIR = path.resolve(ROOT, '..', 'assets', 'african-cafeteria');
 const HAMA_ASSET_DIR = path.resolve(ROOT, '..', 'assets', 'residentia-neighborhood');
+const MARINE_ASSET_DIR = path.resolve(ROOT, '..', 'assets', 'marine-research-center');
 const PAGE_CODE = 'al-rashed';
 const ASSET_PREFIX = '/assets/al-rashed/';
 const CELLPHONE_ASSET_PREFIX = '/assets/cellphone-store/';
@@ -50,6 +52,7 @@ const AB_ASSET_PREFIX = '/assets/ab-apartment/';
 const COLLEGE_ASSET_PREFIX = '/assets/college-of-architecture-and-arts/';
 const AFRICAN_ASSET_PREFIX = '/assets/african-cafeteria/';
 const HAMA_ASSET_PREFIX = '/assets/residentia-neighborhood/';
+const MARINE_ASSET_PREFIX = '/assets/marine-research-center/';
 const PORT = Number(process.env.PILOT_PORT || 4173);
 
 const IMAGE_TYPES = {
@@ -168,6 +171,11 @@ function createPilotServer() {
       return;
     }
 
+    if (url.pathname.startsWith(MARINE_ASSET_PREFIX)) {
+      serveAsset(response, url.pathname, MARINE_ASSET_PREFIX, MARINE_ASSET_DIR);
+      return;
+    }
+
     // Only the two single-item endpoints exist. Nothing else is routed, so
     // the server can never expose a gallery or a file listing.
     if (url.pathname !== '/exec') {
@@ -252,7 +260,8 @@ module.exports = {
   AB_ASSET_DIR,
   COLLEGE_ASSET_DIR,
   AFRICAN_ASSET_DIR,
-  HAMA_ASSET_DIR
+  HAMA_ASSET_DIR,
+  MARINE_ASSET_DIR
 };
 
 if (require.main === module) {

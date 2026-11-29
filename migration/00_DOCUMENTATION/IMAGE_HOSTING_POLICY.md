@@ -249,3 +249,23 @@ cross-site blocking headers, so they cannot be loaded inside a Behance iframe:
   slideshows remain governed by sections 1–6.
 - This exception does not authorize copying any other Google Sites image or any
   slideshow image.
+
+## 15. Marine Research Center page exception
+
+Date: 2026-11-30. Owner-approved scope: the standalone Marine Research Center
+page served at `?page=marine-research-center`, and nothing else.
+
+Google Sites serves the page hero, two brief images and master poster with
+cross-site blocking headers, so they cannot be loaded inside a Behance iframe:
+
+- 9 optimized JPEG derivatives live in `assets/marine-research-center/`: a
+  1920/768 px hero, 1280/768 px versions of the two brief images, and
+  2048/1280/768 px versions of the poster.
+- They are served through jsDelivr at
+  `https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/marine-research-center/`.
+- The 14 dossier pages, 14 renders and 8 sketches keep their exact Imgur URLs;
+  the 5 tool logos keep their exact Imgur PNG URLs.
+- No slideshow image was copied, resized, proxied, or rehosted. The 48
+  slideshows remain governed by sections 1–6.
+- This exception does not authorize copying any other Google Sites image or any
+  slideshow image.

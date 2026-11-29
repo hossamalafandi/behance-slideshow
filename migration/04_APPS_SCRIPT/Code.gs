@@ -38,6 +38,10 @@ var PAGE_FILES = {
   'residentia-neighborhood-in-hama-1': {
     file: 'ResidentiaNeighborhood',
     title: 'Residentia Neighborhood In Hama 1 — Hossam Alafandi'
+  },
+  'marine-research-center': {
+    file: 'MarineResearchCenter',
+    title: 'Marine Research Center — Hossam Alafandi'
   }
 };
 
