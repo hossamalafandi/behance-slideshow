@@ -145,7 +145,7 @@ node test-live-marine-research-center.js https://script.google.com/macros/s/AKfy
 
 It verifies the 9 jsDelivr page assets, the new page route, the unchanged other
 page/slide/tools routes, both Behance-like frames, the level reader, the
-fourteen-page dossier and the render viewer. Result: **pending**.
+fourteen-page dossier and the render viewer. Result: **91/91**.
 
 ## Rollback
 

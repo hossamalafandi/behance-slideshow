@@ -63,7 +63,7 @@ unchanged.
 | College of Architecture and Arts local / live | 69/69 / 76/76 |
 | African Cafeteria local / live | 75/75 / 86/86 |
 | Residentia Neighborhood local / live | 74/74 / 86/86 |
-| Marine Research Center local / live | 85/85 / pending |
+| Marine Research Center local / live | 85/85 / 91/91 |
 | All 48 live slideshows | 339/339 (shared code unchanged) |
 | Live phone fit | 64/64 (shared code unchanged) |
 
