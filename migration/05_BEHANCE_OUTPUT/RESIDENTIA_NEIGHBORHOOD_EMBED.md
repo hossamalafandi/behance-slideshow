@@ -129,7 +129,7 @@ node test-live-hama-neighborhood.js https://script.google.com/macros/s/AKfycbzV7
 
 It verifies the 14 jsDelivr page assets, the new page route, the unchanged
 other page/slide/tools routes, both Behance-like frames, and the sheet and
-aerial viewers. Result: **pending**.
+aerial viewers. Result: **86/86**.
 
 ## Rollback
 

@@ -61,7 +61,7 @@ unchanged.
 | AB-Apartment local / live | 56/56 / 57/57 |
 | College of Architecture and Arts local / live | 69/69 / 76/76 |
 | African Cafeteria local / live | 75/75 / 86/86 |
-| Residentia Neighborhood local / live | 74/74 / pending |
+| Residentia Neighborhood local / live | 74/74 / 86/86 |
 | All 48 live slideshows | 339/339 (shared code unchanged) |
 | Live phone fit | 64/64 (shared code unchanged) |
 
