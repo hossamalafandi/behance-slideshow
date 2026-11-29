@@ -729,7 +729,8 @@ function main() {
     ['dk-apartment', 'DKApartment'],
     ['ab-apartment', 'ABApartment'],
     ['college-of-architecture-and-arts', 'CollegeOfArchitectureAndArts'],
-    ['african-cafeteria', 'AfricanCafeteria']
+    ['african-cafeteria', 'AfricanCafeteria'],
+    ['residentia-neighborhood-in-hama-1', 'ResidentiaNeighborhood']
   ];
   check('router serves every standalone project page',
     /var PAGE_FILES =/.test(router) &&
@@ -781,6 +782,7 @@ function main() {
     'AB_APARTMENT_EMBED.md',
     'COLLEGE_OF_ARCHITECTURE_AND_ARTS_EMBED.md',
     'AFRICAN_CAFETERIA_EMBED.md',
+    'RESIDENTIA_NEIGHBORHOOD_EMBED.md',
     'README.md',
     'TOOLS_USED_EMBEDS.md',
     'TOOLS_USED_EMBEDS.csv'

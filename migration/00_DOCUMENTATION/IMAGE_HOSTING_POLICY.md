@@ -230,3 +230,22 @@ cross-site blocking headers, so they cannot be loaded inside a Behance iframe:
   slideshows remain governed by sections 1–6.
 - This exception does not authorize copying any other Google Sites image or any
   slideshow image.
+
+## 14. Residentia Neighborhood page exception
+
+Date: 2026-11-28. Owner-approved scope: the standalone Residentia Neighborhood
+in Hama 1 project page served at
+`?page=residentia-neighborhood-in-hama-1`, and nothing else.
+
+Google Sites serves the page hero and the four master-plan sheets with
+cross-site blocking headers, so they cannot be loaded inside a Behance iframe:
+
+- 14 optimized JPEG derivatives live in `assets/residentia-neighborhood/`: a
+  1920/768 px hero, and 2048/1280/768 px versions of each of the four sheets.
+- They are served through jsDelivr at
+  `https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/residentia-neighborhood/`.
+- The 12 aerial renders and the 4 tool logos keep their exact Imgur URLs.
+- No slideshow image was copied, resized, proxied, or rehosted. The 48
+  slideshows remain governed by sections 1–6.
+- This exception does not authorize copying any other Google Sites image or any
+  slideshow image.

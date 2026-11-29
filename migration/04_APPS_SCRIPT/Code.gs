@@ -34,6 +34,10 @@ var PAGE_FILES = {
   'african-cafeteria': {
     file: 'AfricanCafeteria',
     title: 'African Cafeteria — Hossam Alafandi'
+  },
+  'residentia-neighborhood-in-hama-1': {
+    file: 'ResidentiaNeighborhood',
+    title: 'Residentia Neighborhood In Hama 1 — Hossam Alafandi'
   }
 };
 

@@ -1,0 +1,392 @@
+{
+  "scope": {
+    "page": "?page=residentia-neighborhood-in-hama-1",
+    "behanceFrames": [
+      "987x4100",
+      "390x4100"
+    ],
+    "sheets": 4,
+    "renders": 12,
+    "blocks": 7,
+    "tools": 4,
+    "assets": 14
+  },
+  "browser": "Chrome 158.0.8127.88",
+  "checks": 74,
+  "passed": 74,
+  "failed": 0,
+  "blockedImgurRequests": 35,
+  "failures": [],
+  "results": [
+    {
+      "name": "page title is exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has no Google Sites chrome",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has no Vimeo, Drive or YouTube embeds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "both original overview paragraphs are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original semester and year are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has 1 hero, 4 sheets, 12 renders and 4 tools",
+      "passed": true,
+      "detail": "1/4/12/4"
+    },
+    {
+      "name": "page has 23 images",
+      "passed": true,
+      "detail": "23"
+    },
+    {
+      "name": "hero uses the 1920 desktop file and 768 phone source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all four sheets use 1280 files with 768 phone sources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sheet viewer keeps 2048 files for inspection",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all 12 renders use the exact Imgur originals",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all 12 renders provide exact phone h JPG sources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only the hero and first three renders are eager",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all 4 tool logos use the exact Imgur PNGs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has 7 diagram parcels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has 4 program cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has 4 project stats",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has no anchors or popup navigation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page uses no storage, cookies, or messaging",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has no external scripts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page keeps the fixed 4100 px embed height",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has the phone breakpoint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has one sheet viewer and one render viewer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page keeps the exact copyright",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all 14 page assets exist on disk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "preview uses local page assets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: the sandboxed page frame loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: frame viewport is 987x4100",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: page fills exactly 4100 px",
+      "passed": true,
+      "detail": "{\"scroll\":[987,4100],\"body\":[987,4100],\"main\":4100}"
+    },
+    {
+      "name": "desktop 987x4100: no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: hero uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: all four sheets use the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: desktop shows a sheet grid and phone uses a rail",
+      "passed": true,
+      "detail": "grid"
+    },
+    {
+      "name": "desktop 987x4100: the first three renders use the right Imgur source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: four tools use the exact Imgur logos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: the four programme cards are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: the four project stats are present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: seven diagram blocks are present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: all reveals are visible without an inner scroll",
+      "passed": true,
+      "detail": "32/32"
+    },
+    {
+      "name": "desktop 987x4100: diagram hover updates the readout",
+      "passed": true,
+      "detail": "{\"block\":\"BLOCK 03\",\"note\":\"RESIDENTIAL BLOCK\"}"
+    },
+    {
+      "name": "desktop 987x4100: sheet viewer opens as a 900 px panel",
+      "passed": true,
+      "detail": "{\"open\":true,\"height\":900,\"top\":2072,\"src\":\"/assets/residentia-neighborhood/board-1-2048.jpg\",\"plate\":\"SHEET 01\",\"title\":\"LAND USE & DATA\",\"count\":\"01 / 04\",\"zoom\":\"100%\",\"body\":true}"
+    },
+    {
+      "name": "desktop 987x4100: sheet viewer uses the right inspection file",
+      "passed": true,
+      "detail": "/assets/residentia-neighborhood/board-1-2048.jpg"
+    },
+    {
+      "name": "desktop 987x4100: sheet zoom works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: sheet viewer steps to sheet two and resets zoom",
+      "passed": true,
+      "detail": "{\"plate\":\"SHEET 02\",\"title\":\"BLOCKS & MODELS\",\"count\":\"02 / 04\",\"zoom\":\"100%\",\"src\":\"/assets/residentia-neighborhood/board-2-2048.jpg\"}"
+    },
+    {
+      "name": "desktop 987x4100: Escape closes the sheet viewer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: aerial viewer opens as a 900 px panel",
+      "passed": true,
+      "detail": "{\"open\":true,\"height\":900,\"top\":3031,\"src\":\"https://i.imgur.com/ddBKECe.jpeg\",\"code\":\"AER-01\",\"count\":\"01 / 12\",\"body\":true}"
+    },
+    {
+      "name": "desktop 987x4100: aerial viewer uses the right render source",
+      "passed": true,
+      "detail": "https://i.imgur.com/ddBKECe.jpeg"
+    },
+    {
+      "name": "desktop 987x4100: aerial viewer steps to the next render",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: Escape closes the aerial viewer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x4100: no page errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone 390x4100: the sandboxed page frame loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: frame viewport is 390x4100",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: page fills exactly 4100 px",
+      "passed": true,
+      "detail": "{\"scroll\":[390,4100],\"body\":[390,4100],\"main\":4100}"
+    },
+    {
+      "name": "phone 390x4100: no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: hero uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: all four sheets use the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: desktop shows a sheet grid and phone uses a rail",
+      "passed": true,
+      "detail": "flex"
+    },
+    {
+      "name": "phone 390x4100: the first three renders use the right Imgur source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: four tools use the exact Imgur logos",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: the four programme cards are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: the four project stats are present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: seven diagram blocks are present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: all reveals are visible without an inner scroll",
+      "passed": true,
+      "detail": "32/32"
+    },
+    {
+      "name": "phone 390x4100: diagram hover updates the readout",
+      "passed": true,
+      "detail": "{\"block\":\"BLOCK 03\",\"note\":\"RESIDENTIAL BLOCK\"}"
+    },
+    {
+      "name": "phone 390x4100: sheet viewer opens as a 900 px panel",
+      "passed": true,
+      "detail": "{\"open\":true,\"height\":900,\"top\":2678,\"src\":\"/assets/residentia-neighborhood/board-1-1280.jpg\",\"plate\":\"SHEET 01\",\"title\":\"LAND USE & DATA\",\"count\":\"01 / 04\",\"zoom\":\"100%\",\"body\":true}"
+    },
+    {
+      "name": "phone 390x4100: sheet viewer uses the right inspection file",
+      "passed": true,
+      "detail": "/assets/residentia-neighborhood/board-1-1280.jpg"
+    },
+    {
+      "name": "phone 390x4100: sheet zoom works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: sheet viewer steps to sheet two and resets zoom",
+      "passed": true,
+      "detail": "{\"plate\":\"SHEET 02\",\"title\":\"BLOCKS & MODELS\",\"count\":\"02 / 04\",\"zoom\":\"100%\",\"src\":\"/assets/residentia-neighborhood/board-2-1280.jpg\"}"
+    },
+    {
+      "name": "phone 390x4100: Escape closes the sheet viewer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: aerial viewer opens as a 900 px panel",
+      "passed": true,
+      "detail": "{\"open\":true,\"height\":900,\"top\":3164,\"src\":\"https://i.imgur.com/ddBKECeh.jpg\",\"code\":\"AER-01\",\"count\":\"01 / 12\",\"body\":true}"
+    },
+    {
+      "name": "phone 390x4100: aerial viewer uses the right render source",
+      "passed": true,
+      "detail": "https://i.imgur.com/ddBKECeh.jpg"
+    },
+    {
+      "name": "phone 390x4100: aerial viewer steps to the next render",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: Escape closes the aerial viewer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x4100: no page errors",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

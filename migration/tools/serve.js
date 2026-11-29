@@ -29,7 +29,9 @@ const PAGE_PREVIEWS = {
   'ab-apartment': path.join(PREVIEW_DIR, 'ab-apartment.html'),
   'college-of-architecture-and-arts': path.join(PREVIEW_DIR,
     'college-of-architecture-and-arts.html'),
-  'african-cafeteria': path.join(PREVIEW_DIR, 'african-cafeteria.html')
+  'african-cafeteria': path.join(PREVIEW_DIR, 'african-cafeteria.html'),
+  'residentia-neighborhood-in-hama-1': path.join(PREVIEW_DIR,
+    'residentia-neighborhood-in-hama-1.html')
 };
 const PAGE_PREVIEW = PAGE_PREVIEWS['al-rashed'];
 const ASSET_DIR = path.resolve(ROOT, '..', 'assets', 'al-rashed');
@@ -39,6 +41,7 @@ const AB_ASSET_DIR = path.resolve(ROOT, '..', 'assets', 'ab-apartment');
 const COLLEGE_ASSET_DIR = path.resolve(ROOT, '..', 'assets',
   'college-of-architecture-and-arts');
 const AFRICAN_ASSET_DIR = path.resolve(ROOT, '..', 'assets', 'african-cafeteria');
+const HAMA_ASSET_DIR = path.resolve(ROOT, '..', 'assets', 'residentia-neighborhood');
 const PAGE_CODE = 'al-rashed';
 const ASSET_PREFIX = '/assets/al-rashed/';
 const CELLPHONE_ASSET_PREFIX = '/assets/cellphone-store/';
@@ -46,6 +49,7 @@ const DK_ASSET_PREFIX = '/assets/dk-apartment/';
 const AB_ASSET_PREFIX = '/assets/ab-apartment/';
 const COLLEGE_ASSET_PREFIX = '/assets/college-of-architecture-and-arts/';
 const AFRICAN_ASSET_PREFIX = '/assets/african-cafeteria/';
+const HAMA_ASSET_PREFIX = '/assets/residentia-neighborhood/';
 const PORT = Number(process.env.PILOT_PORT || 4173);
 
 const IMAGE_TYPES = {
@@ -159,6 +163,11 @@ function createPilotServer() {
       return;
     }
 
+    if (url.pathname.startsWith(HAMA_ASSET_PREFIX)) {
+      serveAsset(response, url.pathname, HAMA_ASSET_PREFIX, HAMA_ASSET_DIR);
+      return;
+    }
+
     // Only the two single-item endpoints exist. Nothing else is routed, so
     // the server can never expose a gallery or a file listing.
     if (url.pathname !== '/exec') {
@@ -242,7 +251,8 @@ module.exports = {
   DK_ASSET_DIR,
   AB_ASSET_DIR,
   COLLEGE_ASSET_DIR,
-  AFRICAN_ASSET_DIR
+  AFRICAN_ASSET_DIR,
+  HAMA_ASSET_DIR
 };
 
 if (require.main === module) {
