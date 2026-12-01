@@ -99,7 +99,14 @@ async function loadRoute(context, query) {
             const sheets = document.querySelectorAll('.sheet').length;
             const dots = document.querySelectorAll('.render-dot').length;
             const sketches = document.querySelectorAll('.sketch-card').length;
-            const pageRoot = sheets === 7 || Boolean(document.getElementById('bookStage'));
+            const pageRoot = sheets === 7 || Boolean(document.getElementById('bookStage')) ||
+              Boolean(
+                document.querySelector('.dossier-index-item') ||
+                document.querySelector('.sheet') ||
+                document.querySelector('.slideshow') ||
+                document.getElementById('rendersViewer') ||
+                document.getElementById('renderSlideshow') ||
+                document.getElementById('renderViewer'));
             const slides = document.querySelectorAll('.slide').length;
             const logos = document.querySelectorAll('.logo-row').length;
             let kind = null;
@@ -375,7 +382,7 @@ async function runViewport(browser, label, width) {
       await frame.click('#bookNext');
       await wait(1150);
       check(label + ': live cover opens into the concept/site spread',
-        await frame.evaluate((page3) => ({
+        await frame.evaluate(() => ({
           count: document.getElementById('bookCount').textContent,
           title: document.getElementById('bookTitle').textContent,
           open: document.getElementById('book').classList.contains('is-open'),
@@ -383,8 +390,8 @@ async function runViewport(browser, label, width) {
           href: document.getElementById('bookOpen').getAttribute('href')
         })).then(value => value.count === '02–03 / 14' &&
           value.title === 'CONCEPT / SITE' && value.open &&
-          value.transform === 'rotateY(180deg)' && value.href === page3),
-        data.brochureUrl(data.BROCHURE[2]));
+          value.transform === 'rotateY(180deg)' &&
+          value.href === data.brochureUrl(data.BROCHURE[2])));
 
       await frame.click('#renderDots .render-dot[data-index="4"]');
       await wait(350);

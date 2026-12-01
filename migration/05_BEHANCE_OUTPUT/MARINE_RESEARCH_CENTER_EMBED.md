@@ -1,8 +1,8 @@
-# Marine Research Center — standalone Behance embed
+﻿# Marine Research Center â€” standalone Behance embed
 
 Status: **ready for manual copy/paste. Nothing has been published or replaced.**
 Rebuilt 2026-12-01 to mirror the original Google Sites structure and deployed as
-version 36 under the existing deployment ID. This page is independent of the 48
+version 37 under the existing deployment ID. This page is independent of the 48
 slideshow embeds, the 38 TOOLS USED strips, and the other standalone project
 pages.
 
@@ -31,16 +31,16 @@ The page follows the original Google Sites order and wording:
 
 | Section | Content |
 |---|---|
-| Hero | Aerial coastal render, `MARINE RESEARCH CENTER`, `AL-WATANIYA PRIVATE UNIVERSITY`, `2023–2024`, Latakia metadata and a sonar HUD |
-| Award | `Top Contender for the DAW Award – Best Graduation Project for the Benefit of Society` with the `Visit Award Page` link |
+| Hero | Aerial coastal render, `MARINE RESEARCH CENTER`, `AL-WATANIYA PRIVATE UNIVERSITY`, `2023â€“2024`, Latakia metadata and a sonar HUD |
+| Award | `Top Contender for the DAW Award â€“ Best Graduation Project for the Benefit of Society` with the `Visit Award Page` link |
 | OVERVIEW | The original Introduction, Reason for Choosing the Project, and Project Concept texts, plus the two transparent PNG renders and the wide existing-building strip |
 | Project Development Stages | The eight original sketches in a four-by-two board; desktop reveals each exact process note on hover or keyboard focus, phone shows every note below its card |
-| Project Layout | The 440 × 160 cm master poster, its original description and an `Open full poster` link |
+| Project Layout | The 440 Ã— 160 cm master poster, its original description and an `Open full poster` link |
 | Project Brochure | The fourteen-page brochure as a three-dimensional book: cover, two-page spreads, page turn, arrows, START, progress and `Open page`; phone uses a single-page book with the same turning behaviour |
 | VEDIO | The owner's Vimeo project film, `1245914038`, in a 16:9 player |
 | RENDERS | The original note and fourteen renders, with a large stage, fourteen dots, keyboard/swipe navigation and a full-screen viewer |
 | TOOLS USED | 3ds Max, Revit, AutoCAD, Photoshop, Lumion |
-| Footer | `© 2025 HOSSAM ALAFANDI. All rights reserved.` |
+| Footer | `Â© 2025 HOSSAM ALAFANDI. All rights reserved.` |
 
 The page has no Google Sites header, logo, navigation, cookie banner, or footer.
 
@@ -76,8 +76,8 @@ Instrument Serif award type and IBM Plex Mono data labels.
   `0rvjoub`, `dSOCh7E`, `N4MUpSp`, `6K2O0F7`, `mMNVgCb`, `byrcXKH`,
   `5Nd26EJ`, `L1ewIoK`.
 - **Sketches** keep their exact Imgur images and notes.
-- **Video:** `https://vimeo.com/1245914038` — the owner's
-  `MARIEN REASERCH CENETER VEDIO` upload, 01:51, 1920 × 1080.
+- **Video:** `https://vimeo.com/1245914038` â€” the owner's
+  `MARIEN REASERCH CENETER VEDIO` upload, 01:51, 1920 Ã— 1080.
 - **The hero, two brief PNGs, wide strip and poster** are copied from Google
   Sites because Google Sites blocks cross-site hotlinking. Eleven optimized
   derivatives live under `assets/marine-research-center/`:
@@ -94,7 +94,7 @@ Instrument Serif award type and IBM Plex Mono data labels.
 
 ## Layout and height
 
-The embed is **987 × 6995** on the Behance desktop column and **390 × 6995** on
+The embed is **987 Ã— 6995** on the Behance desktop column and **390 Ã— 6995** on
 a phone. Both layouts fill exactly 6995 px, so there is no large empty space at
 the page end.
 
@@ -107,7 +107,7 @@ the page end.
 ## Deployment
 
 The page uses the existing standalone Apps Script deployment under the same
-deployment ID. It is live as version 36:
+deployment ID. It is live as version 37:
 
 ```
 https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec?page=marine-research-center
@@ -131,7 +131,7 @@ node test-marine-research-center.js
 ```
 
 `test-marine-research-center.js` loads the page inside Behance-like sandboxed
-frames at 987×6995 and 390×6995 and checks the original section order, exact
+frames at 987Ã—6995 and 390Ã—6995 and checks the original section order, exact
 overview texts, transparent PNG sources, eight sketch notes, the cover and
 spreads, the phone book, the Vimeo iframe, fourteen renders, the render viewer,
 five tools, exact height and no horizontal overflow. It stubs remote images,
@@ -145,13 +145,14 @@ node test-live-marine-research-center.js https://script.google.com/macros/s/AKfy
 
 It verifies the 11 jsDelivr page assets and their image types, the new page
 route, the unchanged other page/slide/tools routes, both Behance-like frames,
-the book, the sketch notes, the Vimeo film and the render viewer.
+the book, the sketch notes, the Vimeo film and the render viewer. Result:
+**81/81**.
 
 ## Rollback
 
 - **Remove the embed only:** delete the iframe block from the Behance project.
 - **Revert the page:** revert the Marine Research Center commit and deploy the
-  previous Apps Script version (version 35) under the same deployment ID. The
+  previous Apps Script version (version 36) under the same deployment ID. The
   other project-page routes, 48 `?slide=`, and 38 `?tools=` routes are
   unaffected.
 - **Keep the other pages:** do not replace or edit the existing embeds.

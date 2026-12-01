@@ -1,6 +1,6 @@
-# Continue Here — Behance project pages
+﻿# Continue Here â€” Behance project pages
 
-Last updated: 2026-11-27. This file is the handoff for a new chat/session.
+Last updated: 2026-12-01. This file is the handoff for a new chat/session.
 
 ## What this workspace is
 
@@ -14,8 +14,8 @@ original 48 slideshow routes and 38 TOOLS USED strips.
   `AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA`
 - Base URL:
   `https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec`
-- Current deployed version: **35**
-- Git `main` HEAD: `235ee6d` (College page live).
+- Current deployed version: **37**
+- Git `main` HEAD: `73e85e4` (Marine Research Center rebuild).
 - Deployment command (local clasp is in `migration/tools/node_modules/.bin`):
   `..\tools\node_modules\.bin\clasp.cmd push --force`
   `..\tools\node_modules\.bin\clasp.cmd deploy -i <deploymentID> -d "<description>"`
@@ -31,25 +31,25 @@ original 48 slideshow routes and 38 TOOLS USED strips.
 | `?page=college-of-architecture-and-arts` | `CollegeOfArchitectureAndArts.html` | 2800 | Complete; 2 board plates + zoom viewer; 7 renders; phone fullscreen |
 | `?page=african-cafeteria` | `AfricanCafeteria.html` | 3980 | Complete; 5-material rail; 2 board plates + zoom viewer; 8 renders |
 | `?page=residentia-neighborhood-in-hama-1` | `ResidentiaNeighborhood.html` | 4100 | Complete; 7-block diagram; 4 sheet viewer; 12 aerial renders |
-| `?page=marine-research-center` | `MarineResearchCenter.html` | 6550 | Complete; 7-level section; 14-page dossier; 14 renders; 8 sketches |
+| `?page=marine-research-center` | `MarineResearchCenter.html` | 6995 | Complete; original order; 3D brochure book; 8 sketches; 14 renders; Vimeo film |
 
 Every page is independent. The 48 `?slide=` and 38 `?tools=` routes are
 unchanged.
 
 ## Where things live
 
-- `migration/04_APPS_SCRIPT/Code.gs` — route map (`PAGE_FILES`).
-- `migration/tools/serve.js` — local router and page previews.
-- `migration/tools/<page>-data.js` — page source data.
-- `migration/tools/generate-<page>.js` — generator; edit source, never the
+- `migration/04_APPS_SCRIPT/Code.gs` â€” route map (`PAGE_FILES`).
+- `migration/tools/serve.js` â€” local router and page previews.
+- `migration/tools/<page>-data.js` â€” page source data.
+- `migration/tools/generate-<page>.js` â€” generator; edit source, never the
   generated HTML.
-- `migration/tools/test-<page>.js` — local page suite.
-- `migration/tools/test-live-<page>.js` — live page suite.
-- `migration/tools/validate.js` — 48-slideshow/static validator.
-- `assets/<page>/` — copied/optimized page images served by jsDelivr.
-- `migration/05_BEHANCE_OUTPUT/*_EMBED.md` — owner copy/paste docs.
-- `migration/05_BEHANCE_OUTPUT/README.md` — master index of embed docs.
-- `migration/01_AUDIT/evidence/<page>/` — generated test reports.
+- `migration/tools/test-<page>.js` â€” local page suite.
+- `migration/tools/test-live-<page>.js` â€” live page suite.
+- `migration/tools/validate.js` â€” 48-slideshow/static validator.
+- `assets/<page>/` â€” copied/optimized page images served by jsDelivr.
+- `migration/05_BEHANCE_OUTPUT/*_EMBED.md` â€” owner copy/paste docs.
+- `migration/05_BEHANCE_OUTPUT/README.md` â€” master index of embed docs.
+- `migration/01_AUDIT/evidence/<page>/` â€” generated test reports.
 
 ## Verification state
 
@@ -63,7 +63,7 @@ unchanged.
 | College of Architecture and Arts local / live | 69/69 / 76/76 |
 | African Cafeteria local / live | 75/75 / 86/86 |
 | Residentia Neighborhood local / live | 74/74 / 86/86 |
-| Marine Research Center local / live | 85/85 / 91/91 |
+| Marine Research Center local / live | 81/81 / 81/81 |
 | All 48 live slideshows | 339/339 (shared code unchanged) |
 | Live phone fit | 64/64 (shared code unchanged) |
 
@@ -77,7 +77,8 @@ unchanged.
 4. Keep slideshow images and tool logos on Imgur.
 5. For videos, use Vimeo player embeds. Do **not** use Google Drive previews;
    they were blank in the Behance-like sandbox. The owner's Vimeo account is
-   `vimeo.com/user265736061` (`7OSSAM0_o`); ask for share links if a video is
+   `vimeo.com/user265736061` (`7OSSAM0_o`); the Marine Research Center film is
+   `vimeo.com/1245914038`. Ask for share links if another video is
    private/unlisted.
 6. Create `<page>-data.js`, `generate-<page>.js`, local and live suites, and add
    the route to `Code.gs`/`serve.js`.
@@ -108,14 +109,14 @@ node validate.js
 
 ## Embed docs
 
-- `AL_RASHED_EMBED.md` — height 2980
-- `CELLPHONE_STORE_EMBED.md` — height 13320
-- `DK_APARTMENT_EMBED.md` — height 2900
-- `AB_APARTMENT_EMBED.md` — height 2750
-- `COLLEGE_OF_ARCHITECTURE_AND_ARTS_EMBED.md` — height 2800
-- `AFRICAN_CAFETERIA_EMBED.md` — height 3980
-- `RESIDENTIA_NEIGHBORHOOD_EMBED.md` — height 4100
-- `MARINE_RESEARCH_CENTER_EMBED.md` — height 6550
+- `AL_RASHED_EMBED.md` â€” height 2980
+- `CELLPHONE_STORE_EMBED.md` â€” height 13320
+- `DK_APARTMENT_EMBED.md` â€” height 2900
+- `AB_APARTMENT_EMBED.md` â€” height 2750
+- `COLLEGE_OF_ARCHITECTURE_AND_ARTS_EMBED.md` â€” height 2800
+- `AFRICAN_CAFETERIA_EMBED.md` â€” height 3980
+- `RESIDENTIA_NEIGHBORHOOD_EMBED.md` â€” height 4100
+- `MARINE_RESEARCH_CENTER_EMBED.md` - height 6995
 
 Nothing has been published or replaced on Behance. All embeds are delivered for
 manual copy/paste.
