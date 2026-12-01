@@ -18,14 +18,14 @@ pages are generated and ready for manual copy/paste.
 | `COLLEGE_OF_ARCHITECTURE_AND_ARTS_EMBED.md` | **Standalone College of Architecture and Arts page code**, board and render viewers, image exception, and rollback. |
 | `AFRICAN_CAFETERIA_EMBED.md` | **Standalone African Cafeteria page code**, material palette, board and render viewers, image exception, and rollback. |
 | `RESIDENTIA_NEIGHBORHOOD_EMBED.md` | **Standalone Residentia Neighborhood in Hama 1 page code**, seven-block diagram, sheet and aerial viewers, image exception, and rollback. |
-| `MARINE_RESEARCH_CENTER_EMBED.md` | **Standalone Marine Research Center page code**, original section order, 3D brochure book, eight sketch insights, Vimeo film, render viewer, image exception, and rollback. |
+| `MARINE_RESEARCH_CENTER_EMBED.md` | **Standalone Marine Research Center page code**, original section order, right-bound EN/AR brochure book, eight sketch insights, Vimeo film, render viewer, image exception, and rollback. |
 | `P001.md` â€¦ `P038.md` | Per-project slideshow files. These contain slideshows only; use `ALL_EMBEDS.md` or `TOOLS_USED_EMBEDS.md` for TOOLS USED codes. |
 
 ## Deployment
 
 `https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec`
 
-Deployment version 38. Every slideshow code uses one `?slide=<ID>` value and
+Deployment version 39. Every slideshow code uses one `?slide=<ID>` value and
 loads exactly one slideshow. Every TOOLS USED code uses one `?tools=<ID>`
 value and loads the original logo strip from the same host. The standalone pages
 use one `?page=<code>` value. The production Apps Script deployment is
@@ -117,7 +117,7 @@ original logo URLs and CSS; the images are not copied or rehosted.
 1. Open `MARINE_RESEARCH_CENTER_EMBED.md`.
 2. Copy the single `<iframe>â€¦</iframe>` block.
 3. Paste it into the Marine Research Center Behance project as one embed.
-4. Keep `width="100%"` and `height="6995"`. Do not combine it with a slideshow
+4. Keep `width="100%"` and `height="6885"`. Do not combine it with a slideshow
    code.
 
 Live verification: the Al-Rashed page suite passes **135/135**, the Cellphone
@@ -127,7 +127,7 @@ passes **56/56** locally (live **57/57**), the College of Architecture and Arts
 page suite passes **69/69** locally (live **76/76**), the African Cafeteria page
 suite passes **75/75** locally (live **86/86**), the Residentia Neighborhood
 page suite passes **74/74** locally (live **86/86**), the Marine Research Center
-page suite passes **81/81** locally (live **81/81**), the all-slideshow suite
+page suite passes **87/87** locally (live **87/87**), the all-slideshow suite
 passes **339/339**, and the phone fit suite passes **64/64** against version 26.
 
 ## Not included

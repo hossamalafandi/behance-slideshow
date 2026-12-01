@@ -134,15 +134,6 @@ function overviewMarkup(assetBase) {
     '        </picture>',
     '      </figure>',
     '    </div>',
-    '    <figure class="overview-strip reveal">',
-    '      <picture>',
-    '        <source media="(max-width: 700px)" srcset="' +
-      data.assetUrl(assetBase, 'overview-old', 760) + '">',
-    '        <img src="' + data.assetUrl(assetBase, 'overview-old', 1440) + '"',
-    '             alt="Aerial view of the existing research building and its coastal site"',
-    '             loading="lazy" decoding="async">',
-    '      </picture>',
-    '    </figure>',
     '  </div>',
     '</section>'
   ].join('\n');
@@ -208,8 +199,6 @@ function layoutMarkup(assetBase) {
     '      </picture>',
     '      <figcaption>',
     '        <span>' + escapeHtml(data.POSTER.caption) + '</span>',
-    '        <a href="' + data.assetUrl(assetBase, data.POSTER.file, 2048) +
-      '" target="_blank" rel="noopener">Open full poster <span aria-hidden="true">↗</span></a>',
     '      </figcaption>',
     '    </figure>',
     '  </div>',
@@ -219,37 +208,49 @@ function layoutMarkup(assetBase) {
 
 function bookMarkup() {
   const sheets = [];
+
+  // Seven double-sided sheets = fourteen pages. The eighth sheet is the
+  // designed closing page that faces the back cover in the final spread.
   for (let index = 0; index < data.BROCHURE.length; index += 2) {
     const front = data.BROCHURE[index];
     const back = data.BROCHURE[index + 1];
     sheets.push([
       '        <div class="sheet" data-sheet="' + index / 2 + '" style="z-index:' +
-      (100 - index / 2) + '">',
-      '          <figure class="sheet-face sheet-front">',
-      '            <img src="' + data.brochureUrl(front) + '" alt="Project brochure page ' +
-        (index + 1) + ': ' + escapeHtml(front.title) + '"' +
-        (index === 0 ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"') +
-        ' decoding="async">',
+        (100 - index / 2) + '">',
+      '          <figure class="sheet-face sheet-front" data-page="' + index + '">',
+      '            <img' + (index === 0
+        ? ' src="' + data.brochureUrl(front) + '" alt="Project brochure page 1: COVER (English)" loading="eager" fetchpriority="high"'
+        : ' alt="Project brochure page ' + (index + 1) + '"') + ' decoding="async">',
       '          </figure>',
       back ? [
-        '          <figure class="sheet-face sheet-back">',
-        '            <img src="' + data.brochureUrl(back) + '" alt="Project brochure page ' +
-          (index + 2) + ': ' + escapeHtml(back.title) + '" loading="lazy" decoding="async">',
+        '          <figure class="sheet-face sheet-back" data-page="' + (index + 1) + '">',
+        '            <img alt="Project brochure page ' + (index + 2) + '" decoding="async">',
         '          </figure>'
       ].join('\n') : '',
       '        </div>'
     ].filter(Boolean).join('\n'));
   }
 
-  const pages = data.BROCHURE.map(page => ({
-    src: data.brochureUrl(page),
-    title: page.title
-  }));
+  sheets.push([
+    '        <div class="sheet sheet-end" data-sheet="7" style="z-index:93">',
+    '          <figure class="sheet-face sheet-front">',
+    '            <div class="book-end-page">',
+    '              <span>MRC-X</span>',
+    '              <small id="bookEndLabel">END OF BROCHURE / 14 PAGES</small>',
+    '            </div>',
+    '          </figure>',
+    '        </div>'
+  ].join('\n'));
+
+  const bookData = {
+    en: data.BROCHURE.map(page => ({ src: data.brochureUrl(page), title: page.title })),
+    ar: data.BROCHURE_AR.map(page => ({ src: data.brochureUrl(page), title: page.title }))
+  };
 
   return [
     '<section class="section brochure" aria-labelledby="brochure-title">',
     '  <div class="wrap">',
-    sectionHead('04', 'Project Brochure', '14 PAGES / BOOK READER', 'brochure-title'),
+    sectionHead('04', 'Project Brochure', '14 PAGES / EN + AR', 'brochure-title'),
     '    <div class="brochure-head reveal">',
     '      <p class="section-lede">The complete project brochure, from the cover and concept to the site, plans, sections, renders and references.</p>',
     '      <p class="brochure-hint">TURN THE PAGES / SWIPE OR USE THE ARROWS</p>',
@@ -259,12 +260,11 @@ function bookMarkup() {
     '        <button class="book-arrow book-prev" id="bookPrev" type="button" aria-label="Previous brochure page" disabled>‹</button>',
     '        <div class="book" id="book">',
     sheets.join('\n'),
-    '          <div class="book-end" aria-hidden="true"><span>MRC-X</span><small>END OF BROCHURE / 14 PAGES</small></div>',
     '          <span class="book-spine" aria-hidden="true"></span>',
     '        </div>',
     '        <div class="single-book" id="singleBook" hidden>',
-    '          <div class="single-page"><img id="singleImage" src="' + pages[0].src +
-      '" alt="Project brochure page 1: ' + escapeHtml(pages[0].title) + '" decoding="async"></div>',
+    '          <div class="single-page"><img id="singleImage" src="' + data.brochureUrl(data.BROCHURE[0]) +
+      '" alt="Project brochure page 1: COVER (English)" decoding="async"></div>',
     '          <div class="single-leaf" id="singleLeaf" aria-hidden="true">',
     '            <div class="single-leaf-face single-leaf-front"><img id="singleLeafFront" alt="" decoding="async"></div>',
     '            <div class="single-leaf-face single-leaf-back"><img id="singleLeafBack" alt="" decoding="async"></div>',
@@ -279,14 +279,13 @@ function bookMarkup() {
     '      <div class="book-progress" aria-hidden="true"><span id="bookProgress"></span></div>',
     '      <div class="book-meta">',
     '        <button class="book-start" id="bookStart" type="button">START <span aria-hidden="true">→</span></button>',
-    '        <span class="book-note" id="bookNote">14 PAGES / PROJECT BROCHURE</span>',
-    '        <a class="book-open" id="bookOpen" href="' + pages[0].src +
-      '" target="_blank" rel="noopener">Open page <span aria-hidden="true">↗</span></a>',
+    '        <span class="book-note" id="bookNote">14 PAGES / EN + AR</span>',
+    '        <button class="book-lang" id="bookLang" type="button" aria-label="Switch brochure language">العربية / AR</button>',
     '      </div>',
     '    </div>',
     '  </div>',
     '</section>',
-    '<script>window.__MRC_BROCHURE__ = ' + JSON.stringify(pages).replace(/</g, '\\u003c') + ';</script>'
+    '<script>window.__MRC_BROCHURE__ = ' + JSON.stringify(bookData).replace(/</g, '\\u003c') + ';</script>'
   ].join('\n');
 }
 
@@ -417,7 +416,7 @@ function buildPage(assetBase) {
     --mono: 'IBM Plex Mono', 'Courier New', monospace;
     --serif: 'Instrument Serif', Georgia, serif;
     --pad: clamp(22px, 6vw, 60px);
-    --section-y: clamp(54px, 7.5vw, 92px);
+    --section-y: clamp(54px, 8vw, 96px);
   }
 
   * { box-sizing: border-box; }
@@ -463,7 +462,7 @@ function buildPage(assetBase) {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 790px;
+    min-height: 800px;
     overflow: hidden;
     padding: 0 var(--pad);
     border-bottom: 1px solid var(--line);
@@ -701,7 +700,7 @@ function buildPage(assetBase) {
     width: 100%;
     max-width: 980px;
     margin: 0 auto;
-    padding: 46px var(--pad) 40px;
+    padding: 49px var(--pad) 43px;
   }
 
   .laurel {
@@ -883,29 +882,6 @@ function buildPage(assetBase) {
   }
 
   .brief-block p:last-child { margin-bottom: 0; }
-
-  .overview-strip {
-    position: relative;
-    margin: 60px 0 0;
-    overflow: hidden;
-  }
-
-  .overview-strip::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(5, 11, 16, 0.1), transparent 30%, rgba(5, 11, 16, 0.22));
-    pointer-events: none;
-  }
-
-  .overview-strip picture,
-  .overview-strip img { display: block; width: 100%; }
-
-  .overview-strip img {
-    aspect-ratio: 1440 / 222;
-    object-fit: cover;
-    filter: saturate(0.78) brightness(0.9) contrast(1.04);
-  }
 
   /* ---------------------------------------------------------- development */
   .development-head {
@@ -1101,8 +1077,6 @@ function buildPage(assetBase) {
     text-transform: uppercase;
   }
 
-  .poster-frame figcaption a,
-  .book-open,
   .video-meta a,
   .render-foot a {
     color: var(--ink);
@@ -1115,8 +1089,6 @@ function buildPage(assetBase) {
     padding-bottom: 2px;
   }
 
-  .poster-frame figcaption a:hover,
-  .book-open:hover,
   .video-meta a:hover,
   .render-foot a:hover { color: var(--cyan); }
 
@@ -1173,17 +1145,17 @@ function buildPage(assetBase) {
 
   .book:hover { cursor: default; }
 
-  .book.is-open { transform: translateX(50%); }
+  .book.is-open { transform: translateX(-50%); }
   .book[hidden], .single-book[hidden] { display: none; }
 
   .book::before {
     content: '';
     position: absolute;
-    right: -6px;
+    left: -6px;
     top: 4px;
     bottom: -6px;
     width: 7px;
-    border-radius: 0 2px 2px 0;
+    border-radius: 2px 0 0 2px;
     background: repeating-linear-gradient(180deg, #c9c2b4 0 1px, #827d73 1px 2px);
     opacity: 0.3;
     transform: translateZ(-10px);
@@ -1193,7 +1165,7 @@ function buildPage(assetBase) {
   .sheet {
     position: absolute;
     inset: 0;
-    transform-origin: left center;
+    transform-origin: right center;
     transform-style: preserve-3d;
     transition: transform 0.9s cubic-bezier(0.3, 0.1, 0.2, 1);
     will-change: transform;
@@ -1232,13 +1204,11 @@ function buildPage(assetBase) {
 
   .sheet-back { transform: rotateY(180deg); }
 
-  .book-end {
+  .sheet-end .sheet-front { transform: rotateY(0deg); }
+
+  .book-end-page {
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
+    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1248,22 +1218,17 @@ function buildPage(assetBase) {
       radial-gradient(ellipse at 50% 45%, rgba(90, 208, 216, 0.12), transparent 60%),
       linear-gradient(145deg, #0b1a22, #07131a);
     box-shadow: inset 0 0 0 1px rgba(238, 245, 246, 0.07);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateZ(-1px);
-    transition: opacity 0.45s ease;
+    text-align: center;
   }
 
-  .book.is-end .book-end { opacity: 1; visibility: visible; }
-
-  .book-end span {
+  .book-end-page span {
     color: var(--cyan);
     font-size: clamp(30px, 3.4vw, 46px);
     font-weight: 600;
     letter-spacing: -0.05em;
   }
 
-  .book-end small {
+  .book-end-page small {
     color: var(--faint);
     font-family: var(--mono);
     font-size: 8px;
@@ -1272,7 +1237,7 @@ function buildPage(assetBase) {
 
   .book-spine {
     position: absolute;
-    left: -1px;
+    right: -1px;
     top: 0;
     bottom: 0;
     z-index: 1000;
@@ -1308,12 +1273,12 @@ function buildPage(assetBase) {
   .single-page::before {
     content: '';
     position: absolute;
-    left: 0;
+    right: 0;
     top: 0;
     bottom: 0;
     z-index: 2;
     width: 22px;
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.36), transparent);
+    background: linear-gradient(270deg, rgba(0, 0, 0, 0.36), transparent);
     pointer-events: none;
   }
 
@@ -1330,7 +1295,7 @@ function buildPage(assetBase) {
     position: absolute;
     inset: 0;
     z-index: 4;
-    transform-origin: left center;
+    transform-origin: right center;
     transform-style: preserve-3d;
     visibility: hidden;
     transition: transform 0.62s cubic-bezier(0.3, 0.1, 0.2, 1);
@@ -1453,7 +1418,20 @@ function buildPage(assetBase) {
     25%, 75% { opacity: 1; }
   }
 
-  .book-open { flex: 0 0 auto; }
+  .book-lang {
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    border: 1px solid rgba(238, 245, 246, 0.24);
+    background: rgba(5, 11, 16, 0.55);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+
+  .book-lang:hover { border-color: var(--cyan); color: var(--cyan); }
 
   /* ---------------------------------------------------------------- video */
   .video-frame {
@@ -1878,8 +1856,6 @@ function buildPage(assetBase) {
     .brief-block + .brief-block { margin-top: 26px; padding-top: 24px; }
     .brief-block h3 { font-size: 13px; }
     .brief-block p { margin-bottom: 15px; font-size: 13px; line-height: 1.84; }
-    .overview-strip { margin-top: 34px; }
-    .overview-strip img { aspect-ratio: 1440 / 300; }
 
     .development-head { display: block; margin: 26px 0 24px; }
     .development-hint { margin-top: 16px; font-size: 7px; }
@@ -1936,7 +1912,7 @@ function buildPage(assetBase) {
     .book-progress { margin-top: 12px; }
     .book-meta { margin-top: 16px; flex-wrap: wrap; gap: 12px; }
     .book-note { font-size: 7px; }
-    .book-open { font-size: 7px; }
+    .book-lang { font-size: 7px; }
     .book-start { font-size: 7px; padding: 6px 9px; }
 
     .video-frame { margin-top: 26px; }
@@ -2054,7 +2030,7 @@ ${renderViewerMarkup()}
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var pages = window.__MRC_BROCHURE__ || [];
+  var bookData = window.__MRC_BROCHURE__ || { en: [], ar: [] };
 
   function pad2(number) {
     return (number < 10 ? '0' : '') + number;
@@ -2117,8 +2093,9 @@ ${renderViewerMarkup()}
   var bookCount = document.getElementById('bookCount');
   var bookTitle = document.getElementById('bookTitle');
   var bookProgress = document.getElementById('bookProgress');
-  var bookOpen = document.getElementById('bookOpen');
   var bookNote = document.getElementById('bookNote');
+  var bookLang = document.getElementById('bookLang');
+  var bookEndLabel = document.getElementById('bookEndLabel');
   var singleBook = document.getElementById('singleBook');
   var singleImage = document.getElementById('singleImage');
   var singleLeaf = document.getElementById('singleLeaf');
@@ -2128,83 +2105,156 @@ ${renderViewerMarkup()}
   var singleMode = false;
   var currentSpread = 0;
   var currentPage = 0;
+  var currentLang = 'en';
   var bookBusy = false;
 
   function isSingleMode() {
     return window.matchMedia && window.matchMedia('(max-width: 860px)').matches;
   }
 
-  function pageTitle(index) {
-    return pages[index] ? pages[index].title : '';
+  function languagePages(lang) {
+    var set = bookData[lang];
+    return Array.isArray(set) && set.length ? set : (bookData.en || []);
   }
 
-  function pageSrc(index) {
-    return pages[index] ? pages[index].src : '';
+  function pageTitle(index, lang) {
+    var set = languagePages(lang || currentLang);
+    return set[index] ? set[index].title : '';
   }
 
-  function setBookOpen(pageIndex) {
-    if (!bookOpen || !pages[pageIndex]) return;
-    bookOpen.href = pages[pageIndex].src;
-    bookOpen.setAttribute('aria-label', 'Open brochure page ' + (pageIndex + 1) +
-      ' in a new tab');
+  function pageSrc(index, lang) {
+    var set = languagePages(lang || currentLang);
+    return set[index] ? set[index].src : '';
+  }
+
+  function sheetImage(sheetIndex, side) {
+    var sheet = sheets[sheetIndex];
+    if (!sheet) return null;
+    return sheet.querySelector('.sheet-' + side + ' img');
+  }
+
+  function ensureSheetImage(sheetIndex, side, force) {
+    var image = sheetImage(sheetIndex, side);
+    if (!image) return;
+    var pageIndex = side === 'front' ? sheetIndex * 2 : sheetIndex * 2 + 1;
+    var set = languagePages(currentLang);
+    if (pageIndex >= set.length) return;
+    var source = pageSrc(pageIndex);
+    if (!source) return;
+    if (force || image.getAttribute('src') !== source) {
+      image.src = source;
+    }
+    image.alt = 'Project brochure page ' + (pageIndex + 1) + ': ' +
+      pageTitle(pageIndex) + ' (' + (currentLang === 'ar' ? 'Arabic' : 'English') + ')';
+  }
+
+  function preloadPage(index) {
+    var set = languagePages(currentLang);
+    if (index < 0 || index >= set.length) return;
+    var image = new Image();
+    image.src = pageSrc(index);
+  }
+
+  function prepareSpread() {
+    if (currentSpread === 0) {
+      ensureSheetImage(0, 'front');
+      ensureSheetImage(0, 'back');
+      ensureSheetImage(1, 'front');
+      preloadPage(3);
+      return;
+    }
+
+    ensureSheetImage(currentSpread - 1, 'back');
+    if (currentSpread < 7) ensureSheetImage(currentSpread, 'front');
+
+    // Warm the next spread, then the previous spread, without loading all 14
+    // pages at once.
+    if (currentSpread < 7) {
+      ensureSheetImage(currentSpread, 'back');
+      ensureSheetImage(currentSpread + 1, 'front');
+      preloadPage(currentSpread * 2 + 3);
+    }
+    if (currentSpread > 1) {
+      ensureSheetImage(currentSpread - 2, 'back');
+      ensureSheetImage(currentSpread - 1, 'front');
+      preloadPage(currentSpread * 2 - 4);
+    }
   }
 
   function updateBookHud() {
-    if (!pages.length) return;
+    var set = languagePages(currentLang);
+    if (!set.length) return;
+
+    if (bookStart) {
+      bookStart.innerHTML = (currentLang === 'ar' ? 'ابدأ' : 'START') +
+        ' <span aria-hidden="true">→</span>';
+    }
+    if (bookLang) {
+      bookLang.textContent = currentLang === 'en' ? 'العربية / AR' : 'ENGLISH / EN';
+      bookLang.setAttribute('aria-label',
+        currentLang === 'en' ? 'Switch brochure to Arabic' : 'Switch brochure to English');
+    }
+    if (bookNote) {
+      bookNote.textContent = '14 PAGES / ' + (currentLang === 'ar' ? 'AR' : 'EN');
+    }
+    if (bookEndLabel) {
+      bookEndLabel.textContent = currentLang === 'ar'
+        ? 'نهاية الكتيب / 14 صفحة'
+        : 'END OF BROCHURE / 14 PAGES';
+    }
+
     if (singleMode) {
-      bookCount.textContent = pad2(currentPage + 1) + ' / ' + pad2(pages.length);
+      bookCount.textContent = pad2(currentPage + 1) + ' / ' + pad2(set.length);
       bookTitle.textContent = pageTitle(currentPage);
-      bookProgress.style.width = ((currentPage + 1) / pages.length * 100) + '%';
+      bookProgress.style.width = ((currentPage + 1) / set.length * 100) + '%';
       bookStart.classList.toggle('is-hidden', currentPage > 0);
       bookPrev.disabled = currentPage === 0;
-      bookNext.disabled = currentPage === pages.length - 1;
-      setBookOpen(currentPage);
+      bookNext.disabled = currentPage === set.length - 1;
       return;
     }
 
     if (currentSpread === 0) {
-      bookCount.textContent = '01 / ' + pad2(pages.length);
+      bookCount.textContent = '01 / ' + pad2(set.length);
       bookTitle.textContent = pageTitle(0);
-      bookProgress.style.width = (1 / pages.length * 100) + '%';
+      bookProgress.style.width = (1 / set.length * 100) + '%';
       bookStart.classList.remove('is-hidden');
       bookPrev.disabled = true;
       bookNext.disabled = false;
-      setBookOpen(0);
       return;
     }
 
-    var left = currentSpread * 2 - 1;
-    var right = currentSpread * 2;
-    if (right < pages.length) {
-      bookCount.textContent = pad2(left + 1) + '–' + pad2(right + 1) + ' / ' + pad2(pages.length);
-      bookTitle.textContent = pageTitle(left) + ' / ' + pageTitle(right);
-      bookProgress.style.width = ((right + 1) / pages.length * 100) + '%';
+    var right = currentSpread * 2 - 1;
+    var left = currentSpread * 2;
+    if (left < set.length) {
+      bookCount.textContent = pad2(right + 1) + '–' + pad2(left + 1) + ' / ' + pad2(set.length);
+      bookTitle.textContent = pageTitle(right) + ' / ' + pageTitle(left);
+      bookProgress.style.width = ((left + 1) / set.length * 100) + '%';
       bookStart.classList.add('is-hidden');
       bookPrev.disabled = false;
       bookNext.disabled = currentSpread >= 7;
-      setBookOpen(right);
       return;
     }
 
-    bookCount.textContent = pad2(pages.length) + ' / ' + pad2(pages.length);
-    bookTitle.textContent = pageTitle(pages.length - 1);
+    bookCount.textContent = pad2(set.length) + ' / ' + pad2(set.length);
+    bookTitle.textContent = pageTitle(set.length - 1);
     bookProgress.style.width = '100%';
     bookStart.classList.add('is-hidden');
     bookPrev.disabled = false;
     bookNext.disabled = true;
-    setBookOpen(pages.length - 1);
   }
 
   function applySpread() {
     book.classList.toggle('is-open', currentSpread > 0);
-    book.classList.toggle('is-end', currentSpread >= 7);
     if (bookStage) bookStage.classList.toggle('is-open', currentSpread > 0);
+    book.style.transform = currentSpread > 0 ? 'translateX(-50%)' : 'translateX(0)';
     sheets.forEach(function (sheet, index) {
       sheet.style.transform = index < currentSpread ? 'rotateY(180deg)' : 'rotateY(0deg)';
       if (!sheet.classList.contains('is-turning')) {
         sheet.style.zIndex = index < currentSpread ? String(index + 1) : String(100 - index);
       }
     });
+    prepareSpread();
+    updateBookHud();
   }
 
   function goSpread(next) {
@@ -2215,7 +2265,6 @@ ${renderViewerMarkup()}
     if (sheets[turning]) sheets[turning].classList.add('is-turning');
     currentSpread = next;
     applySpread();
-    updateBookHud();
     bookBusy = true;
     window.setTimeout(function () {
       if (sheets[turning]) sheets[turning].classList.remove('is-turning');
@@ -2226,19 +2275,24 @@ ${renderViewerMarkup()}
 
   function showSingle(index) {
     if (bookBusy) return;
-    index = clamp(index, 0, pages.length - 1);
+    var set = languagePages(currentLang);
+    index = clamp(index, 0, set.length - 1);
     if (index === currentPage) return;
     var direction = index > currentPage ? 1 : -1;
     singleImage.src = pageSrc(index);
-    singleLeafFront.src = pageSrc(currentPage);
-    singleLeafBack.src = pageSrc(index);
+    singleImage.alt = 'Project brochure page ' + (index + 1) + ': ' +
+      pageTitle(index) + ' (' + (currentLang === 'ar' ? 'Arabic' : 'English') + ')';
+    singleLeafFront.src = pageSrc(direction > 0 ? currentPage : index);
+    singleLeafFront.alt = singleImage.alt;
+    singleLeafBack.src = pageSrc(direction > 0 ? index : currentPage);
+    singleLeafBack.alt = singleImage.alt;
     singleLeaf.classList.add('is-visible');
     singleLeaf.style.transition = 'none';
-    singleLeaf.style.transform = direction > 0 ? 'rotateY(0deg)' : 'rotateY(-180deg)';
+    singleLeaf.style.transform = direction > 0 ? 'rotateY(0deg)' : 'rotateY(180deg)';
     // Force the starting frame before animating.
     void singleLeaf.offsetWidth;
     singleLeaf.style.transition = '';
-    singleLeaf.style.transform = direction > 0 ? 'rotateY(-180deg)' : 'rotateY(0deg)';
+    singleLeaf.style.transform = direction > 0 ? 'rotateY(180deg)' : 'rotateY(0deg)';
     currentPage = index;
     updateBookHud();
     bookBusy = true;
@@ -2249,27 +2303,46 @@ ${renderViewerMarkup()}
     }, reduceMotion ? 20 : 660);
   }
 
+  function setBookLanguage(lang) {
+    if (lang === currentLang || !languagePages(lang).length) return;
+    currentLang = lang;
+    if (singleMode) {
+      singleImage.src = pageSrc(currentPage);
+      singleImage.alt = 'Project brochure page ' + (currentPage + 1) + ': ' +
+        pageTitle(currentPage) + ' (' + (lang === 'ar' ? 'Arabic' : 'English') + ')';
+      preloadPage(currentPage + 1);
+      preloadPage(currentPage - 1);
+      updateBookHud();
+    } else {
+      // The visible spread is replaced in place; hidden sheets keep their old
+      // sources until they become visible again.
+      applySpread();
+    }
+  }
+
   function syncMode(force) {
     var nextMode = isSingleMode();
     if (!force && nextMode === singleMode) return;
     if (nextMode) {
-      currentPage = currentSpread === 0 ? 0 : clamp(currentSpread * 2, 0, pages.length - 1);
+      currentPage = currentSpread === 0 ? 0 : clamp(currentSpread * 2, 0, 13);
       singleMode = true;
       book.hidden = true;
       singleBook.hidden = false;
       singleBook.style.display = 'block';
       if (bookStage) bookStage.classList.remove('is-open');
       singleImage.src = pageSrc(currentPage);
+      singleImage.alt = 'Project brochure page ' + (currentPage + 1) + ': ' +
+        pageTitle(currentPage) + ' (' + (currentLang === 'ar' ? 'Arabic' : 'English') + ')';
+      preloadPage(currentPage + 1);
+      preloadPage(currentPage - 1);
       updateBookHud();
     } else {
-      currentSpread = currentPage === 0 ? 0 : 7;
-      if (currentPage > 0) currentSpread = clamp(Math.ceil(currentPage / 2), 1, 7);
+      currentSpread = currentPage === 0 ? 0 : clamp(Math.floor((currentPage + 1) / 2), 1, 7);
       singleMode = false;
       book.hidden = false;
       singleBook.hidden = true;
       singleBook.style.display = '';
       applySpread();
-      updateBookHud();
     }
   }
 
@@ -2286,6 +2359,11 @@ ${renderViewerMarkup()}
   if (bookPrev) bookPrev.addEventListener('click', prevBook);
   if (bookNext) bookNext.addEventListener('click', nextBook);
   if (bookStart) bookStart.addEventListener('click', nextBook);
+  if (bookLang) {
+    bookLang.addEventListener('click', function () {
+      setBookLanguage(currentLang === 'en' ? 'ar' : 'en');
+    });
+  }
 
   if (bookStage) {
     bookStage.addEventListener('keydown', function (event) {
@@ -2311,16 +2389,9 @@ ${renderViewerMarkup()}
     }, { passive: true });
   }
 
-  if (pages.length) {
-    pages.slice(0, 4).forEach(function (page) {
-      var image = new Image();
-      image.src = page.src;
-    });
+  if (languagePages('en').length) {
     syncMode(true);
     updateBookHud();
-    if (bookNote) {
-      bookNote.textContent = '14 PAGES / PROJECT BROCHURE';
-    }
   }
 
   /* ------------------------------------------------------------- renders */

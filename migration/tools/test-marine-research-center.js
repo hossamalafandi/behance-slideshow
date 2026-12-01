@@ -4,9 +4,9 @@
 /**
  * Local Marine Research Center page suite.
  *
- * Loads the page in Behance-like frames at 987x6995 and 390x6995 and exercises
- * the 3D brochure book, the eight sketch insights and the 14-render viewer.
- * Remote images and fonts are stubbed so the suite is deterministic.
+ * Loads the page in Behance-like frames at 987x6885 and 390x6885 and exercises
+ * the right-bound brochure book, the eight sketch insights and the 14-render
+ * viewer. Remote images and fonts are stubbed so the suite is deterministic.
  */
 
 const fs = require('fs');
@@ -106,16 +106,15 @@ function staticChecks() {
         return true;
       });
     })());
-  check('page has 1 hero, 2 brief PNGs, 1 wide strip, 1 poster and 5 tools',
+  check('page has 1 hero, 2 brief PNGs, 1 poster and 5 tools',
     hero.length === 1 && brief.length === 2 && poster.length === 1 &&
-      tools.length === 5 &&
-      production.includes('overview-old-1440.jpg'),
+      tools.length === 5,
     [hero.length, brief.length, poster.length, tools.length].join('/'));
-  check('page has 37 images',
-    images.length === 37, images.length);
+  check('page has 36 images',
+    images.length === 36, images.length);
   check('only the hero, brochure cover and render stage are explicitly eager',
     images.filter(tag => /loading="eager"/.test(tag)).length === 3 &&
-      images.filter(tag => /loading="lazy"/.test(tag)).length === 30);
+      images.filter(tag => /loading="lazy"/.test(tag)).length === 16);
   check('hero uses the 1920 desktop file and 768 phone source',
     attr(hero[0] || '', 'src') ===
       data.assetUrl(data.PRODUCTION_ASSET_BASE, 'hero', 1920) &&
@@ -125,15 +124,15 @@ function staticChecks() {
     production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-1', 960, 'png')) &&
       production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-1', 640, 'png')) &&
       production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-2', 960, 'png')) &&
-      production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-2', 640, 'png')) &&
-      production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'overview-old', 1440)) &&
-      production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'overview-old', 760)));
+      production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-2', 640, 'png')));
   check('poster uses the 1280, 2048 and 768 local assets',
     production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'poster', 1280)) &&
       production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'poster', 2048)) &&
       production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'poster', 768)));
-  check('all 14 brochure pages use the exact Imgur URLs',
+  check('all 14 English brochure pages use the lighter h images',
     data.BROCHURE.every(page => production.includes(data.brochureUrl(page))));
+  check('all 14 Arabic brochure pages use the lighter h images',
+    data.BROCHURE_AR.every(page => production.includes(data.brochureUrl(page))));
   check('all 14 renders use the exact Imgur originals and h thumbnails',
     data.RENDERS.every(render => production.includes(data.renderUrl(render.id)) &&
       production.includes(data.renderThumbUrl(render.id))));
@@ -141,8 +140,8 @@ function staticChecks() {
     data.SKETCHES.every(sketch => production.includes(data.sketchUrl(sketch))));
   check('all 5 tool logos use the exact Imgur PNGs',
     tools.every((tag, index) => attr(tag, 'src') === data.toolUrl(data.TOOLS[index].id)));
-  check('page has 7 book sheets and 14 render dots',
-    (production.match(/class="sheet"/g) || []).length === 7 &&
+  check('page has 8 book sheets and 14 render dots',
+    (production.match(/class="sheet(?: |")/g) || []).length === 8 &&
       (production.match(/<button class="render-dot/g) || []).length === 14);
   check('page has 8 sketch cards',
     (production.match(/class="sketch-card/g) || []).length === 8);
@@ -151,27 +150,29 @@ function staticChecks() {
   check('page has the 3D book, single-page book and render viewer',
     production.includes('id="book"') && production.includes('id="singleBook"') &&
       production.includes('id="renderViewer"') && production.includes('id="bookStage"'));
-  check('external links include the award, project, Vimeo and poster',
+  check('page has no open-page or open-poster links',
+    !production.includes('id="bookOpen"') && !/Open page/i.test(production) &&
+      !/Open full poster/i.test(production));
+  check('external links include the award, project and Vimeo',
     production.includes('href="' + data.LINKS.award + '"') &&
       production.includes('href="' + data.LINKS.project + '"') &&
       production.includes('href="' + data.VIDEO.url + '"') &&
-      production.includes('href="' + data.assetUrl(data.PRODUCTION_ASSET_BASE, 'poster', 2048) + '"'));
+      (production.match(/target="_blank"/g) || []).length === 3);
   check('page uses no storage, cookies, or messaging',
     !/localStorage|sessionStorage|indexedDB|document\.cookie|postMessage|BroadcastChannel/i
       .test(production));
   check('page has no external scripts', !/<script\b[^>]*\bsrc=/i.test(production));
-  check('page keeps the fixed 6995 px embed height',
-    data.EMBED_HEIGHT === 6995 && data.EMBED_WIDTH === '100%');
+  check('page keeps the fixed 6885 px embed height',
+    data.EMBED_HEIGHT === 6885 && data.EMBED_WIDTH === '100%');
   check('page has the phone and single-book breakpoints',
     /@media \(max-width: 700px\)/.test(production) &&
       /@media \(max-width: 860px\)/.test(production));
   check('page keeps the exact copyright',
     production.includes(data.COPYRIGHT_TEXT));
-  check('all 11 page assets exist on disk',
+  check('all 9 page assets exist on disk',
     ['hero-1920.jpg', 'hero-768.jpg',
       'brief-1-960.png', 'brief-1-640.png',
       'brief-2-960.png', 'brief-2-640.png',
-      'overview-old-1440.jpg', 'overview-old-760.jpg',
       'poster-2048.jpg', 'poster-1280.jpg', 'poster-768.jpg']
       .every(name => fs.existsSync(path.join(ASSET_DIR, name))));
   check('preview uses local page assets',
@@ -220,7 +221,7 @@ async function findPageFrame(page) {
     for (const frame of page.frames()) {
       try {
         const ready = await frame.evaluate(() =>
-          document.querySelectorAll('.sheet').length === 7 &&
+          document.querySelectorAll('.sheet').length === 8 &&
           document.querySelectorAll('.render-dot').length === 14 &&
           document.querySelectorAll('.sketch-card').length === 8);
         if (ready) return frame;
@@ -251,24 +252,24 @@ async function runViewport(browser, base, label, width) {
     assert(frame, 'page frame did not load');
 
     await frame.waitForFunction(() =>
-      document.querySelectorAll('.sheet').length === 7 &&
+      document.querySelectorAll('.sheet').length === 8 &&
       document.querySelectorAll('.render-dot').length === 14 &&
       document.querySelectorAll('.sketch-card').length === 8, null,
       { timeout: 30000, polling: 100 });
     try {
       await frame.waitForFunction((phone) => {
-        const parts = ['.hero img', '.overview-figure img', '.overview-strip img',
+        const parts = ['.hero img', '.overview-figure img',
           '.poster-frame img', '#renderStageImage', '.tools-row img'];
-        parts.push(phone ? '#singleImage' : '.sheet-front img');
+        parts.push(phone ? '#singleImage' : '.sheet[data-sheet="0"] .sheet-front img');
         const selected = Array.from(document.querySelectorAll(parts.join(', ')));
-        return selected.length === (phone ? 12 : 18) &&
+        return selected.length === 11 &&
           selected.every(image => image.complete && image.naturalWidth > 0);
       }, width <= 700, { timeout: 30000, polling: 100 });
     } catch (error) {
       const debug = await frame.evaluate((phone) => {
-        const parts = ['.hero img', '.overview-figure img', '.overview-strip img',
+        const parts = ['.hero img', '.overview-figure img',
           '.poster-frame img', '#renderStageImage', '.tools-row img'];
-        parts.push(phone ? '#singleImage' : '.sheet-front img');
+        parts.push(phone ? '#singleImage' : '.sheet[data-sheet="0"] .sheet-front img');
         return Array.from(document.querySelectorAll(parts.join(', '))).map(image => ({
           src: image.getAttribute('src'),
           complete: image.complete,
@@ -311,9 +312,9 @@ async function runViewport(browser, base, label, width) {
         body: [document.body.scrollWidth, document.body.scrollHeight],
         main: rect(document.getElementById('page')),
         hero: sourceOf(document.querySelector('.hero img')),
-        brief: Array.from(document.querySelectorAll('.overview-figure img, .overview-strip img')).map(sourceOf),
+        brief: Array.from(document.querySelectorAll('.overview-figure img')).map(sourceOf),
         poster: sourceOf(document.querySelector('.poster-frame img')),
-        sheets: Array.from(document.querySelectorAll('.sheet-front img')).map(sourceOf),
+        cover: sourceOf(document.querySelector('.sheet[data-sheet="0"] .sheet-front img')),
         single: document.getElementById('singleImage').getAttribute('src'),
         stage: document.getElementById('renderStageImage').getAttribute('src'),
         tools: Array.from(document.querySelectorAll('.tool img')).map(image => image.src),
@@ -323,7 +324,8 @@ async function runViewport(browser, base, label, width) {
         bookTitle: document.getElementById('bookTitle').textContent,
         bookPrev: document.getElementById('bookPrev').disabled,
         bookNext: document.getElementById('bookNext').disabled,
-        bookOpen: document.getElementById('bookOpen').getAttribute('href'),
+        bookLang: document.getElementById('bookLang').textContent,
+        bookTransform: document.getElementById('book').style.transform,
         vimeo: document.querySelector('.video-frame iframe').getAttribute('src'),
         bookVisible: !document.getElementById('book').hidden,
         singleVisible: !document.getElementById('singleBook').hidden,
@@ -345,17 +347,25 @@ async function runViewport(browser, base, label, width) {
     check(label + ': hero uses the right source',
       state.hero.includes(width <= 700 ? 'hero-768.jpg' : 'hero-1920.jpg'));
     check(label + ': overview images use the right sources',
-      state.brief.length === 3 &&
+      state.brief.length === 2 &&
         state.brief[0].includes(width <= 700 ? 'brief-1-640.png' : 'brief-1-960.png') &&
-        state.brief[1].includes(width <= 700 ? 'brief-2-640.png' : 'brief-2-960.png') &&
-        state.brief[2].includes(width <= 700 ? 'overview-old-760.jpg' : 'overview-old-1440.jpg'));
+        state.brief[1].includes(width <= 700 ? 'brief-2-640.png' : 'brief-2-960.png'));
     check(label + ': poster uses the right source',
       state.poster.includes(width <= 700 ? 'poster-768.jpg'
         : (state.poster.includes('poster-2048.jpg') ? 'poster-2048.jpg' : 'poster-1280.jpg')));
-    check(label + ': seven brochure sheets start on the exact pages',
-      state.sheets.length === 7 &&
-        state.sheets.every((src, index) =>
-          src === data.brochureUrl(data.BROCHURE[index * 2])));
+    check(label + ': the book starts on the lighter English cover',
+      (width <= 700 ? state.single === data.brochureUrl(data.BROCHURE[0])
+        : state.cover === data.brochureUrl(data.BROCHURE[0])));
+    check(label + ': the book carries both English and Arabic page sets',
+      await frame.evaluate(expected => {
+        const book = window.__MRC_BROCHURE__ || {};
+        return book.en && book.ar && book.en.length === 14 && book.ar.length === 14 &&
+          book.en.every((page, index) => page.src === expected.en[index]) &&
+          book.ar.every((page, index) => page.src === expected.ar[index]);
+      }, {
+        en: data.BROCHURE.map(page => data.brochureUrl(page)),
+        ar: data.BROCHURE_AR.map(page => data.brochureUrl(page))
+      }));
     check(label + ': render stage starts with the first render',
       state.stage === (width <= 700
         ? data.renderThumbUrl(data.RENDERS[0].id)
@@ -368,7 +378,7 @@ async function runViewport(browser, base, label, width) {
     check(label + ': book starts on the cover',
       state.bookCount === '01 / 14' && state.bookTitle === 'COVER' &&
         state.bookPrev === true && state.bookNext === false &&
-        state.bookOpen === data.brochureUrl(data.BROCHURE[0]) &&
+        state.bookLang === 'العربية / AR' &&
         (width <= 700 ? !state.bookVisible && state.singleVisible
           : state.bookVisible && !state.singleVisible),
       JSON.stringify({ count: state.bookCount, book: state.bookVisible, single: state.singleVisible }));
@@ -396,16 +406,35 @@ async function runViewport(browser, base, label, width) {
         prev: document.getElementById('bookPrev').disabled,
         next: document.getElementById('bookNext').disabled,
         open: document.getElementById('book').classList.contains('is-open'),
-        end: document.getElementById('book').classList.contains('is-end'),
         transform: document.querySelector('.sheet').style.transform,
-        href: document.getElementById('bookOpen').getAttribute('href')
+        bookTransform: document.getElementById('book').style.transform,
+        right: document.querySelector('.sheet[data-sheet="0"] .sheet-back img').getAttribute('src'),
+        left: document.querySelector('.sheet[data-sheet="1"] .sheet-front img').getAttribute('src')
       }));
-      check(label + ': the cover opens into the concept/site spread',
+      check(label + ': the cover opens into the right-bound concept/site spread',
         opened.count === '02–03 / 14' && opened.title === 'CONCEPT / SITE' &&
-          opened.prev === false && opened.next === false && opened.open && !opened.end &&
+          opened.prev === false && opened.next === false && opened.open &&
           opened.transform === 'rotateY(180deg)' &&
-          opened.href === data.brochureUrl(data.BROCHURE[2]),
+          opened.bookTransform === 'translateX(-50%)' &&
+          opened.right === data.brochureUrl(data.BROCHURE[1]) &&
+          opened.left === data.brochureUrl(data.BROCHURE[2]),
         JSON.stringify(opened));
+
+      await frame.click('#bookLang');
+      await wait(500);
+      const arabic = await frame.evaluate(() => ({
+        title: document.getElementById('bookTitle').textContent,
+        lang: document.getElementById('bookLang').textContent,
+        right: document.querySelector('.sheet[data-sheet="0"] .sheet-back img').getAttribute('src'),
+        left: document.querySelector('.sheet[data-sheet="1"] .sheet-front img').getAttribute('src')
+      }));
+      check(label + ': the language switch turns the spread into Arabic',
+        arabic.title === 'المفهوم / الموقع' && arabic.lang === 'ENGLISH / EN' &&
+          arabic.right === data.brochureUrl(data.BROCHURE_AR[1]) &&
+          arabic.left === data.brochureUrl(data.BROCHURE_AR[2]),
+        JSON.stringify(arabic));
+      await frame.click('#bookLang');
+      await wait(400);
 
       await frame.click('#bookNext');
       await wait(1100);
@@ -429,13 +458,13 @@ async function runViewport(browser, base, label, width) {
         count: document.getElementById('bookCount').textContent,
         title: document.getElementById('bookTitle').textContent,
         next: document.getElementById('bookNext').disabled,
-        end: document.getElementById('book').classList.contains('is-end'),
-        href: document.getElementById('bookOpen').getAttribute('href')
+        back: document.querySelector('.sheet[data-sheet="6"] .sheet-back img').getAttribute('src'),
+        endVisible: getComputedStyle(document.querySelector('.sheet-end')).display !== 'none'
       }));
       check(label + ': the book reaches the back cover and closing page',
         last.count === '14 / 14' && last.title === 'BACK COVER' &&
-          last.next === true && last.end &&
-          last.href === data.brochureUrl(data.BROCHURE[13]),
+          last.next === true && last.endVisible &&
+          last.back === data.brochureUrl(data.BROCHURE[13]),
         JSON.stringify(last));
 
       await frame.click('#renderDots .render-dot[data-index="4"]');
@@ -501,14 +530,23 @@ async function runViewport(browser, base, label, width) {
         count: document.getElementById('bookCount').textContent,
         title: document.getElementById('bookTitle').textContent,
         src: document.getElementById('singleImage').getAttribute('src'),
-        href: document.getElementById('bookOpen').getAttribute('href'),
         prev: document.getElementById('bookPrev').disabled
       }));
       check(label + ': the phone book turns to page two',
         page2.count === '02 / 14' && page2.title === 'CONCEPT' &&
-          page2.src === data.brochureUrl(data.BROCHURE[1]) &&
-          page2.href === data.brochureUrl(data.BROCHURE[1]) && page2.prev === false,
+          page2.src === data.brochureUrl(data.BROCHURE[1]) && page2.prev === false,
         JSON.stringify(page2));
+
+      await frame.click('#bookLang');
+      await wait(400);
+      check(label + ': the phone language switch shows the Arabic page',
+        await frame.evaluate(expected =>
+          document.getElementById('singleImage').getAttribute('src') === expected &&
+          document.getElementById('bookTitle').textContent === 'المفهوم' &&
+          document.getElementById('bookLang').textContent === 'ENGLISH / EN',
+          data.brochureUrl(data.BROCHURE_AR[1])));
+      await frame.click('#bookLang');
+      await wait(400);
 
       await frame.click('#bookNext');
       await wait(800);
@@ -597,11 +635,11 @@ async function main() {
       behanceFrames: [BEHANCE_WIDTH + 'x' + BEHANCE_HEIGHT,
         PHONE_WIDTH + 'x' + BEHANCE_HEIGHT],
       brochurePages: data.BROCHURE.length,
-      bookSheets: 7,
+      bookSheets: 8,
       renders: data.RENDERS.length,
       sketches: data.SKETCHES.length,
       tools: data.TOOLS.length,
-      assets: 11
+      assets: 9
     },
     browser: browser ? 'Chrome ' + browser.version() : null,
     checks: checks.length,

@@ -256,22 +256,23 @@ Date: 2026-11-30; revised 2026-12-01 for the faithful rebuild. Owner-approved
 scope: the standalone Marine Research Center page served at
 `?page=marine-research-center`, and nothing else.
 
-Google Sites serves the page hero, two brief PNGs, wide existing-building strip
-and master poster with cross-site blocking headers, so they cannot be loaded
-inside a Behance iframe:
+Google Sites serves the page hero, two brief PNGs and master poster with
+cross-site blocking headers, so they cannot be loaded inside a Behance iframe:
 
-- 11 optimized derivatives live in `assets/marine-research-center/`: a
+- 9 optimized derivatives live in `assets/marine-research-center/`: a
   1920/768 px hero, 960/640 px PNG versions of the two transparent brief
-  images, 1440/760 px versions of the wide existing-building strip, and
-  2048/1280/768 px versions of the poster.
+  images, and 2048/1280/768 px versions of the poster.
 - They are served through jsDelivr at
   `https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/marine-research-center/`.
 - The first two images remain transparent PNGs so they sit directly on the
   page background; they are not flattened into JPEG boxes.
 - The document uses the owner's Vimeo film (`vimeo.com/1245914038`), not the old
   Google Drive preview.
-- The 14 brochure pages, 14 renders and 8 sketches keep their exact Imgur URLs;
-  the 5 tool logos keep their exact Imgur PNG URLs.
+- The 14 English and 14 Arabic brochure pages use Imgur's lighter `h` derivatives
+  (`725 × 1024`, about 120–215 KB each) instead of the full originals, to reduce
+  the book's first load. The exact Imgur IDs are unchanged.
+- The 14 renders and 8 sketches keep their exact Imgur URLs; the 5 tool logos
+  keep their exact Imgur PNG URLs.
 - No slideshow image was copied, resized, proxied, or rehosted. The 48
   slideshows remain governed by sections 1–6.
 - This exception does not authorize copying any other Google Sites image or any

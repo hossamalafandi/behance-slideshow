@@ -14,7 +14,7 @@ original 48 slideshow routes and 38 TOOLS USED strips.
   `AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA`
 - Base URL:
   `https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec`
-- Current deployed version: **38**
+- Current deployed version: **39**
 - Git `main` HEAD: `dd1ca13` (Marine Research Center rebuild).
 - Deployment command (local clasp is in `migration/tools/node_modules/.bin`):
   `..\tools\node_modules\.bin\clasp.cmd push --force`
@@ -31,7 +31,7 @@ original 48 slideshow routes and 38 TOOLS USED strips.
 | `?page=college-of-architecture-and-arts` | `CollegeOfArchitectureAndArts.html` | 2800 | Complete; 2 board plates + zoom viewer; 7 renders; phone fullscreen |
 | `?page=african-cafeteria` | `AfricanCafeteria.html` | 3980 | Complete; 5-material rail; 2 board plates + zoom viewer; 8 renders |
 | `?page=residentia-neighborhood-in-hama-1` | `ResidentiaNeighborhood.html` | 4100 | Complete; 7-block diagram; 4 sheet viewer; 12 aerial renders |
-| `?page=marine-research-center` | `MarineResearchCenter.html` | 6995 | Complete; original order; 3D brochure book; 8 sketches; 14 renders; Vimeo film |
+| `?page=marine-research-center` | `MarineResearchCenter.html` | 6885 | Complete; original order; right-bound EN/AR book; 8 sketches; 14 renders; Vimeo film |
 
 Every page is independent. The 48 `?slide=` and 38 `?tools=` routes are
 unchanged.
@@ -63,7 +63,7 @@ unchanged.
 | College of Architecture and Arts local / live | 69/69 / 76/76 |
 | African Cafeteria local / live | 75/75 / 86/86 |
 | Residentia Neighborhood local / live | 74/74 / 86/86 |
-| Marine Research Center local / live | 81/81 / 81/81 |
+| Marine Research Center local / live | 87/87 / 87/87 |
 | All 48 live slideshows | 339/339 (shared code unchanged) |
 | Live phone fit | 64/64 (shared code unchanged) |
 
@@ -116,7 +116,7 @@ node validate.js
 - `COLLEGE_OF_ARCHITECTURE_AND_ARTS_EMBED.md` â€” height 2800
 - `AFRICAN_CAFETERIA_EMBED.md` â€” height 3980
 - `RESIDENTIA_NEIGHBORHOOD_EMBED.md` â€” height 4100
-- `MARINE_RESEARCH_CENTER_EMBED.md` - height 6995
+- `MARINE_RESEARCH_CENTER_EMBED.md` - height 6885
 
 Nothing has been published or replaced on Behance. All embeds are delivered for
 manual copy/paste.

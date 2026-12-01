@@ -21,7 +21,7 @@ const DEPLOYMENT_ID =
 
 const PAGE_TITLE = 'Marine Research Center — Hossam Alafandi';
 const PAGE_CODE = 'marine-research-center';
-const EMBED_HEIGHT = 6995;
+const EMBED_HEIGHT = 6885;
 const EMBED_WIDTH = '100%';
 const PRODUCTION_ASSET_BASE =
   'https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/marine-research-center/';
@@ -92,6 +92,23 @@ const BROCHURE = [
   { id: '9sBSXt3', ext: 'png', title: 'CONTEXT / CITY' },
   { id: 'vhA7jeu', ext: 'png', title: 'REFERENCES' },
   { id: 'lU9aBZB', ext: 'jpeg', title: 'BACK COVER' }
+];
+
+const BROCHURE_AR = [
+  { id: 'bcTq3Rd', ext: 'png', title: 'الغلاف' },
+  { id: 'EVblsoQ', ext: 'png', title: 'المفهوم' },
+  { id: 'XYmCIp1', ext: 'png', title: 'الموقع' },
+  { id: 'VtwYbgI', ext: 'png', title: 'عناصر الموقع' },
+  { id: 'r2d3sQo', ext: 'png', title: 'التركيب / المستويات' },
+  { id: 'Fwe2GBu', ext: 'png', title: 'المخططات / الأرضي + الأول' },
+  { id: 'AENBhBG', ext: 'png', title: 'المخططات / الثاني + القبو' },
+  { id: 'Mm2zVe2', ext: 'png', title: 'المقاطع / الواجهات' },
+  { id: 'NImHO4T', ext: 'png', title: 'صور / الساحل' },
+  { id: 'W8Y96Bg', ext: 'png', title: 'صور / المدخل' },
+  { id: '8S4CAPQ', ext: 'png', title: 'صور / الواجهة' },
+  { id: 'oSOSKoA', ext: 'png', title: 'السياق / المدينة' },
+  { id: '1Dpqqna', ext: 'png', title: 'المراجع' },
+  { id: 'rXXoKsf', ext: 'jpeg', title: 'الغلاف الخلفي' }
 ];
 
 const VIDEO = {
@@ -186,7 +203,11 @@ function renderThumbUrl(id) {
   return 'https://i.imgur.com/' + id + 'h.jpg';
 }
 
-function brochureUrl(page) {
+function brochureUrl(page, size) {
+  return 'https://i.imgur.com/' + page.id + (size || 'h') + '.' + page.ext;
+}
+
+function brochureOriginalUrl(page) {
   return 'https://i.imgur.com/' + page.id + '.' + page.ext;
 }
 
@@ -235,6 +256,7 @@ module.exports = {
   POSTER,
   DEVELOPMENT,
   BROCHURE,
+  BROCHURE_AR,
   VIDEO,
   RENDERS,
   RENDERS_NOTE,
@@ -247,6 +269,7 @@ module.exports = {
   renderUrl,
   renderThumbUrl,
   brochureUrl,
+  brochureOriginalUrl,
   brochureThumbUrl,
   sketchUrl,
   vimeoEmbedUrl,
