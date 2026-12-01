@@ -17,7 +17,7 @@
   "checks": 81,
   "passed": 81,
   "failed": 0,
-  "blockedImgurRequests": 110,
+  "blockedImgurRequests": 124,
   "failures": [],
   "results": [
     {

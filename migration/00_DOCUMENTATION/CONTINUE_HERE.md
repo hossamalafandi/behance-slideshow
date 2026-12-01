@@ -15,7 +15,7 @@ original 48 slideshow routes and 38 TOOLS USED strips.
 - Base URL:
   `https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec`
 - Current deployed version: **38**
-- Git `main` HEAD: `8535a8d` (Marine Research Center rebuild).
+- Git `main` HEAD: `dd1ca13` (Marine Research Center rebuild).
 - Deployment command (local clasp is in `migration/tools/node_modules/.bin`):
   `..\tools\node_modules\.bin\clasp.cmd push --force`
   `..\tools\node_modules\.bin\clasp.cmd deploy -i <deploymentID> -d "<description>"`
