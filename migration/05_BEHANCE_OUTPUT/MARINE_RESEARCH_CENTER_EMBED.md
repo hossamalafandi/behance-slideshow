@@ -158,7 +158,7 @@ node test-live-marine-research-center.js https://script.google.com/macros/s/AKfy
 
 It verifies the 9 jsDelivr page assets and their image types, the new page
 route, the unchanged other page/slide/tools routes, both Behance-like frames,
-the right-bound book, the language switch, the Vimeo film and the render viewer.
+the right-bound book, the language switch, the Vimeo film and the render viewer. Result: **81/81**.
 
 ## Rollback
 
