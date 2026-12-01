@@ -4,9 +4,9 @@
 /**
  * Local Marine Research Center page suite.
  *
- * Loads the page in Behance-like frames at 987x6750 and 390x6750 and exercises
- * the seven-level section, the 14-page dossier, the 14-render viewer and the
- * eight-sketch process rail. Remote images and fonts are stubbed.
+ * Loads the page in Behance-like frames at 987x6995 and 390x6995 and exercises
+ * the 3D brochure book, the eight sketch insights and the 14-render viewer.
+ * Remote images and fonts are stubbed so the suite is deterministic.
  */
 
 const fs = require('fs');
@@ -45,6 +45,16 @@ function wait(milliseconds) {
   return new Promise(resolve => setTimeout(resolve, milliseconds));
 }
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
 function imageTags(html) {
   return Array.from(html.matchAll(/<img\b[^>]*>/g)).map(match => match[0]);
 }
@@ -65,42 +75,64 @@ function staticChecks() {
   const brief = images.filter(tag => /^The new angular research building|^Aerial view of the coastal site/.test(attr(tag, 'alt')));
   const poster = images.filter(tag => attr(tag, 'alt') === data.POSTER.alt);
   const tools = images.filter(tag => / Logo$/.test(attr(tag, 'alt')));
+  const stripped = production.replace(data.LINKS.project, '');
 
   check('page title is exact',
     production.includes('<title>' + data.PAGE_TITLE + '</title>'));
   check('page has no Google Sites chrome',
     !/sites\.google\.com|sitesv-images|googleusercontent|view\/hossam-alafandi|Report abuse/i
-      .test(production.replace(data.LINKS.project, '')));
-  check('page has no Drive, Vimeo or YouTube embeds',
-    !/drive\.google\.com|player\.vimeo\.com|youtube\.com/i.test(production));
-  check('all three original brief paragraphs are exact',
-    data.OVERVIEW.every(item => production.includes(item.text)));
-  check('original award text is present',
-    production.includes('LEADING NOMINEE') &&
-      production.includes('Top Contender for the Best Graduation Project for the Benefit of Society'));
-  check('page has 1 hero, 2 brief images, 1 poster and 5 tools',
+      .test(stripped));
+  check('page embeds the owner Vimeo film',
+    production.includes('https://player.vimeo.com/video/' + data.VIDEO.vimeoId));
+  check('page has no Drive or YouTube embeds',
+    !/drive\.google\.com|youtube\.com|youtu\.be/i.test(production));
+  check('all overview paragraphs are exact',
+    data.OVERVIEW.every(item => item.paragraphs.every(text =>
+      production.includes(escapeHtml(text)))));
+  check('overview labels are exact',
+    data.OVERVIEW.every(item => production.includes(escapeHtml(item.label))));
+  check('original award wording is present',
+    production.includes('Top Contender for the DAW Award') &&
+      production.includes('Best Graduation Project for the Benefit of Society'));
+  check('the original section order is preserved',
+    (() => {
+      const markers = ['OVERVIEW', 'Project Development Stages', 'Project Layout',
+        'Project Brochure', 'VEDIO', 'RENDERS', 'TOOLS USED'];
+      let last = -1;
+      return markers.every(marker => {
+        const index = production.indexOf('>' + marker + '<');
+        if (index <= last) return false;
+        last = index;
+        return true;
+      });
+    })());
+  check('page has 1 hero, 2 brief PNGs, 1 wide strip, 1 poster and 5 tools',
     hero.length === 1 && brief.length === 2 && poster.length === 1 &&
-      tools.length === 5,
+      tools.length === 5 &&
+      production.includes('overview-old-1440.jpg'),
     [hero.length, brief.length, poster.length, tools.length].join('/'));
-  check('page has 36 images', images.length === 36, images.length);
-  check('only the hero, dossier cover and render stage are eager',
-    (production.match(/loading="eager"/g) || []).length === 3 &&
-      (production.match(/loading="lazy"/g) || []).length === 31);
+  check('page has 37 images',
+    images.length === 37, images.length);
+  check('only the hero, brochure cover and render stage are explicitly eager',
+    images.filter(tag => /loading="eager"/.test(tag)).length === 3 &&
+      images.filter(tag => /loading="lazy"/.test(tag)).length === 30);
   check('hero uses the 1920 desktop file and 768 phone source',
     attr(hero[0] || '', 'src') ===
       data.assetUrl(data.PRODUCTION_ASSET_BASE, 'hero', 1920) &&
       production.includes('<source media="(max-width: 700px)" srcset="' +
         data.assetUrl(data.PRODUCTION_ASSET_BASE, 'hero', 768) + '">'));
-  check('both brief images use the right local assets',
-    production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-1', 1280)) &&
-      production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-1', 768)) &&
-      production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-2', 1280)) &&
-      production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-2', 768)));
+  check('both overview PNGs use the right local assets',
+    production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-1', 960, 'png')) &&
+      production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-1', 640, 'png')) &&
+      production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-2', 960, 'png')) &&
+      production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'brief-2', 640, 'png')) &&
+      production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'overview-old', 1440)) &&
+      production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'overview-old', 760)));
   check('poster uses the 1280, 2048 and 768 local assets',
     production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'poster', 1280)) &&
       production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'poster', 2048)) &&
       production.includes(data.assetUrl(data.PRODUCTION_ASSET_BASE, 'poster', 768)));
-  check('all 14 dossier pages use the exact Imgur URLs',
+  check('all 14 brochure pages use the exact Imgur URLs',
     data.BROCHURE.every(page => production.includes(data.brochureUrl(page))));
   check('all 14 renders use the exact Imgur originals and h thumbnails',
     data.RENDERS.every(render => production.includes(data.renderUrl(render.id)) &&
@@ -109,37 +141,43 @@ function staticChecks() {
     data.SKETCHES.every(sketch => production.includes(data.sketchUrl(sketch))));
   check('all 5 tool logos use the exact Imgur PNGs',
     tools.every((tag, index) => attr(tag, 'src') === data.toolUrl(data.TOOLS[index].id)));
-  check('page has 14 dossier buttons', (production.match(/class="dossier-index-item/g) || []).length === 14);
-  check('page has 14 film buttons', (production.match(/class="film-thumb/g) || []).length === 14);
-  check('page has 8 sketch cards', (production.match(/class="sketch-card/g) || []).length === 8);
-  check('page has 7 level slabs and 7 level panels',
-    (production.match(/class="level-slab /g) || []).length === 7 &&
-      (production.match(/class="level-panel-item/g) || []).length === 7);
-  check('page has 4 project stats', (production.match(/class="stat"/g) || []).length === 4);
-  check('external links match the award and project sites',
-    (production.match(/<a\b/g) || []).length === 2 &&
-      production.includes('href="' + data.LINKS.award + '"') &&
-      production.includes('href="' + data.LINKS.project + '"'));
+  check('page has 7 book sheets and 14 render dots',
+    (production.match(/class="sheet"/g) || []).length === 7 &&
+      (production.match(/<button class="render-dot/g) || []).length === 14);
+  check('page has 8 sketch cards',
+    (production.match(/class="sketch-card/g) || []).length === 8);
+  check('all eight sketch notes are exact',
+    data.SKETCHES.every(sketch => production.includes(escapeHtml(sketch.text))));
+  check('page has the 3D book, single-page book and render viewer',
+    production.includes('id="book"') && production.includes('id="singleBook"') &&
+      production.includes('id="renderViewer"') && production.includes('id="bookStage"'));
+  check('external links include the award, project, Vimeo and poster',
+    production.includes('href="' + data.LINKS.award + '"') &&
+      production.includes('href="' + data.LINKS.project + '"') &&
+      production.includes('href="' + data.VIDEO.url + '"') &&
+      production.includes('href="' + data.assetUrl(data.PRODUCTION_ASSET_BASE, 'poster', 2048) + '"'));
   check('page uses no storage, cookies, or messaging',
     !/localStorage|sessionStorage|indexedDB|document\.cookie|postMessage|BroadcastChannel/i
       .test(production));
   check('page has no external scripts', !/<script\b[^>]*\bsrc=/i.test(production));
-  check('page keeps the fixed 6550 px embed height',
-    data.EMBED_HEIGHT === 6550 && data.EMBED_WIDTH === '100%');
-  check('page has the phone breakpoint', /@media \(max-width: 700px\)/.test(production));
-  check('page has one dossier viewer and one render viewer',
-    production.includes('id="dossierViewer"') && production.includes('id="renderViewer"'));
+  check('page keeps the fixed 6995 px embed height',
+    data.EMBED_HEIGHT === 6995 && data.EMBED_WIDTH === '100%');
+  check('page has the phone and single-book breakpoints',
+    /@media \(max-width: 700px\)/.test(production) &&
+      /@media \(max-width: 860px\)/.test(production));
   check('page keeps the exact copyright',
     production.includes(data.COPYRIGHT_TEXT));
-  check('all 9 page assets exist on disk',
+  check('all 11 page assets exist on disk',
     ['hero-1920.jpg', 'hero-768.jpg',
-      'brief-1-1280.jpg', 'brief-1-768.jpg',
-      'brief-2-1280.jpg', 'brief-2-768.jpg',
+      'brief-1-960.png', 'brief-1-640.png',
+      'brief-2-960.png', 'brief-2-640.png',
+      'overview-old-1440.jpg', 'overview-old-760.jpg',
       'poster-2048.jpg', 'poster-1280.jpg', 'poster-768.jpg']
       .every(name => fs.existsSync(path.join(ASSET_DIR, name))));
   check('preview uses local page assets',
     preview.includes(data.PREVIEW_ASSET_BASE + 'hero-1920.jpg') &&
-      preview.includes(data.PREVIEW_ASSET_BASE + 'brief-1-1280.jpg') &&
+      preview.includes(data.PREVIEW_ASSET_BASE + 'brief-1-960.png') &&
+      preview.includes(data.PREVIEW_ASSET_BASE + 'brief-2-960.png') &&
       preview.includes(data.PREVIEW_ASSET_BASE + 'poster-2048.jpg'));
 }
 
@@ -154,6 +192,9 @@ async function blockThirdParty(context) {
       body: isTool ? LOGO_SVG : SLIDE_SVG
     });
   });
+  await context.route('https://player.vimeo.com/**', route => route.fulfill({
+    status: 200, contentType: 'text/html; charset=utf-8', body: '<!doctype html><title>Vimeo</title>'
+  }));
   await context.route('https://fonts.googleapis.com/**', route => route.fulfill({
     status: 200, contentType: 'text/css; charset=utf-8', body: ''
   }));
@@ -179,8 +220,9 @@ async function findPageFrame(page) {
     for (const frame of page.frames()) {
       try {
         const ready = await frame.evaluate(() =>
-          document.querySelectorAll('.dossier-index-item').length === 14 &&
-          document.querySelectorAll('.film-thumb').length === 14);
+          document.querySelectorAll('.sheet').length === 7 &&
+          document.querySelectorAll('.render-dot').length === 14 &&
+          document.querySelectorAll('.sketch-card').length === 8);
         if (ready) return frame;
       } catch (error) {
         // Frame is still navigating.
@@ -209,18 +251,34 @@ async function runViewport(browser, base, label, width) {
     assert(frame, 'page frame did not load');
 
     await frame.waitForFunction(() =>
-      document.querySelectorAll('.dossier-index-item').length === 14 &&
-      document.querySelectorAll('.film-thumb').length === 14 &&
-      document.querySelectorAll('.level-slab').length === 7 &&
+      document.querySelectorAll('.sheet').length === 7 &&
+      document.querySelectorAll('.render-dot').length === 14 &&
       document.querySelectorAll('.sketch-card').length === 8, null,
       { timeout: 30000, polling: 100 });
-    await frame.waitForFunction(() => {
-      const selected = Array.from(document.querySelectorAll(
-        '.hero img, .brief-figure img, .poster-frame img, #dossierImage, ' +
-        '#renderStageImage, .film-thumb:nth-child(-n+3) img, .tools-row img'));
-      return selected.length === 14 &&
-        selected.every(image => image.complete && image.naturalWidth > 0);
-    }, null, { timeout: 30000, polling: 100 });
+    try {
+      await frame.waitForFunction((phone) => {
+        const parts = ['.hero img', '.overview-figure img', '.overview-strip img',
+          '.poster-frame img', '#renderStageImage', '.tools-row img'];
+        parts.push(phone ? '#singleImage' : '.sheet-front img');
+        const selected = Array.from(document.querySelectorAll(parts.join(', ')));
+        return selected.length === (phone ? 12 : 18) &&
+          selected.every(image => image.complete && image.naturalWidth > 0);
+      }, width <= 700, { timeout: 30000, polling: 100 });
+    } catch (error) {
+      const debug = await frame.evaluate((phone) => {
+        const parts = ['.hero img', '.overview-figure img', '.overview-strip img',
+          '.poster-frame img', '#renderStageImage', '.tools-row img'];
+        parts.push(phone ? '#singleImage' : '.sheet-front img');
+        return Array.from(document.querySelectorAll(parts.join(', '))).map(image => ({
+          src: image.getAttribute('src'),
+          complete: image.complete,
+          nw: image.naturalWidth,
+          loading: image.getAttribute('loading')
+        }));
+      }, width <= 700);
+      console.error('IMAGE WAIT DEBUG', JSON.stringify(debug, null, 2));
+      throw error;
+    }
     await wait(1600);
 
     await frame.evaluate(() => {
@@ -247,29 +305,35 @@ async function runViewport(browser, base, label, width) {
         return image.currentSrc || image.getAttribute('src');
       };
       return {
+        title: document.title,
         inner: [innerWidth, innerHeight],
         scroll: [document.documentElement.scrollWidth, document.documentElement.scrollHeight],
         body: [document.body.scrollWidth, document.body.scrollHeight],
         main: rect(document.getElementById('page')),
         hero: sourceOf(document.querySelector('.hero img')),
-        brief: Array.from(document.querySelectorAll('.brief-figure img')).map(sourceOf),
+        brief: Array.from(document.querySelectorAll('.overview-figure img, .overview-strip img')).map(sourceOf),
         poster: sourceOf(document.querySelector('.poster-frame img')),
-        dossier: document.getElementById('dossierImage').getAttribute('src'),
+        sheets: Array.from(document.querySelectorAll('.sheet-front img')).map(sourceOf),
+        single: document.getElementById('singleImage').getAttribute('src'),
         stage: document.getElementById('renderStageImage').getAttribute('src'),
-        film: Array.from(document.querySelectorAll('.film-thumb img')).slice(0, 3).map(sourceOf),
         tools: Array.from(document.querySelectorAll('.tool img')).map(image => image.src),
-        stats: Array.from(document.querySelectorAll('.stat b')).map(b => b.textContent),
-        levels: document.querySelectorAll('.level-slab').length,
         sketches: document.querySelectorAll('.sketch-card').length,
-        activeLevel: document.querySelector('.level-slab.is-active').getAttribute('data-level'),
-        visiblePanel: document.querySelector('.level-panel-item:not([hidden])')
-          .getAttribute('data-level'),
+        dots: document.querySelectorAll('.render-dot').length,
+        bookCount: document.getElementById('bookCount').textContent,
+        bookTitle: document.getElementById('bookTitle').textContent,
+        bookPrev: document.getElementById('bookPrev').disabled,
+        bookNext: document.getElementById('bookNext').disabled,
+        bookOpen: document.getElementById('bookOpen').getAttribute('href'),
+        vimeo: document.querySelector('.video-frame iframe').getAttribute('src'),
+        bookVisible: !document.getElementById('book').hidden,
+        singleVisible: !document.getElementById('singleBook').hidden,
         reveals: Array.from(document.querySelectorAll('.reveal'))
           .filter(node => node.classList.contains('is-visible')).length,
         revealTotal: document.querySelectorAll('.reveal').length
       };
     });
 
+    check(label + ': title is exact', state.title === data.PAGE_TITLE);
     check(label + ': frame viewport is ' + width + 'x' + BEHANCE_HEIGHT,
       state.inner[0] === width && state.inner[1] === BEHANCE_HEIGHT);
     check(label + ': page fills exactly ' + BEHANCE_HEIGHT + ' px',
@@ -280,151 +344,227 @@ async function runViewport(browser, base, label, width) {
       state.scroll[0] === width && state.body[0] === width);
     check(label + ': hero uses the right source',
       state.hero.includes(width <= 700 ? 'hero-768.jpg' : 'hero-1920.jpg'));
-    check(label + ': brief images use the right sources',
-      state.brief.length === 2 &&
-        state.brief.every(src => src.includes(width <= 700 ? '-768.jpg' : '-1280.jpg')));
+    check(label + ': overview images use the right sources',
+      state.brief.length === 3 &&
+        state.brief[0].includes(width <= 700 ? 'brief-1-640.png' : 'brief-1-960.png') &&
+        state.brief[1].includes(width <= 700 ? 'brief-2-640.png' : 'brief-2-960.png') &&
+        state.brief[2].includes(width <= 700 ? 'overview-old-760.jpg' : 'overview-old-1440.jpg'));
     check(label + ': poster uses the right source',
       state.poster.includes(width <= 700 ? 'poster-768.jpg'
         : (state.poster.includes('poster-2048.jpg') ? 'poster-2048.jpg' : 'poster-1280.jpg')));
-    check(label + ': dossier starts on page one',
-      state.dossier === data.brochureUrl(data.BROCHURE[0]));
+    check(label + ': seven brochure sheets start on the exact pages',
+      state.sheets.length === 7 &&
+        state.sheets.every((src, index) =>
+          src === data.brochureUrl(data.BROCHURE[index * 2])));
     check(label + ': render stage starts with the first render',
       state.stage === (width <= 700
         ? data.renderThumbUrl(data.RENDERS[0].id)
         : data.renderUrl(data.RENDERS[0].id)));
-    check(label + ': first three film thumbs use the right sources',
-      state.film.every(src => width <= 700
-        ? /https:\/\/i\.imgur\.com\/[A-Za-z0-9]+h\.jpg$/.test(src)
-        : /https:\/\/i\.imgur\.com\/[A-Za-z0-9]+h\.jpg$/.test(src)));
     check(label + ': five tool logos are exact',
       state.tools.length === 5 &&
         state.tools.every((src, index) => src === data.toolUrl(data.TOOLS[index].id)));
-    check(label + ': four project stats are present',
-      state.stats.length === 4 && state.stats[0].startsWith('03') &&
-        state.stats[1] === '02' && state.stats[2] === '07' && state.stats[3] === '01');
-    check(label + ': seven levels and eight sketches are present',
-      state.levels === 7 && state.sketches === 8);
-    check(label + ': level 01 is active by default',
-      state.activeLevel === '01' && state.visiblePanel === '01');
+    check(label + ': eight sketches and fourteen render dots are present',
+      state.sketches === 8 && state.dots === 14);
+    check(label + ': book starts on the cover',
+      state.bookCount === '01 / 14' && state.bookTitle === 'COVER' &&
+        state.bookPrev === true && state.bookNext === false &&
+        state.bookOpen === data.brochureUrl(data.BROCHURE[0]) &&
+        (width <= 700 ? !state.bookVisible && state.singleVisible
+          : state.bookVisible && !state.singleVisible),
+      JSON.stringify({ count: state.bookCount, book: state.bookVisible, single: state.singleVisible }));
+    check(label + ': Vimeo iframe is exact',
+      state.vimeo === data.vimeoEmbedUrl());
     check(label + ': all reveals are visible without an inner scroll',
       state.reveals === state.revealTotal, state.reveals + '/' + state.revealTotal);
 
-    await frame.hover('.level-slab[data-level="04"]');
-    await wait(250);
-    check(label + ': hovering a level changes the programme panel',
-      await frame.evaluate(() =>
-        document.querySelector('.level-slab.is-active').getAttribute('data-level') === '04' &&
-        document.querySelector('.level-panel-item:not([hidden])').getAttribute('data-level') === '04' &&
-        document.querySelector('.level-panel-item:not([hidden]) .level-number').textContent === '04'));
+    if (width > 700) {
+      await frame.hover('.sketch-card[data-index="2"]');
+      await wait(500);
+      check(label + ': hovering a sketch reveals its insight',
+        await frame.evaluate(() => {
+          const card = document.querySelector('.sketch-card[data-index="2"]');
+          const insight = card.querySelector('.sketch-insight');
+          return parseFloat(getComputedStyle(insight).opacity) > 0.9 &&
+            insight.textContent.includes('previous solution was further developed');
+        }));
 
-    await frame.click('.dossier-index-item[data-index="1"]');
-    await wait(300);
-    check(label + ': dossier page selection works',
-      await frame.evaluate(() => ({
-        page: document.getElementById('dossierPage').textContent,
-        title: document.getElementById('dossierTitle').textContent,
-        image: document.getElementById('dossierImage').getAttribute('src')
-      })).then(value => value.page === 'PAGE 02 / 14' &&
-        value.title === 'CONCEPT' && value.image === data.brochureUrl(data.BROCHURE[1])));
+      await frame.click('#bookNext');
+      await wait(1100);
+      const opened = await frame.evaluate(() => ({
+        count: document.getElementById('bookCount').textContent,
+        title: document.getElementById('bookTitle').textContent,
+        prev: document.getElementById('bookPrev').disabled,
+        next: document.getElementById('bookNext').disabled,
+        open: document.getElementById('book').classList.contains('is-open'),
+        end: document.getElementById('book').classList.contains('is-end'),
+        transform: document.querySelector('.sheet').style.transform,
+        href: document.getElementById('bookOpen').getAttribute('href')
+      }));
+      check(label + ': the cover opens into the concept/site spread',
+        opened.count === '02–03 / 14' && opened.title === 'CONCEPT / SITE' &&
+          opened.prev === false && opened.next === false && opened.open && !opened.end &&
+          opened.transform === 'rotateY(180deg)' &&
+          opened.href === data.brochureUrl(data.BROCHURE[2]),
+        JSON.stringify(opened));
 
-    await frame.click('#dossierFull');
-    await wait(600);
-    const dv = await frame.evaluate(() => {
-      const viewer = document.getElementById('dossierViewer');
-      const image = document.getElementById('dvImage');
-      const box = viewer.getBoundingClientRect();
-      return {
-        open: viewer.classList.contains('is-open') && !viewer.hidden,
-        height: Math.round(box.height),
-        top: Math.round(box.top),
-        page: document.getElementById('dvPage').textContent,
-        title: document.getElementById('dvTitle').textContent,
-        src: image.getAttribute('src'),
-        zoom: document.getElementById('dvZoomReset').textContent,
-        body: document.body.classList.contains('dossier-open')
-      };
-    });
-    check(label + ': dossier full-screen opens at page two',
-      dv.open && dv.height === 900 && dv.top >= 0 && dv.body &&
-        dv.page === 'PAGE 02 / 14' && dv.title === 'CONCEPT' &&
-        dv.src === data.brochureUrl(data.BROCHURE[1]) && dv.zoom === '100%',
-      JSON.stringify(dv));
-    await frame.click('#dvZoomIn');
-    await wait(250);
-    check(label + ': dossier zoom works',
-      await frame.evaluate(() => document.getElementById('dvZoomReset').textContent === '135%'));
-    await frame.click('#dvNext');
-    await wait(400);
-    check(label + ': dossier full-screen page navigation works',
-      await frame.evaluate(() =>
-        document.getElementById('dvPage').textContent === 'PAGE 03 / 14' &&
-        document.getElementById('dvTitle').textContent === 'SITE' &&
-        document.getElementById('dvZoomReset').textContent === '100%'));
-    await frame.click('#dvClose');
-    await wait(300);
-    check(label + ': dossier full-screen closes',
-      await frame.evaluate(() => document.getElementById('dossierViewer').hidden &&
-        !document.body.classList.contains('dossier-open')));
+      await frame.click('#bookNext');
+      await wait(1100);
+      check(label + ': the next spread advances two pages',
+        await frame.evaluate(() =>
+          document.getElementById('bookCount').textContent === '04–05 / 14' &&
+          document.getElementById('bookTitle').textContent ===
+            'SITE ELEMENTS / COMPOSITION / LEVELS'));
 
-    await frame.click('.film-thumb[data-index="4"]');
-    await wait(400);
-    check(label + ': render film selection works',
-      await frame.evaluate(() => ({
-        code: document.getElementById('renderCode').textContent,
-        label: document.getElementById('renderLabel').textContent,
-        frame: document.getElementById('renderFrame').textContent,
-        src: document.getElementById('renderStageImage').getAttribute('src')
-      })).then(value => value.code === 'MRC-05' && value.label === 'THE NEW MASS' &&
-        value.frame === '05 / 14' &&
-        value.src === (width <= 700
-          ? data.renderThumbUrl(data.RENDERS[4].id)
-          : data.renderUrl(data.RENDERS[4].id))));
+      await frame.click('#bookPrev');
+      await wait(1100);
+      check(label + ': the previous spread goes back two pages',
+        await frame.evaluate(() => document.getElementById('bookCount').textContent ===
+          '02–03 / 14'));
 
-    await frame.click('#renderFsButton');
-    await wait(600);
-    const rv = await frame.evaluate(() => {
-      const viewer = document.getElementById('renderViewer');
-      const image = document.getElementById('rvImage');
-      const box = viewer.getBoundingClientRect();
-      return {
-        open: viewer.classList.contains('is-open') && !viewer.hidden,
-        height: Math.round(box.height),
-        top: Math.round(box.top),
-        code: document.getElementById('rvCode').textContent,
-        count: document.getElementById('rvCount').textContent,
-        src: image.getAttribute('src'),
-        body: document.body.classList.contains('render-viewer-open')
-      };
-    });
-    check(label + ': render full-screen opens on frame five',
-      rv.open && rv.height === 900 && rv.top >= 0 && rv.body &&
-        rv.code === 'MRC-05' && rv.count === '05 / 14' &&
-        (width <= 700 ? /h\.jpg$/.test(rv.src) : /\.jpeg$/.test(rv.src)),
-      JSON.stringify(rv));
-    await frame.click('#rvNext');
-    await wait(400);
-    check(label + ': render full-screen navigation works',
-      await frame.evaluate(() =>
-        document.getElementById('rvCode').textContent === 'MRC-06' &&
-        document.getElementById('rvCount').textContent === '06 / 14'));
-    await frame.click('#rvClose');
-    await wait(300);
-    check(label + ': render full-screen closes',
-      await frame.evaluate(() => document.getElementById('renderViewer').hidden &&
-        !document.body.classList.contains('render-viewer-open')));
+      for (let index = 0; index < 6; index++) {
+        await frame.click('#bookNext');
+        await wait(1050);
+      }
+      const last = await frame.evaluate(() => ({
+        count: document.getElementById('bookCount').textContent,
+        title: document.getElementById('bookTitle').textContent,
+        next: document.getElementById('bookNext').disabled,
+        end: document.getElementById('book').classList.contains('is-end'),
+        href: document.getElementById('bookOpen').getAttribute('href')
+      }));
+      check(label + ': the book reaches the back cover and closing page',
+        last.count === '14 / 14' && last.title === 'BACK COVER' &&
+          last.next === true && last.end &&
+          last.href === data.brochureUrl(data.BROCHURE[13]),
+        JSON.stringify(last));
 
-    const railBefore = await frame.evaluate(() => document.getElementById('processRail').scrollLeft);
-    await frame.click('#processNext');
-    await wait(500);
-    const railAfter = await frame.evaluate(() => document.getElementById('processRail').scrollLeft);
-    check(label + ': process rail scrolls', railAfter > railBefore,
-      railBefore + ' -> ' + railAfter);
+      await frame.click('#renderDots .render-dot[data-index="4"]');
+      await wait(350);
+      check(label + ': render dot selection works',
+        await frame.evaluate(() => ({
+          code: document.getElementById('renderCode').textContent,
+          label: document.getElementById('renderLabel').textContent,
+          frame: document.getElementById('renderFrame').textContent,
+          src: document.getElementById('renderStageImage').getAttribute('src')
+        })).then(value => value.code === 'MRC-05' && value.label === 'THE NEW MASS' &&
+          value.frame === '05 / 14' && value.src === data.renderUrl(data.RENDERS[4].id)));
+
+      await frame.click('#renderFsButton');
+      await wait(600);
+      const rv = await frame.evaluate(() => {
+        const viewer = document.getElementById('renderViewer');
+        const box = viewer.getBoundingClientRect();
+        return {
+          open: viewer.classList.contains('is-open') && !viewer.hidden,
+          height: Math.round(box.height),
+          top: Math.round(box.top),
+          code: document.getElementById('rvCode').textContent,
+          count: document.getElementById('rvCount').textContent,
+          src: document.getElementById('rvImage').getAttribute('src'),
+          body: document.body.classList.contains('render-viewer-open')
+        };
+      });
+      check(label + ': render full-screen opens on frame five',
+        rv.open && rv.height === 900 && rv.top >= 0 && rv.body &&
+          rv.code === 'MRC-05' && rv.count === '05 / 14' &&
+          rv.src === data.renderUrl(data.RENDERS[4].id),
+        JSON.stringify(rv));
+      await frame.click('#rvNext');
+      await wait(400);
+      check(label + ': render full-screen navigation works',
+        await frame.evaluate(() =>
+          document.getElementById('rvCode').textContent === 'MRC-06' &&
+          document.getElementById('rvCount').textContent === '06 / 14'));
+      await frame.click('#rvClose');
+      await wait(300);
+      check(label + ': render full-screen closes',
+        await frame.evaluate(() => document.getElementById('renderViewer').hidden &&
+          !document.body.classList.contains('render-viewer-open')));
+    } else {
+      const sketch = await frame.evaluate(() => {
+        const card = document.querySelector('.sketch-card');
+        const insight = card.querySelector('.sketch-insight');
+        return {
+          aria: card.getAttribute('aria-expanded'),
+          opacity: getComputedStyle(insight).opacity,
+          position: getComputedStyle(insight).position,
+          cards: document.querySelectorAll('.sketch-card').length
+        };
+      });
+      check(label + ': the phone shows every sketch note below its card',
+        sketch.cards === 8 && sketch.aria === 'true' && sketch.position === 'relative' &&
+          parseFloat(sketch.opacity) > 0.9, JSON.stringify(sketch));
+
+      await frame.click('#bookNext');
+      await wait(800);
+      const page2 = await frame.evaluate(() => ({
+        count: document.getElementById('bookCount').textContent,
+        title: document.getElementById('bookTitle').textContent,
+        src: document.getElementById('singleImage').getAttribute('src'),
+        href: document.getElementById('bookOpen').getAttribute('href'),
+        prev: document.getElementById('bookPrev').disabled
+      }));
+      check(label + ': the phone book turns to page two',
+        page2.count === '02 / 14' && page2.title === 'CONCEPT' &&
+          page2.src === data.brochureUrl(data.BROCHURE[1]) &&
+          page2.href === data.brochureUrl(data.BROCHURE[1]) && page2.prev === false,
+        JSON.stringify(page2));
+
+      await frame.click('#bookNext');
+      await wait(800);
+      check(label + ': the phone book continues to page three',
+        await frame.evaluate(() =>
+          document.getElementById('bookCount').textContent === '03 / 14' &&
+          document.getElementById('bookTitle').textContent === 'SITE'));
+
+      await frame.click('#bookPrev');
+      await wait(800);
+      check(label + ': the phone book turns back to page two',
+        await frame.evaluate(() =>
+          document.getElementById('bookCount').textContent === '02 / 14' &&
+          document.getElementById('bookTitle').textContent === 'CONCEPT'));
+
+      for (let index = 0; index < 12; index++) {
+        await frame.click('#bookNext');
+        await wait(720);
+      }
+      check(label + ': the phone book reaches the back cover',
+        await frame.evaluate(() =>
+          document.getElementById('bookCount').textContent === '14 / 14' &&
+          document.getElementById('bookTitle').textContent === 'BACK COVER' &&
+          document.getElementById('bookNext').disabled));
+
+      await frame.click('#renderDots .render-dot[data-index="4"]');
+      await wait(350);
+      check(label + ': phone render dot selection uses the phone thumbnail',
+        await frame.evaluate(expected =>
+          document.getElementById('renderCode').textContent === 'MRC-05' &&
+          document.getElementById('renderStageImage').getAttribute('src') === expected,
+          data.renderThumbUrl(data.RENDERS[4].id)));
+
+      await frame.click('#renderFsButton');
+      await wait(600);
+      const rvPhone = await frame.evaluate(() => ({
+        height: Math.round(document.getElementById('renderViewer').getBoundingClientRect().height),
+        src: document.getElementById('rvImage').getAttribute('src'),
+        count: document.getElementById('rvCount').textContent
+      }));
+      check(label + ': phone render full-screen uses the phone thumbnail',
+        rvPhone.height === 900 && rvPhone.count === '05 / 14' &&
+          rvPhone.src === data.renderThumbUrl(data.RENDERS[4].id));
+      await frame.click('#rvClose');
+      await wait(300);
+      check(label + ': phone render full-screen closes',
+        await frame.evaluate(() => document.getElementById('renderViewer').hidden));
+    }
 
     check(label + ': external links are exact',
       await frame.evaluate((links) =>
-        document.querySelectorAll('a[target="_blank"]').length === 2 &&
         Boolean(document.querySelector('a[href="' + links.award + '"]')) &&
-        Boolean(document.querySelector('a[href="' + links.project + '"]')), data.LINKS));
+        Boolean(document.querySelector('a[href="' + links.project + '"]')) &&
+        Boolean(document.querySelector('a[href="' + links.vimeo + '"]')), {
+        award: data.LINKS.award, project: data.LINKS.project, vimeo: data.VIDEO.url
+      }));
 
     check(label + ': no page errors', pageErrors.length === 0, pageErrors.join(' | '));
   } finally {
@@ -456,12 +596,12 @@ async function main() {
       page: '?page=' + data.PAGE_CODE,
       behanceFrames: [BEHANCE_WIDTH + 'x' + BEHANCE_HEIGHT,
         PHONE_WIDTH + 'x' + BEHANCE_HEIGHT],
-      levels: data.LEVELS.length,
-      dossierPages: data.BROCHURE.length,
+      brochurePages: data.BROCHURE.length,
+      bookSheets: 7,
       renders: data.RENDERS.length,
       sketches: data.SKETCHES.length,
       tools: data.TOOLS.length,
-      assets: 9
+      assets: 11
     },
     browser: browser ? 'Chrome ' + browser.version() : null,
     checks: checks.length,

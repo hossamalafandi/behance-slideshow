@@ -4,11 +4,11 @@
 /**
  * Live Marine Research Center page suite.
  *
- * Runs against the deployed Apps Script URL:
- *  - the new page route and the existing page/slide/tools routes;
- *  - the 9 copied page files on jsDelivr;
- *  - both Behance-like frames, 7 levels, 14 dossier pages, 14 renders and
- *    8 process sketches.
+ * Runs against the deployed Apps Script URL and checks:
+ *  - the page route, all 11 copied assets on jsDelivr, section order and Vimeo;
+ *  - both Behance-like frames at 987x6995 and 390x6995;
+ *  - the brochure book, eight sketch insights and 14-render viewer;
+ *  - the shared page/slide/tools routes.
  */
 
 const fs = require('fs');
@@ -22,11 +22,18 @@ const REPORT_FILE = path.join(RESULTS_DIR, 'marine-research-center-live-test-res
 const BEHANCE_WIDTH = 987;
 const PHONE_WIDTH = 390;
 const BEHANCE_HEIGHT = data.EMBED_HEIGHT;
-const ASSET_NAMES = [
-  'hero-1920.jpg', 'hero-768.jpg',
-  'brief-1-1280.jpg', 'brief-1-768.jpg',
-  'brief-2-1280.jpg', 'brief-2-768.jpg',
-  'poster-2048.jpg', 'poster-1280.jpg', 'poster-768.jpg'
+const ASSETS = [
+  { name: 'hero-1920.jpg', type: /^image\/jpeg\b/ },
+  { name: 'hero-768.jpg', type: /^image\/jpeg\b/ },
+  { name: 'brief-1-960.png', type: /^image\/png\b/ },
+  { name: 'brief-1-640.png', type: /^image\/png\b/ },
+  { name: 'brief-2-960.png', type: /^image\/png\b/ },
+  { name: 'brief-2-640.png', type: /^image\/png\b/ },
+  { name: 'overview-old-1440.jpg', type: /^image\/jpeg\b/ },
+  { name: 'overview-old-760.jpg', type: /^image\/jpeg\b/ },
+  { name: 'poster-2048.jpg', type: /^image\/jpeg\b/ },
+  { name: 'poster-1280.jpg', type: /^image\/jpeg\b/ },
+  { name: 'poster-768.jpg', type: /^image\/jpeg\b/ }
 ];
 
 const url = process.argv[2];
@@ -54,27 +61,27 @@ const SLIDE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="
 const LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="140"><rect width="220" height="140" fill="#1b8e96"/><text x="110" y="80" font-size="42" fill="#fff" text-anchor="middle">T</text></svg>';
 
 async function assetChecks() {
-  for (const name of ASSET_NAMES) {
-    const assetUrl = data.PRODUCTION_ASSET_BASE + name;
-    let last = { name, error: 'not attempted' };
+  for (const asset of ASSETS) {
+    const assetUrl = data.PRODUCTION_ASSET_BASE + asset.name;
+    let last = { name: asset.name, error: 'not attempted' };
     for (let attempt = 1; attempt <= 4; attempt++) {
       try {
         const response = await fetch(assetUrl, { redirect: 'follow' });
         const bytes = await response.arrayBuffer();
         last = {
-          name,
+          name: asset.name,
           status: response.status,
           type: response.headers.get('content-type') || '',
           length: bytes.byteLength
         };
         if (response.status === 200 && bytes.byteLength > 0) break;
       } catch (error) {
-        last = { name, error: error.message };
+        last = { name: asset.name, error: error.message };
       }
       await wait(700 * attempt);
     }
-    check('jsDelivr: ' + name + ' resolves',
-      last.status === 200 && /^image\/jpeg\b/.test(last.type) && last.length > 0,
+    check('jsDelivr: ' + asset.name + ' resolves as the right image type',
+      last.status === 200 && asset.type.test(last.type) && last.length > 0,
       JSON.stringify(last));
   }
 }
@@ -89,13 +96,10 @@ async function loadRoute(context, query) {
         try {
           const state = await frame.evaluate(() => {
             const body = document.body ? document.body.textContent.trim() : '';
-            const pageRoot = Boolean(
-              document.querySelector('.dossier-index-item') ||
-              document.querySelector('.sheet') ||
-              document.querySelector('.slideshow') ||
-              document.getElementById('rendersViewer') ||
-              document.getElementById('renderSlideshow') ||
-              document.getElementById('renderViewer'));
+            const sheets = document.querySelectorAll('.sheet').length;
+            const dots = document.querySelectorAll('.render-dot').length;
+            const sketches = document.querySelectorAll('.sketch-card').length;
+            const pageRoot = sheets === 7 || Boolean(document.getElementById('bookStage'));
             const slides = document.querySelectorAll('.slide').length;
             const logos = document.querySelectorAll('.logo-row').length;
             let kind = null;
@@ -106,11 +110,9 @@ async function loadRoute(context, query) {
             return {
               kind,
               title: document.title,
-              levels: document.querySelectorAll('.level-slab').length,
-              dossier: document.querySelectorAll('.dossier-index-item').length,
-              film: document.querySelectorAll('.film-thumb').length,
-              sketches: document.querySelectorAll('.sketch-card').length,
-              sheets: document.querySelectorAll('.sheet').length,
+              sheets,
+              dots,
+              sketches,
               parcels: document.querySelectorAll('.parcel').length,
               slides,
               logos,
@@ -134,24 +136,26 @@ async function loadRoute(context, query) {
 async function routeChecks(context) {
   const page = await loadRoute(context, '?page=' + data.PAGE_CODE);
   check('route: ?page=' + data.PAGE_CODE + ' returns the standalone page',
-    Boolean(page) && page.kind === 'page' && page.levels === 7, page && page.kind);
+    Boolean(page) && page.kind === 'page' && page.sheets === 7, page && page.kind);
   check('route: page title is exact',
     Boolean(page) && page.title === data.PAGE_TITLE, page && page.title);
-  check('route: page has 7 levels, 14 dossier pages, 14 renders and 8 sketches',
-    Boolean(page) && page.levels === 7 && page.dossier === 14 &&
-      page.film === 14 && page.sketches === 8,
-    page ? page.levels + ' / ' + page.dossier + ' / ' + page.film + ' / ' + page.sketches : null);
-  check('route: page has both viewers and two external links',
-    Boolean(page) && page.html.includes('id="dossierViewer"') &&
-      page.html.includes('id="renderViewer"') &&
-      page.html.includes('href="' + data.LINKS.award + '"') &&
-      page.html.includes('href="' + data.LINKS.project + '"'));
-  check('route: page has the 9 copied page files',
-    Boolean(page) && ASSET_NAMES.every(name =>
-      page.html.includes(data.PRODUCTION_ASSET_BASE + name)));
-  check('route: page has no Drive, Vimeo, or Google Sites chrome',
+  check('route: page has 7 sheets, 14 render dots and 8 sketches',
+    Boolean(page) && page.sheets === 7 && page.dots === 14 && page.sketches === 8,
+    page ? page.sheets + ' / ' + page.dots + ' / ' + page.sketches : null);
+  check('route: page has the 3D book and render viewer',
+    Boolean(page) && page.html.includes('id="bookStage"') &&
+      page.html.includes('id="book"') &&
+      page.html.includes('id="singleBook"') &&
+      page.html.includes('id="renderViewer"'));
+  check('route: page embeds the Vimeo film and no Drive or YouTube',
+    Boolean(page) && page.html.includes('https://player.vimeo.com/video/' + data.VIDEO.vimeoId) &&
+      !/drive\.google\.com|youtube\.com|youtu\.be/i.test(page.html));
+  check('route: page has all 11 copied assets',
+    Boolean(page) && ASSETS.every(asset =>
+      page.html.includes(data.PRODUCTION_ASSET_BASE + asset.name)));
+  check('route: page has no Google Sites chrome',
     Boolean(page) &&
-      !/drive\.google\.com|player\.vimeo\.com|sitesv-images|googleusercontent|view\/hossam-alafandi/i
+      !/sitesv-images|googleusercontent|view\/hossam-alafandi|Report abuse/i
         .test(page.html.replace(data.LINKS.project, '')));
 
   for (const key of ['al-rashed', 'cellphone-store', 'dk-apartment', 'ab-apartment',
@@ -189,13 +193,16 @@ async function blockThirdParty(context) {
     blockedImgurRequests += 1;
     const requestUrl = route.request().url();
     const isTool = data.TOOLS.some(tool => requestUrl === data.toolUrl(tool.id));
-    const isBrochure = data.BROCHURE.some(page => requestUrl.startsWith(data.brochureUrl(page)));
     return route.fulfill({
       status: 200,
       contentType: 'image/svg+xml',
-      body: isTool || isBrochure ? LOGO_SVG : SLIDE_SVG
+      body: isTool ? LOGO_SVG : SLIDE_SVG
     });
   });
+  await context.route('https://player.vimeo.com/**', route => route.fulfill({
+    status: 200, contentType: 'text/html; charset=utf-8',
+    body: '<!doctype html><title>Vimeo</title>'
+  }));
   await context.route('https://fonts.googleapis.com/**', route => route.fulfill({
     status: 200, contentType: 'text/css; charset=utf-8', body: ''
   }));
@@ -221,8 +228,9 @@ async function findPageFrame(page) {
     for (const frame of page.frames()) {
       try {
         const ready = await frame.evaluate(() =>
-          document.querySelectorAll('.dossier-index-item').length === 14 &&
-          document.querySelectorAll('.film-thumb').length === 14);
+          document.querySelectorAll('.sheet').length === 7 &&
+          document.querySelectorAll('.render-dot').length === 14 &&
+          document.querySelectorAll('.sketch-card').length === 8);
         if (ready) return frame;
       } catch (error) {
         // Frame is still navigating.
@@ -250,19 +258,14 @@ async function runViewport(browser, label, width) {
     check(label + ': the live sandboxed page frame loads', Boolean(frame));
     if (!frame) throw new Error('live page frame did not load');
 
-    await frame.waitForFunction(() =>
-      document.querySelectorAll('.dossier-index-item').length === 14 &&
-      document.querySelectorAll('.film-thumb').length === 14 &&
-      document.querySelectorAll('.level-slab').length === 7 &&
-      document.querySelectorAll('.sketch-card').length === 8, null,
-      { timeout: 60000, polling: 100 });
-    await frame.waitForFunction(() => {
-      const selected = Array.from(document.querySelectorAll(
-        '.hero img, .brief-figure img, .poster-frame img, #dossierImage, ' +
-        '#renderStageImage, .film-thumb:nth-child(-n+3) img, .tools-row img'));
-      return selected.length === 14 &&
+    await frame.waitForFunction((phone) => {
+      const parts = ['.hero img', '.overview-figure img', '.overview-strip img',
+        '.poster-frame img', '#renderStageImage', '.tools-row img'];
+      parts.push(phone ? '#singleImage' : '.sheet-front img');
+      const selected = Array.from(document.querySelectorAll(parts.join(', ')));
+      return selected.length === (phone ? 12 : 18) &&
         selected.every(image => image.complete && image.naturalWidth > 0);
-    }, null, { timeout: 60000, polling: 100 });
+    }, width <= 700, { timeout: 60000, polling: 100 });
     await wait(1800);
 
     await frame.evaluate(() => {
@@ -295,18 +298,21 @@ async function runViewport(browser, label, width) {
         body: [document.body.scrollWidth, document.body.scrollHeight],
         main: rect(document.getElementById('page')),
         hero: sourceOf(document.querySelector('.hero img')),
-        brief: Array.from(document.querySelectorAll('.brief-figure img')).map(sourceOf),
+        brief: Array.from(document.querySelectorAll('.overview-figure img, .overview-strip img')).map(sourceOf),
         poster: sourceOf(document.querySelector('.poster-frame img')),
-        dossier: document.getElementById('dossierImage').getAttribute('src'),
+        sheets: Array.from(document.querySelectorAll('.sheet-front img')).map(sourceOf),
         stage: document.getElementById('renderStageImage').getAttribute('src'),
-        film: Array.from(document.querySelectorAll('.film-thumb img')).slice(0, 3).map(sourceOf),
         tools: Array.from(document.querySelectorAll('.tool img')).map(image => image.src),
-        stats: Array.from(document.querySelectorAll('.stat b')).map(b => b.textContent),
-        levels: document.querySelectorAll('.level-slab').length,
         sketches: document.querySelectorAll('.sketch-card').length,
-        activeLevel: document.querySelector('.level-slab.is-active').getAttribute('data-level'),
-        visiblePanel: document.querySelector('.level-panel-item:not([hidden])')
-          .getAttribute('data-level'),
+        dots: document.querySelectorAll('.render-dot').length,
+        bookCount: document.getElementById('bookCount').textContent,
+        bookTitle: document.getElementById('bookTitle').textContent,
+        bookPrev: document.getElementById('bookPrev').disabled,
+        bookNext: document.getElementById('bookNext').disabled,
+        bookOpen: document.getElementById('bookOpen').getAttribute('href'),
+        vimeo: document.querySelector('.video-frame iframe').getAttribute('src'),
+        bookVisible: !document.getElementById('book').hidden,
+        singleVisible: !document.getElementById('singleBook').hidden,
         reveals: Array.from(document.querySelectorAll('.reveal'))
           .filter(node => node.classList.contains('is-visible')).length,
         revealTotal: document.querySelectorAll('.reveal').length
@@ -316,7 +322,7 @@ async function runViewport(browser, label, width) {
     check(label + ': title is exact', state.title === data.PAGE_TITLE);
     check(label + ': frame viewport is ' + width + 'x' + BEHANCE_HEIGHT,
       state.inner[0] === width && state.inner[1] === BEHANCE_HEIGHT);
-    check(label + ': page fills exactly ' + BEHANCE_HEIGHT + ' px',
+    check(label + ': live page fills exactly ' + BEHANCE_HEIGHT + ' px',
       state.scroll[1] === BEHANCE_HEIGHT && state.body[1] === BEHANCE_HEIGHT &&
         Math.abs(state.main.height - BEHANCE_HEIGHT) <= 1,
       JSON.stringify({ scroll: state.scroll, body: state.body, main: state.main.height }));
@@ -324,141 +330,159 @@ async function runViewport(browser, label, width) {
       state.scroll[0] === width && state.body[0] === width);
     check(label + ': hero uses the right source',
       state.hero.includes(width <= 700 ? 'hero-768.jpg' : 'hero-1920.jpg'));
-    check(label + ': brief images use the right sources',
-      state.brief.length === 2 &&
-        state.brief.every(src => src.includes(width <= 700 ? '-768.jpg' : '-1280.jpg')));
+    check(label + ': overview images use the right sources',
+      state.brief.length === 3 &&
+        state.brief[0].includes(width <= 700 ? 'brief-1-640.png' : 'brief-1-960.png') &&
+        state.brief[1].includes(width <= 700 ? 'brief-2-640.png' : 'brief-2-960.png') &&
+        state.brief[2].includes(width <= 700 ? 'overview-old-760.jpg' : 'overview-old-1440.jpg'));
     check(label + ': poster uses the right source',
       state.poster.includes(width <= 700 ? 'poster-768.jpg'
         : (state.poster.includes('poster-2048.jpg') ? 'poster-2048.jpg' : 'poster-1280.jpg')));
-    check(label + ': dossier starts on page one',
-      state.dossier === data.brochureUrl(data.BROCHURE[0]));
-    check(label + ': render stage starts with the first render',
+    check(label + ': seven live brochure sheets start on the exact pages',
+      state.sheets.length === 7 &&
+        state.sheets.every((src, index) =>
+          src === data.brochureUrl(data.BROCHURE[index * 2])));
+    check(label + ': live render stage starts with the first render',
       state.stage === (width <= 700
         ? data.renderThumbUrl(data.RENDERS[0].id)
         : data.renderUrl(data.RENDERS[0].id)));
-    check(label + ': first three film thumbs use the right sources',
-      state.film.every(src => /https:\/\/i\.imgur\.com\/[A-Za-z0-9]+h\.jpg$/.test(src)));
     check(label + ': five tool logos are exact',
       state.tools.length === 5 &&
         state.tools.every((src, index) => src === data.toolUrl(data.TOOLS[index].id)));
-    check(label + ': four project stats are present',
-      state.stats.length === 4 && state.stats[0].startsWith('03') &&
-        state.stats[1] === '02' && state.stats[2] === '07' && state.stats[3] === '01');
-    check(label + ': seven levels and eight sketches are present',
-      state.levels === 7 && state.sketches === 8);
-    check(label + ': level 01 is active by default',
-      state.activeLevel === '01' && state.visiblePanel === '01');
+    check(label + ': eight sketches and fourteen render dots are present',
+      state.sketches === 8 && state.dots === 14);
+    check(label + ': live book starts on the cover',
+      state.bookCount === '01 / 14' && state.bookTitle === 'COVER' &&
+        state.bookPrev === true && state.bookNext === false &&
+        state.bookOpen === data.brochureUrl(data.BROCHURE[0]) &&
+        (width <= 700 ? !state.bookVisible && state.singleVisible
+          : state.bookVisible && !state.singleVisible));
+    check(label + ': live Vimeo iframe is exact',
+      state.vimeo === data.vimeoEmbedUrl());
     check(label + ': all reveals are visible without an inner scroll',
       state.reveals === state.revealTotal, state.reveals + '/' + state.revealTotal);
 
-    await frame.hover('.level-slab[data-level="04"]');
-    await wait(250);
-    check(label + ': hovering a level changes the programme panel',
-      await frame.evaluate(() =>
-        document.querySelector('.level-slab.is-active').getAttribute('data-level') === '04' &&
-        document.querySelector('.level-panel-item:not([hidden])').getAttribute('data-level') === '04' &&
-        document.querySelector('.level-panel-item:not([hidden]) .level-number').textContent === '04'));
+    if (width > 700) {
+      await frame.hover('.sketch-card[data-index="2"]');
+      await wait(500);
+      check(label + ': live sketch hover reveals the insight',
+        await frame.evaluate(() => {
+          const insight = document.querySelector('.sketch-card[data-index="2"] .sketch-insight');
+          return parseFloat(getComputedStyle(insight).opacity) > 0.9 &&
+            insight.textContent.includes('previous solution was further developed');
+        }));
 
-    await frame.click('.dossier-index-item[data-index="1"]');
-    await wait(300);
-    check(label + ': dossier page selection works',
-      await frame.evaluate(expected =>
-        document.getElementById('dossierPage').textContent === 'PAGE 02 / 14' &&
-        document.getElementById('dossierTitle').textContent === 'CONCEPT' &&
-        document.getElementById('dossierImage').getAttribute('src') === expected,
-        data.brochureUrl(data.BROCHURE[1])));
+      await frame.click('#bookNext');
+      await wait(1150);
+      check(label + ': live cover opens into the concept/site spread',
+        await frame.evaluate((page3) => ({
+          count: document.getElementById('bookCount').textContent,
+          title: document.getElementById('bookTitle').textContent,
+          open: document.getElementById('book').classList.contains('is-open'),
+          transform: document.querySelector('.sheet').style.transform,
+          href: document.getElementById('bookOpen').getAttribute('href')
+        })).then(value => value.count === '02–03 / 14' &&
+          value.title === 'CONCEPT / SITE' && value.open &&
+          value.transform === 'rotateY(180deg)' && value.href === page3),
+        data.brochureUrl(data.BROCHURE[2]));
 
-    await frame.click('#dossierFull');
-    await wait(600);
-    const dv = await frame.evaluate(() => {
-      const viewer = document.getElementById('dossierViewer');
-      const image = document.getElementById('dvImage');
-      const box = viewer.getBoundingClientRect();
-      return {
-        open: viewer.classList.contains('is-open') && !viewer.hidden,
-        height: Math.round(box.height),
-        top: Math.round(box.top),
-        page: document.getElementById('dvPage').textContent,
-        title: document.getElementById('dvTitle').textContent,
-        src: image.getAttribute('src'),
-        zoom: document.getElementById('dvZoomReset').textContent,
-        body: document.body.classList.contains('dossier-open')
-      };
-    });
-    check(label + ': live dossier full-screen opens at page two',
-      dv.open && dv.height === 900 && dv.top >= 0 && dv.body &&
-        dv.page === 'PAGE 02 / 14' && dv.title === 'CONCEPT' &&
-        dv.src === data.brochureUrl(data.BROCHURE[1]) && dv.zoom === '100%',
-      JSON.stringify(dv));
-    await frame.click('#dvZoomIn');
-    await wait(250);
-    check(label + ': live dossier zoom works',
-      await frame.evaluate(() => document.getElementById('dvZoomReset').textContent === '135%'));
-    await frame.click('#dvNext');
-    await wait(400);
-    check(label + ': live dossier navigation works',
-      await frame.evaluate(() =>
-        document.getElementById('dvPage').textContent === 'PAGE 03 / 14' &&
-        document.getElementById('dvTitle').textContent === 'SITE' &&
-        document.getElementById('dvZoomReset').textContent === '100%'));
-    await frame.click('#dvClose');
-    await wait(300);
-    check(label + ': live dossier full-screen closes',
-      await frame.evaluate(() => document.getElementById('dossierViewer').hidden &&
-        !document.body.classList.contains('dossier-open')));
+      await frame.click('#renderDots .render-dot[data-index="4"]');
+      await wait(350);
+      check(label + ': live render dot selection works',
+        await frame.evaluate(() => ({
+          code: document.getElementById('renderCode').textContent,
+          label: document.getElementById('renderLabel').textContent,
+          frame: document.getElementById('renderFrame').textContent,
+          src: document.getElementById('renderStageImage').getAttribute('src')
+        })).then(value => value.code === 'MRC-05' && value.label === 'THE NEW MASS' &&
+          value.frame === '05 / 14' && value.src === data.renderUrl(data.RENDERS[4].id)));
 
-    await frame.click('.film-thumb[data-index="4"]');
-    await wait(400);
-    check(label + ': live film selection works',
-      await frame.evaluate(() =>
-        document.getElementById('renderCode').textContent === 'MRC-05' &&
-        document.getElementById('renderLabel').textContent === 'THE NEW MASS' &&
-        document.getElementById('renderFrame').textContent === '05 / 14'));
+      await frame.click('#renderFsButton');
+      await wait(700);
+      const rv = await frame.evaluate(() => {
+        const viewer = document.getElementById('renderViewer');
+        const box = viewer.getBoundingClientRect();
+        return {
+          open: viewer.classList.contains('is-open') && !viewer.hidden,
+          height: Math.round(box.height),
+          top: Math.round(box.top),
+          code: document.getElementById('rvCode').textContent,
+          count: document.getElementById('rvCount').textContent,
+          src: document.getElementById('rvImage').getAttribute('src'),
+          body: document.body.classList.contains('render-viewer-open')
+        };
+      });
+      check(label + ': live render full-screen opens on frame five',
+        rv.open && rv.height === 900 && rv.top >= 0 && rv.body &&
+          rv.code === 'MRC-05' && rv.count === '05 / 14' &&
+          rv.src === data.renderUrl(data.RENDERS[4].id),
+        JSON.stringify(rv));
+      await frame.click('#rvNext');
+      await wait(400);
+      check(label + ': live render full-screen navigation works',
+        await frame.evaluate(() =>
+          document.getElementById('rvCode').textContent === 'MRC-06' &&
+          document.getElementById('rvCount').textContent === '06 / 14'));
+      await frame.click('#rvClose');
+      await wait(300);
+      check(label + ': live render full-screen closes',
+        await frame.evaluate(() => document.getElementById('renderViewer').hidden &&
+          !document.body.classList.contains('render-viewer-open')));
+    } else {
+      const sketch = await frame.evaluate(() => {
+        const card = document.querySelector('.sketch-card');
+        const insight = card.querySelector('.sketch-insight');
+        return {
+          aria: card.getAttribute('aria-expanded'),
+          opacity: getComputedStyle(insight).opacity,
+          position: getComputedStyle(insight).position
+        };
+      });
+      check(label + ': live phone shows every sketch note below its card',
+        sketch.aria === 'true' && sketch.position === 'relative' &&
+          parseFloat(sketch.opacity) > 0.9, JSON.stringify(sketch));
 
-    await frame.click('#renderFsButton');
-    await wait(600);
-    const rv = await frame.evaluate(() => {
-      const viewer = document.getElementById('renderViewer');
-      const image = document.getElementById('rvImage');
-      const box = viewer.getBoundingClientRect();
-      return {
-        open: viewer.classList.contains('is-open') && !viewer.hidden,
-        height: Math.round(box.height),
-        top: Math.round(box.top),
-        code: document.getElementById('rvCode').textContent,
-        count: document.getElementById('rvCount').textContent,
-        src: image.getAttribute('src'),
-        body: document.body.classList.contains('render-viewer-open')
-      };
-    });
-    check(label + ': live render full-screen opens on frame five',
-      rv.open && rv.height === 900 && rv.top >= 0 && rv.body &&
-        rv.code === 'MRC-05' && rv.count === '05 / 14' &&
-        (width <= 700 ? /h\.jpg$/.test(rv.src) : /\.jpeg$/.test(rv.src)),
-      JSON.stringify(rv));
-    await frame.click('#rvNext');
-    await wait(400);
-    check(label + ': live render full-screen navigation works',
-      await frame.evaluate(() =>
-        document.getElementById('rvCode').textContent === 'MRC-06' &&
-        document.getElementById('rvCount').textContent === '06 / 14'));
-    await frame.click('#rvClose');
-    await wait(300);
-    check(label + ': live render full-screen closes',
-      await frame.evaluate(() => document.getElementById('renderViewer').hidden &&
-        !document.body.classList.contains('render-viewer-open')));
+      await frame.click('#bookNext');
+      await wait(850);
+      check(label + ': live phone book turns to page two',
+        await frame.evaluate((expected) =>
+          document.getElementById('bookCount').textContent === '02 / 14' &&
+          document.getElementById('bookTitle').textContent === 'CONCEPT' &&
+          document.getElementById('singleImage').getAttribute('src') === expected &&
+          document.getElementById('bookOpen').getAttribute('href') === expected,
+          data.brochureUrl(data.BROCHURE[1])));
 
-    const railBefore = await frame.evaluate(() => document.getElementById('processRail').scrollLeft);
-    await frame.click('#processNext');
-    await wait(500);
-    const railAfter = await frame.evaluate(() => document.getElementById('processRail').scrollLeft);
-    check(label + ': live process rail scrolls', railAfter > railBefore);
+      await frame.click('#renderDots .render-dot[data-index="4"]');
+      await wait(350);
+      check(label + ': live phone render dot uses the phone thumbnail',
+        await frame.evaluate(expected =>
+          document.getElementById('renderCode').textContent === 'MRC-05' &&
+          document.getElementById('renderStageImage').getAttribute('src') === expected,
+          data.renderThumbUrl(data.RENDERS[4].id)));
+
+      await frame.click('#renderFsButton');
+      await wait(700);
+      const rvPhone = await frame.evaluate(() => ({
+        height: Math.round(document.getElementById('renderViewer').getBoundingClientRect().height),
+        src: document.getElementById('rvImage').getAttribute('src'),
+        count: document.getElementById('rvCount').textContent
+      }));
+      check(label + ': live phone render full-screen uses the phone thumbnail',
+        rvPhone.height === 900 && rvPhone.count === '05 / 14' &&
+          rvPhone.src === data.renderThumbUrl(data.RENDERS[4].id));
+      await frame.click('#rvClose');
+      await wait(300);
+      check(label + ': live phone render full-screen closes',
+        await frame.evaluate(() => document.getElementById('renderViewer').hidden));
+    }
 
     check(label + ': external links are exact',
       await frame.evaluate((links) =>
-        document.querySelectorAll('a[target="_blank"]').length === 2 &&
         Boolean(document.querySelector('a[href="' + links.award + '"]')) &&
-        Boolean(document.querySelector('a[href="' + links.project + '"]')), data.LINKS));
+        Boolean(document.querySelector('a[href="' + links.project + '"]')) &&
+        Boolean(document.querySelector('a[href="' + links.vimeo + '"]')), {
+        award: data.LINKS.award, project: data.LINKS.project, vimeo: data.VIDEO.url
+      }));
 
     check(label + ': no page errors', pageErrors.length === 0,
       pageErrors.join(' | '));
@@ -497,12 +521,12 @@ async function main() {
       page: '?page=' + data.PAGE_CODE,
       behanceFrames: [BEHANCE_WIDTH + 'x' + BEHANCE_HEIGHT,
         PHONE_WIDTH + 'x' + BEHANCE_HEIGHT],
-      levels: data.LEVELS.length,
-      dossierPages: data.BROCHURE.length,
+      brochurePages: data.BROCHURE.length,
+      bookSheets: 7,
       renders: data.RENDERS.length,
       sketches: data.SKETCHES.length,
       tools: data.TOOLS.length,
-      assets: ASSET_NAMES.length
+      assets: ASSETS.length
     },
     browser: browser ? 'Chrome ' + browser.version() : null,
     checks: checks.length,

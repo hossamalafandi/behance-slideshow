@@ -3,13 +3,17 @@
 /**
  * Source data for the standalone Marine Research Center page.
  *
- * Page source: Google Sites
+ * Source of truth: Google Sites
  *   /view/hossam-alafandi/graduation
- * Brochure source: 14-page flipbook embedded on that page.
  *
- * The hero, two brief images and the master poster are copied from Google Sites
- * into assets/marine-research-center/ (page-only exception). The 14 brochure
- * pages, 14 renders and 8 sketches keep their exact Imgur URLs.
+ * The page keeps the original structure and wording:
+ *   title + award -> overview -> project development stages -> project layout
+ *   -> project brochure -> video -> renders -> tools used
+ *
+ * The hero, the three overview images and the master poster are copied from
+ * Google Sites into assets/marine-research-center/ because Google blocks
+ * cross-site hotlinking. The 14 brochure pages, 14 renders and 8 sketches keep
+ * their exact Imgur URLs. The project film is the owner's Vimeo upload.
  */
 
 const DEPLOYMENT_ID =
@@ -17,7 +21,7 @@ const DEPLOYMENT_ID =
 
 const PAGE_TITLE = 'Marine Research Center — Hossam Alafandi';
 const PAGE_CODE = 'marine-research-center';
-const EMBED_HEIGHT = 6550;
+const EMBED_HEIGHT = 6995;
 const EMBED_WIDTH = '100%';
 const PRODUCTION_ASSET_BASE =
   'https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/marine-research-center/';
@@ -30,110 +34,48 @@ const HERO = {
   title: 'MARINE RESEARCH CENTER',
   school: 'AL-WATANIYA PRIVATE UNIVERSITY',
   city: 'LATAKIA, SYRIA',
-  coords: '35.5196° N / 35.7915° E',
-  award: 'LEADING NOMINEE — DAW AWARD',
-  awardNote: 'BEST GRADUATION PROJECT FOR THE BENEFIT OF SOCIETY'
+  year: '2024',
+  award: 'Top Contender for the DAW Award – Best Graduation Project for the Benefit of Society',
+  awardLead: 'Top Contender for the DAW Award',
+  awardNote: 'Best Graduation Project for the Benefit of Society'
 };
 
 const OVERVIEW = [
   {
-    label: 'INTRODUCTION',
-    text: 'In the heart of the city of Latakia, on the shores of the Mediterranean Sea, ' +
-      'lies the Marine Research Center—a scientific and architectural landmark that ' +
-      'embodies the spirit of innovation and sustainability. The center aims to be a ' +
-      'meeting point for scientists and researchers from around the world, collaborating ' +
-      'to develop innovative solutions for preserving marine resources.'
+    label: 'Introduction:',
+    paragraphs: [
+      'In the heart of the city of Latakia, on the shores of the Mediterranean Sea, lies the Marine Research Center—a scientific and architectural landmark that embodies the spirit of innovation and sustainability. The center aims to be a meeting point for scientists and researchers from around the world, collaborating to develop innovative solutions for preserving marine resources.'
+    ]
   },
   {
-    label: 'REASON FOR CHOOSING THE PROJECT',
-    text: 'Many buildings around the world are abandoned when they no longer meet the ' +
-      'demands of the era. However, this option should be ruled out at a time when we are ' +
-      'in dire need of construction. The goal is to find sustainable, eco-friendly ' +
-      'solutions that bridge the gap between our past and present.'
+    label: 'Reason for Choosing the Project:',
+    paragraphs: [
+      'Many buildings around the world are abandoned when they no longer meet the demands of the era. However, this option should be ruled out at a time when we are in dire need of construction. The goal is to find sustainable, eco-friendly solutions that bridge the gap between our past and present.'
+    ]
   },
   {
-    label: 'PROJECT CONCEPT',
-    text: 'The city of Latakia is home to a marine research center that was built over 50 ' +
-      'years ago. Over time, the building no longer met modern standards. Instead of ' +
-      'abandoning it, we developed an innovative solution by preserving the old research ' +
-      'building and integrating it with a new structure, creating a cohesive architectural ' +
-      'mass. This design provides a modern center equipped with the latest technologies ' +
-      'for researchers, including cultural spaces dedicated to all those interested in ' +
-      'marine sciences, while maintaining the privacy of the research department. Using ' +
-      'architectural design software, we successfully turned this concept into a realistic ' +
-      'model, which can serve as a model for the development of other research centers.'
+    label: 'Project Concept:',
+    paragraphs: [
+      'The city of Latakia is home to a marine research center that was built over 50 years ago. Over time, the building no longer met modern standards.',
+      'Instead of abandoning it, we developed an innovative solution by preserving the old research building and integrating it with a new structure, creating a cohesive architectural mass. This design provides a modern center equipped with the latest technologies for researchers, including cultural spaces dedicated to all those interested in marine sciences, while maintaining the privacy of the research department.',
+      'Using architectural design software, we successfully turned this concept into a realistic model, which can serve as a model for the development of other research centers.'
+    ]
   }
-];
-
-const QUOTE = 'Instead of abandoning it, we developed an innovative solution by preserving ' +
-  'the old research building and integrating it with a new structure.';
-
-const STATS = [
-  { value: '03', unit: 'HA', label: 'SITE AREA' },
-  { value: '02', unit: '', label: 'MASSES' },
-  { value: '07', unit: '', label: 'LEVELS' },
-  { value: '01', unit: '', label: 'AQUATIC HALL' }
-];
-
-const SITE_FACTS = [
-  { key: '01', text: '8 KM NORTHWEST OF LATAKIA' },
-  { key: '02', text: 'ADJACENT TO BLUE BEACH RESORT' },
-  { key: '03', text: 'FLAT ROCKY BEACHFRONT' }
 ];
 
 const POSTER = {
   file: 'poster',
   alt: '440 by 160 cm master poster with site plan, floor plans, sections and renders',
-  caption: 'PROJECT LAYOUT / 440 × 160 CM'
+  caption: 'PROJECT LAYOUT / 440 × 160 CM',
+  paragraphs: [
+    'This 440 × 160 cm poster presents the project’s key elements and design concept. It begins with an overview of the site and context, followed by floor plans, sections, and renders to illustrate the layout and visual character of the project.'
+  ]
 };
 
-const LEVELS = [
-  {
-    level: '05',
-    name: 'ROOF',
-    note: 'The roof plane and its glass openings.',
-    items: ['Roof', 'Glass openings', 'Natural light']
-  },
-  {
-    level: '04',
-    name: 'LABORATORIES & LOUNGES',
-    note: 'The upper research floor.',
-    items: ['4 Laboratories', '4 Lounges']
-  },
-  {
-    level: '03',
-    name: 'LABORATORIES & LOUNGES',
-    note: 'The second research floor.',
-    items: ['4 Laboratories', '4 Lounges']
-  },
-  {
-    level: '02',
-    name: 'RESEARCH & ADMINISTRATION',
-    note: 'The research department and general administration.',
-    items: ['12 Research management offices', '7 General administration offices',
-      'Library', 'Electronic reading room']
-  },
-  {
-    level: '01',
-    name: 'CULTURE & LEARNING',
-    note: 'The cultural section above the recreational area.',
-    items: ['9 Laboratories', '2 Classrooms', 'Library', 'Electronic reading room',
-      '2 Seminar rooms', 'Main auditorium']
-  },
-  {
-    level: '00',
-    name: 'PUBLIC PROGRAMME',
-    note: 'The shared ground floor of the center.',
-    items: ['6 Laboratories', '3 Classrooms', 'Cafeteria', 'Multipurpose hall',
-      '5 Exhibition halls']
-  },
-  {
-    level: '-1',
-    name: 'MARINE WORKSHOPS',
-    note: 'Service spaces and the aquatic exhibition hall.',
-    items: ['8 General warehouses', '4 Workshops', 'Aquatic exhibition hall']
-  }
-];
+const DEVELOPMENT = {
+  intro: 'The thinking process began by considering how to take advantage of every side of the site, to fully optimize the activities, such as laboratories for research and exhibition halls for center visitors.',
+  hint: 'HOVER FOR INSIGHT'
+};
 
 const BROCHURE = [
   { id: 'kfo1Jxp', ext: 'png', title: 'COVER' },
@@ -152,6 +94,13 @@ const BROCHURE = [
   { id: 'lU9aBZB', ext: 'jpeg', title: 'BACK COVER' }
 ];
 
+const VIDEO = {
+  vimeoId: '1245914038',
+  title: 'MARIEN REASERCH CENETER VEDIO',
+  duration: '01:51',
+  url: 'https://vimeo.com/1245914038'
+};
+
 const RENDERS = [
   { id: 'iK0HzmH', code: 'MRC-01', label: 'COASTAL APPROACH', alt: 'Aerial approach to the Marine Research Center across the Mediterranean' },
   { id: 'PGNYWBk', code: 'MRC-02', label: 'LATAKIA BAY', alt: 'Wide view of Latakia bay with the research center on the rocky shore' },
@@ -169,49 +118,40 @@ const RENDERS = [
   { id: 'L1ewIoK', code: 'MRC-14', label: 'ENTRANCE', alt: 'View of the research center entrance from the road' }
 ];
 
+const RENDERS_NOTE = 'The following shots are not merely a simulation of reality, but rather a precise study of the surrounding environment. The site information was obtained from reliable sources.';
+
 const SKETCHES = [
   {
-    id: '9btVQI2', ext: 'jpeg', code: 'SKETCH 01',
-    text: 'First, I started by exploring several possibilities for connecting the existing ' +
-      'building with the new building mass. The exhibition halls and laboratories were ' +
-      'placed on either side, close to the water, to support the building’s activities.'
+    id: '9btVQI2', ext: 'jpeg', code: 'SKETCH 1', short: '01',
+    text: 'First, I started by exploring several possibilities for connecting the existing building with the new building mass. The exhibition halls and laboratories were placed on either side, close to the water, to support the building’s activities.'
   },
   {
-    id: 'HEWNy5d', ext: 'jpeg', code: 'SKETCH 02',
-    text: 'The main auditorium is located at the center of the building’s entrance, and ' +
-      'the old building has its own separate entrance, which is connected to the new building.'
+    id: 'HEWNy5d', ext: 'jpeg', code: 'SKETCH 2', short: '02',
+    text: 'The main auditorium is located at the center of the building’s entrance, and the old building has its own separate entrance, which is connected to the new building.'
   },
   {
-    id: 'kUd1CgV', ext: 'jpeg', code: 'SKETCH 03',
-    text: 'The previous solution was further developed to improve the ratios and ' +
-      'connections between the various departments. A primary sketch for the landscape ' +
-      'was also created.'
+    id: 'kUd1CgV', ext: 'jpeg', code: 'SKETCH 3', short: '03',
+    text: 'The previous solution was further developed to improve the ratios and connections between the various departments. A primary sketch for the landscape was also created.'
   },
   {
-    id: 'krod5By', ext: 'jpeg', code: 'SKETCH 04',
-    text: 'This wasn\'t a good idea. Instead, it was to think in a different way that might ' +
-      'lead to a new solution, but nothing worked out. So, I decided to continue developing ' +
-      'the previous.'
+    id: 'krod5By', ext: 'jpeg', code: 'SKETCH 4', short: '04',
+    text: 'This wasn\'t a good idea. Instead, it was to think in a different way that might lead to a new solution, but nothing worked out. So, I decided to continue developing the previous.'
   },
   {
-    id: 'HeX2Hzz', ext: 'png', code: 'SKETCH 05',
-    text: 'Here, I moved to AutoCAD to begin creating the final sketch with the correct ' +
-      'ratios and dimensions.'
+    id: 'HeX2Hzz', ext: 'png', code: 'SKETCH 5', short: '05',
+    text: 'Here, I moved to AutoCAD to begin creating the final sketch with the correct ratios and dimensions.'
   },
   {
-    id: '8OoSxT6', ext: 'png', code: 'SKETCH 06',
-    text: 'This step wasn’t a big leap, but it allowed for better grouping of the sections, ' +
-      'providing a clearer vision for the next move.'
+    id: '8OoSxT6', ext: 'png', code: 'SKETCH 6', short: '06',
+    text: 'This step wasn’t a big leap, but it allowed for better grouping of the sections, providing a clearer vision for the next move.'
   },
   {
-    id: 'P1DbYoe', ext: 'png', code: 'SKETCH 07',
-    text: 'I began exploring the relationship between the sections, which helped in ' +
-      'thinking on both the formal and functional levels.'
+    id: 'P1DbYoe', ext: 'png', code: 'SKETCH 7', short: '07',
+    text: 'I began exploring the relationship between the sections, which helped in thinking on both the formal and functional levels.'
   },
   {
-    id: '8u0RQcY', ext: 'png', code: 'SKETCH 08',
-    text: 'After extensive study of the building departments and better sizing of spaces ' +
-      'and sections, I arrived at this final approach.'
+    id: '8u0RQcY', ext: 'png', code: 'SKETCH 8', short: '08',
+    text: 'After extensive study of the building departments and better sizing of spaces and sections, I arrived at this final approach.'
   }
 ];
 
@@ -230,8 +170,8 @@ const LINKS = {
 
 const COPYRIGHT_TEXT = '© 2025 HOSSAM ALAFANDI. All rights reserved.';
 
-function assetUrl(base, name, size) {
-  return base + name + '-' + size + '.jpg';
+function assetUrl(base, name, size, extension) {
+  return base + name + '-' + size + '.' + (extension || 'jpg');
 }
 
 function toolUrl(id) {
@@ -256,6 +196,11 @@ function brochureThumbUrl(page) {
 
 function sketchUrl(sketch) {
   return 'https://i.imgur.com/' + sketch.id + '.' + sketch.ext;
+}
+
+function vimeoEmbedUrl(vimeoId) {
+  return 'https://player.vimeo.com/video/' + (vimeoId || VIDEO.vimeoId) +
+    '?dnt=1&title=0&byline=0&portrait=0';
 }
 
 function embedUrl(deploymentId) {
@@ -287,13 +232,12 @@ module.exports = {
   PREVIEW_ASSET_BASE,
   HERO,
   OVERVIEW,
-  QUOTE,
-  STATS,
-  SITE_FACTS,
   POSTER,
-  LEVELS,
+  DEVELOPMENT,
   BROCHURE,
+  VIDEO,
   RENDERS,
+  RENDERS_NOTE,
   SKETCHES,
   TOOLS,
   LINKS,
@@ -305,6 +249,7 @@ module.exports = {
   brochureUrl,
   brochureThumbUrl,
   sketchUrl,
+  vimeoEmbedUrl,
   embedUrl,
   embedSnippet
 };

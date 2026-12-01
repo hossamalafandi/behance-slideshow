@@ -2,21 +2,21 @@
   "scope": {
     "page": "?page=marine-research-center",
     "behanceFrames": [
-      "987x6550",
-      "390x6550"
+      "987x6995",
+      "390x6995"
     ],
-    "levels": 7,
-    "dossierPages": 14,
+    "brochurePages": 14,
+    "bookSheets": 7,
     "renders": 14,
     "sketches": 8,
     "tools": 5,
-    "assets": 9
+    "assets": 11
   },
   "browser": "Chrome 158.0.8127.88",
-  "checks": 85,
-  "passed": 85,
+  "checks": 81,
+  "passed": 81,
   "failed": 0,
-  "blockedImgurRequests": 54,
+  "blockedImgurRequests": 64,
   "failures": [],
   "results": [
     {
@@ -30,32 +30,47 @@
       "detail": null
     },
     {
-      "name": "page has no Drive, Vimeo or YouTube embeds",
+      "name": "page embeds the owner Vimeo film",
       "passed": true,
       "detail": null
     },
     {
-      "name": "all three original brief paragraphs are exact",
+      "name": "page has no Drive or YouTube embeds",
       "passed": true,
       "detail": null
     },
     {
-      "name": "original award text is present",
+      "name": "all overview paragraphs are exact",
       "passed": true,
       "detail": null
     },
     {
-      "name": "page has 1 hero, 2 brief images, 1 poster and 5 tools",
+      "name": "overview labels are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original award wording is present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "the original section order is preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has 1 hero, 2 brief PNGs, 1 wide strip, 1 poster and 5 tools",
       "passed": true,
       "detail": "1/2/1/5"
     },
     {
-      "name": "page has 36 images",
+      "name": "page has 37 images",
       "passed": true,
-      "detail": "36"
+      "detail": "37"
     },
     {
-      "name": "only the hero, dossier cover and render stage are eager",
+      "name": "only the hero, brochure cover and render stage are explicitly eager",
       "passed": true,
       "detail": null
     },
@@ -65,7 +80,7 @@
       "detail": null
     },
     {
-      "name": "both brief images use the right local assets",
+      "name": "both overview PNGs use the right local assets",
       "passed": true,
       "detail": null
     },
@@ -75,7 +90,7 @@
       "detail": null
     },
     {
-      "name": "all 14 dossier pages use the exact Imgur URLs",
+      "name": "all 14 brochure pages use the exact Imgur URLs",
       "passed": true,
       "detail": null
     },
@@ -95,12 +110,7 @@
       "detail": null
     },
     {
-      "name": "page has 14 dossier buttons",
-      "passed": true,
-      "detail": null
-    },
-    {
-      "name": "page has 14 film buttons",
+      "name": "page has 7 book sheets and 14 render dots",
       "passed": true,
       "detail": null
     },
@@ -110,17 +120,17 @@
       "detail": null
     },
     {
-      "name": "page has 7 level slabs and 7 level panels",
+      "name": "all eight sketch notes are exact",
       "passed": true,
       "detail": null
     },
     {
-      "name": "page has 4 project stats",
+      "name": "page has the 3D book, single-page book and render viewer",
       "passed": true,
       "detail": null
     },
     {
-      "name": "external links match the award and project sites",
+      "name": "external links include the award, project, Vimeo and poster",
       "passed": true,
       "detail": null
     },
@@ -135,17 +145,12 @@
       "detail": null
     },
     {
-      "name": "page keeps the fixed 6550 px embed height",
+      "name": "page keeps the fixed 6995 px embed height",
       "passed": true,
       "detail": null
     },
     {
-      "name": "page has the phone breakpoint",
-      "passed": true,
-      "detail": null
-    },
-    {
-      "name": "page has one dossier viewer and one render viewer",
+      "name": "page has the phone and single-book breakpoints",
       "passed": true,
       "detail": null
     },
@@ -155,7 +160,7 @@
       "detail": null
     },
     {
-      "name": "all 9 page assets exist on disk",
+      "name": "all 11 page assets exist on disk",
       "passed": true,
       "detail": null
     },
@@ -165,282 +170,257 @@
       "detail": null
     },
     {
-      "name": "desktop 987x6550: the sandboxed page frame loads",
+      "name": "desktop 987x6995: the sandboxed page frame loads",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: frame viewport is 987x6550",
+      "name": "desktop 987x6995: title is exact",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: page fills exactly 6550 px",
-      "passed": true,
-      "detail": "{\"scroll\":[987,6550],\"body\":[987,6550],\"main\":6550}"
-    },
-    {
-      "name": "desktop 987x6550: no horizontal overflow",
+      "name": "desktop 987x6995: frame viewport is 987x6995",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: hero uses the right source",
+      "name": "desktop 987x6995: page fills exactly 6995 px",
+      "passed": true,
+      "detail": "{\"scroll\":[987,6995],\"body\":[987,6995],\"main\":6995}"
+    },
+    {
+      "name": "desktop 987x6995: no horizontal overflow",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: brief images use the right sources",
+      "name": "desktop 987x6995: hero uses the right source",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: poster uses the right source",
+      "name": "desktop 987x6995: overview images use the right sources",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: dossier starts on page one",
+      "name": "desktop 987x6995: poster uses the right source",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: render stage starts with the first render",
+      "name": "desktop 987x6995: seven brochure sheets start on the exact pages",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: first three film thumbs use the right sources",
+      "name": "desktop 987x6995: render stage starts with the first render",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: five tool logos are exact",
+      "name": "desktop 987x6995: five tool logos are exact",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: four project stats are present",
+      "name": "desktop 987x6995: eight sketches and fourteen render dots are present",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: seven levels and eight sketches are present",
+      "name": "desktop 987x6995: book starts on the cover",
+      "passed": true,
+      "detail": "{\"count\":\"01 / 14\",\"book\":true,\"single\":false}"
+    },
+    {
+      "name": "desktop 987x6995: Vimeo iframe is exact",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: level 01 is active by default",
+      "name": "desktop 987x6995: all reveals are visible without an inner scroll",
+      "passed": true,
+      "detail": "30/30"
+    },
+    {
+      "name": "desktop 987x6995: hovering a sketch reveals its insight",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: all reveals are visible without an inner scroll",
+      "name": "desktop 987x6995: the cover opens into the concept/site spread",
       "passed": true,
-      "detail": "35/35"
+      "detail": "{\"count\":\"02–03 / 14\",\"title\":\"CONCEPT / SITE\",\"prev\":false,\"next\":false,\"open\":true,\"end\":false,\"transform\":\"rotateY(180deg)\",\"href\":\"https://i.imgur.com/lztkfGv.png\"}"
     },
     {
-      "name": "desktop 987x6550: hovering a level changes the programme panel",
-      "passed": true,
-      "detail": null
-    },
-    {
-      "name": "desktop 987x6550: dossier page selection works",
+      "name": "desktop 987x6995: the next spread advances two pages",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: dossier full-screen opens at page two",
-      "passed": true,
-      "detail": "{\"open\":true,\"height\":900,\"top\":3512,\"page\":\"PAGE 02 / 14\",\"title\":\"CONCEPT\",\"src\":\"https://i.imgur.com/2P8JKHl.png\",\"zoom\":\"100%\",\"body\":true}"
-    },
-    {
-      "name": "desktop 987x6550: dossier zoom works",
+      "name": "desktop 987x6995: the previous spread goes back two pages",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: dossier full-screen page navigation works",
+      "name": "desktop 987x6995: the book reaches the back cover and closing page",
+      "passed": true,
+      "detail": "{\"count\":\"14 / 14\",\"title\":\"BACK COVER\",\"next\":true,\"end\":true,\"href\":\"https://i.imgur.com/lU9aBZB.jpeg\"}"
+    },
+    {
+      "name": "desktop 987x6995: render dot selection works",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: dossier full-screen closes",
+      "name": "desktop 987x6995: render full-screen opens on frame five",
+      "passed": true,
+      "detail": "{\"open\":true,\"height\":900,\"top\":5899,\"code\":\"MRC-05\",\"count\":\"05 / 14\",\"src\":\"https://i.imgur.com/PE8Te7r.jpeg\",\"body\":true}"
+    },
+    {
+      "name": "desktop 987x6995: render full-screen navigation works",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: render film selection works",
+      "name": "desktop 987x6995: render full-screen closes",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: render full-screen opens on frame five",
-      "passed": true,
-      "detail": "{\"open\":true,\"height\":900,\"top\":4444,\"code\":\"MRC-05\",\"count\":\"05 / 14\",\"src\":\"https://i.imgur.com/PE8Te7r.jpeg\",\"body\":true}"
-    },
-    {
-      "name": "desktop 987x6550: render full-screen navigation works",
+      "name": "desktop 987x6995: external links are exact",
       "passed": true,
       "detail": null
     },
     {
-      "name": "desktop 987x6550: render full-screen closes",
-      "passed": true,
-      "detail": null
-    },
-    {
-      "name": "desktop 987x6550: process rail scrolls",
-      "passed": true,
-      "detail": "0 -> 624"
-    },
-    {
-      "name": "desktop 987x6550: external links are exact",
-      "passed": true,
-      "detail": null
-    },
-    {
-      "name": "desktop 987x6550: no page errors",
+      "name": "desktop 987x6995: no page errors",
       "passed": true,
       "detail": ""
     },
     {
-      "name": "phone 390x6550: the sandboxed page frame loads",
+      "name": "phone 390x6995: the sandboxed page frame loads",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: frame viewport is 390x6550",
+      "name": "phone 390x6995: title is exact",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: page fills exactly 6550 px",
-      "passed": true,
-      "detail": "{\"scroll\":[390,6550],\"body\":[390,6550],\"main\":6550}"
-    },
-    {
-      "name": "phone 390x6550: no horizontal overflow",
+      "name": "phone 390x6995: frame viewport is 390x6995",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: hero uses the right source",
+      "name": "phone 390x6995: page fills exactly 6995 px",
+      "passed": true,
+      "detail": "{\"scroll\":[390,6995],\"body\":[390,6995],\"main\":6995}"
+    },
+    {
+      "name": "phone 390x6995: no horizontal overflow",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: brief images use the right sources",
+      "name": "phone 390x6995: hero uses the right source",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: poster uses the right source",
+      "name": "phone 390x6995: overview images use the right sources",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: dossier starts on page one",
+      "name": "phone 390x6995: poster uses the right source",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: render stage starts with the first render",
+      "name": "phone 390x6995: seven brochure sheets start on the exact pages",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: first three film thumbs use the right sources",
+      "name": "phone 390x6995: render stage starts with the first render",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: five tool logos are exact",
+      "name": "phone 390x6995: five tool logos are exact",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: four project stats are present",
+      "name": "phone 390x6995: eight sketches and fourteen render dots are present",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: seven levels and eight sketches are present",
+      "name": "phone 390x6995: book starts on the cover",
+      "passed": true,
+      "detail": "{\"count\":\"01 / 14\",\"book\":false,\"single\":true}"
+    },
+    {
+      "name": "phone 390x6995: Vimeo iframe is exact",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: level 01 is active by default",
+      "name": "phone 390x6995: all reveals are visible without an inner scroll",
+      "passed": true,
+      "detail": "30/30"
+    },
+    {
+      "name": "phone 390x6995: the phone shows every sketch note below its card",
+      "passed": true,
+      "detail": "{\"aria\":\"true\",\"opacity\":\"1\",\"position\":\"relative\",\"cards\":8}"
+    },
+    {
+      "name": "phone 390x6995: the phone book turns to page two",
+      "passed": true,
+      "detail": "{\"count\":\"02 / 14\",\"title\":\"CONCEPT\",\"src\":\"https://i.imgur.com/2P8JKHl.png\",\"href\":\"https://i.imgur.com/2P8JKHl.png\",\"prev\":false}"
+    },
+    {
+      "name": "phone 390x6995: the phone book continues to page three",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: all reveals are visible without an inner scroll",
-      "passed": true,
-      "detail": "35/35"
-    },
-    {
-      "name": "phone 390x6550: hovering a level changes the programme panel",
+      "name": "phone 390x6995: the phone book turns back to page two",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: dossier page selection works",
+      "name": "phone 390x6995: the phone book reaches the back cover",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: dossier full-screen opens at page two",
-      "passed": true,
-      "detail": "{\"open\":true,\"height\":900,\"top\":3898,\"page\":\"PAGE 02 / 14\",\"title\":\"CONCEPT\",\"src\":\"https://i.imgur.com/2P8JKHl.png\",\"zoom\":\"100%\",\"body\":true}"
-    },
-    {
-      "name": "phone 390x6550: dossier zoom works",
+      "name": "phone 390x6995: phone render dot selection uses the phone thumbnail",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: dossier full-screen page navigation works",
+      "name": "phone 390x6995: phone render full-screen uses the phone thumbnail",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: dossier full-screen closes",
+      "name": "phone 390x6995: phone render full-screen closes",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: render film selection works",
+      "name": "phone 390x6995: external links are exact",
       "passed": true,
       "detail": null
     },
     {
-      "name": "phone 390x6550: render full-screen opens on frame five",
-      "passed": true,
-      "detail": "{\"open\":true,\"height\":900,\"top\":4676,\"code\":\"MRC-05\",\"count\":\"05 / 14\",\"src\":\"https://i.imgur.com/PE8Te7rh.jpg\",\"body\":true}"
-    },
-    {
-      "name": "phone 390x6550: render full-screen navigation works",
-      "passed": true,
-      "detail": null
-    },
-    {
-      "name": "phone 390x6550: render full-screen closes",
-      "passed": true,
-      "detail": null
-    },
-    {
-      "name": "phone 390x6550: process rail scrolls",
-      "passed": true,
-      "detail": "0 -> 524"
-    },
-    {
-      "name": "phone 390x6550: external links are exact",
-      "passed": true,
-      "detail": null
-    },
-    {
-      "name": "phone 390x6550: no page errors",
+      "name": "phone 390x6995: no page errors",
       "passed": true,
       "detail": ""
     }
