@@ -1289,8 +1289,9 @@ function buildPage(assetBase) {
 
   .single-book {
     position: relative;
-    width: min(90vw, 380px);
-    height: calc(min(90vw, 380px) * 891 / 630);
+    width: min(100%, 380px);
+    aspect-ratio: 630 / 891;
+    height: auto;
     transform-style: preserve-3d;
     perspective: 1800px;
     filter: drop-shadow(0 36px 48px rgba(0, 0, 0, 0.58));
@@ -1843,6 +1844,8 @@ function buildPage(assetBase) {
   @media (max-width: 700px) {
     :root { --pad: 22px; --section-y: 52px; }
 
+    .wrap { max-width: 390px; }
+
     .hero { min-height: 630px; }
     .hero-frame { inset: 10px; }
     .hero-top { padding-top: 17px; font-size: 8px; letter-spacing: 0.12em; }
@@ -1864,7 +1867,7 @@ function buildPage(assetBase) {
 
     .sec-head { flex-wrap: wrap; gap: 8px; padding-top: 11px; }
     .sec-rule { width: 18px; }
-    .sec-head h2 { font-size: clamp(34px, 10vw, 44px); line-height: 0.92; }
+    .sec-head h2 { font-size: clamp(34px, 10vw, 39px); line-height: 0.92; }
     .sec-note { font-size: 7px; }
     .section-lede { margin-top: 20px; font-size: 13px; }
 

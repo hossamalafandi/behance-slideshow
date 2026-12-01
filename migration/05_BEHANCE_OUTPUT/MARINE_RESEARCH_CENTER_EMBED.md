@@ -2,7 +2,7 @@
 
 Status: **ready for manual copy/paste. Nothing has been published or replaced.**
 Rebuilt 2026-12-01 to mirror the original Google Sites structure and deployed as
-version 37 under the existing deployment ID. This page is independent of the 48
+version 38 under the existing deployment ID. This page is independent of the 48
 slideshow embeds, the 38 TOOLS USED strips, and the other standalone project
 pages.
 
@@ -102,12 +102,13 @@ the page end.
   two-page brochure spread, 16:9 Vimeo film, render stage and tools strip.
 - Phone: a single column; the sketch notes sit below the cards; the brochure
   becomes a single-page book; the render stage and full-screen viewer use the
-  phone images.
+  phone images. The content column is capped at 390 px, so 390–430 px screens
+  share the same height and do not clip the footer.
 
 ## Deployment
 
 The page uses the existing standalone Apps Script deployment under the same
-deployment ID. It is live as version 37:
+deployment ID. It is live as version 38:
 
 ```
 https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec?page=marine-research-center
@@ -152,7 +153,7 @@ the book, the sketch notes, the Vimeo film and the render viewer. Result:
 
 - **Remove the embed only:** delete the iframe block from the Behance project.
 - **Revert the page:** revert the Marine Research Center commit and deploy the
-  previous Apps Script version (version 36) under the same deployment ID. The
+  previous Apps Script version (version 37) under the same deployment ID. The
   other project-page routes, 48 `?slide=`, and 38 `?tools=` routes are
   unaffected.
 - **Keep the other pages:** do not replace or edit the existing embeds.
