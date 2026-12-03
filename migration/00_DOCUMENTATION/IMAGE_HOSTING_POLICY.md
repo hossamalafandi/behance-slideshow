@@ -277,3 +277,26 @@ cross-site blocking headers, so they cannot be loaded inside a Behance iframe:
   slideshows remain governed by sections 1–6.
 - This exception does not authorize copying any other Google Sites image or any
   slideshow image.
+
+## 16. ArchViz App page exception
+
+Date: 2026-12-03. Owner-approved scope: the standalone ArchViz App page served
+at `?page=archviz-app`, and nothing else.
+
+Google Sites serves the hero and nine feature screenshots with cross-site
+blocking headers, so they cannot be loaded inside a Behance iframe:
+
+- 19 optimized JPEG derivatives live in `assets/archviz-app/`: one 1600 px hero
+  and a 1100/768 px pair for each of the nine feature screenshots.
+- They are served through jsDelivr at
+  `https://cdn.jsdelivr.net/gh/hossamalafandi/behance-slideshow@main/assets/archviz-app/`.
+- The feature console loads only the first screenshot and locally preloads the
+  adjacent systems; it does not fetch all nine at once.
+- The demo launcher keeps its original `todecore.systeme.io` destination. The
+  film uses the owner's Vimeo upload (`vimeo.com/1245598883`), not the old
+  Google Drive preview.
+- The five tool logos keep their exact Imgur PNG URLs, including Unreal Engine.
+- No slideshow image was copied, resized, proxied, or rehosted. The 48
+  slideshows remain governed by sections 1–6.
+- This exception does not authorize copying any other Google Sites image or any
+  slideshow image.

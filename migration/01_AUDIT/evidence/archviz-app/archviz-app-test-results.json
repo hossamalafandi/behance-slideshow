@@ -1,0 +1,321 @@
+{
+  "scope": {
+    "page": "?page=archviz-app",
+    "behanceFrames": [
+      "987x3825",
+      "390x3825"
+    ],
+    "features": 8,
+    "featureImages": 9,
+    "tools": 5,
+    "assets": 19
+  },
+  "browser": "Chrome 159.0.8154.33",
+  "checks": 60,
+  "passed": 60,
+  "failed": 0,
+  "blockedImgurRequests": 10,
+  "failures": [],
+  "results": [
+    {
+      "name": "page title is exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has no Google Sites chrome",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has no Drive or YouTube embeds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page carries the owner Vimeo film",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "both overview paragraphs are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "the build note is exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all eight feature titles are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all eight feature notes are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "the original IMAGE GALARY spelling is preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "the original section order is preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has 1 hero, 8 feature tabs and 5 tools",
+      "passed": true,
+      "detail": "5"
+    },
+    {
+      "name": "page has 11 images",
+      "passed": true,
+      "detail": "11"
+    },
+    {
+      "name": "page has 9 feature images in the data model",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all 9 feature images use the right 1100 and 768 assets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "hero uses the 1600 desktop and feature-08 phone sources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all 5 tool logos use the exact Imgur PNGs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "the demo link is exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "the film facade and player URL are present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "the feature console has both navigation controls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page uses no storage, cookies, or messaging",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has no external scripts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page keeps the fixed 3825 px embed height",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page has the phone, tablet and desktop breakpoints",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "page keeps the exact copyright",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all 19 page assets exist on disk",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "preview uses local page assets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: the sandboxed page frame loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: title is exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: frame viewport is 987x3825",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: page fills exactly 3825 px",
+      "passed": true,
+      "detail": "{\"scroll\":[987,3825],\"body\":[987,3825],\"main\":3825}"
+    },
+    {
+      "name": "desktop 987x3825: no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: hero uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: feature stage starts on the main menu",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: eight feature tabs and five tools are present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: five tool logos are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: film poster uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: three demo links point to the launcher",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: all reveals are visible without an inner scroll",
+      "passed": true,
+      "detail": "13/13"
+    },
+    {
+      "name": "desktop 987x3825: the feature console changes systems",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: feature arrows move to the next system",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: feature keyboard navigation works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: the film facade loads the Vimeo player",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: no page errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone 390x3825: the sandboxed page frame loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: title is exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: frame viewport is 390x3825",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: page fills exactly 3825 px",
+      "passed": true,
+      "detail": "{\"scroll\":[390,3825],\"body\":[390,3825],\"main\":3825}"
+    },
+    {
+      "name": "phone 390x3825: no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: hero uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: feature stage starts on the main menu",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: eight feature tabs and five tools are present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: five tool logos are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: film poster uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: three demo links point to the launcher",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: all reveals are visible without an inner scroll",
+      "passed": true,
+      "detail": "13/13"
+    },
+    {
+      "name": "phone 390x3825: the feature console changes systems",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: feature arrows move to the next system",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: feature keyboard navigation works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: the film facade loads the Vimeo player",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: no page errors",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

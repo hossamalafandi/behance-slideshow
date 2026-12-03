@@ -731,7 +731,8 @@ function main() {
     ['college-of-architecture-and-arts', 'CollegeOfArchitectureAndArts'],
     ['african-cafeteria', 'AfricanCafeteria'],
     ['residentia-neighborhood-in-hama-1', 'ResidentiaNeighborhood'],
-    ['marine-research-center', 'MarineResearchCenter']
+    ['marine-research-center', 'MarineResearchCenter'],
+    ['archviz-app', 'ArchVizApp']
   ];
   check('router serves every standalone project page',
     /var PAGE_FILES =/.test(router) &&
@@ -785,6 +786,7 @@ function main() {
     'AFRICAN_CAFETERIA_EMBED.md',
     'RESIDENTIA_NEIGHBORHOOD_EMBED.md',
     'MARINE_RESEARCH_CENTER_EMBED.md',
+    'ARCHVIZ_APP_EMBED.md',
     'README.md',
     'TOOLS_USED_EMBEDS.md',
     'TOOLS_USED_EMBEDS.csv'

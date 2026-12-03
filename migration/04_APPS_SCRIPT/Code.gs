@@ -42,6 +42,10 @@ var PAGE_FILES = {
   'marine-research-center': {
     file: 'MarineResearchCenter',
     title: 'Marine Research Center — Hossam Alafandi'
+  },
+  'archviz-app': {
+    file: 'ArchVizApp',
+    title: 'ArchViz App — TODECORE Experience — Hossam Alafandi'
   }
 };
 

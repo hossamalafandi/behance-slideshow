@@ -32,7 +32,8 @@ const PAGE_PREVIEWS = {
   'african-cafeteria': path.join(PREVIEW_DIR, 'african-cafeteria.html'),
   'residentia-neighborhood-in-hama-1': path.join(PREVIEW_DIR,
     'residentia-neighborhood-in-hama-1.html'),
-  'marine-research-center': path.join(PREVIEW_DIR, 'marine-research-center.html')
+  'marine-research-center': path.join(PREVIEW_DIR, 'marine-research-center.html'),
+  'archviz-app': path.join(PREVIEW_DIR, 'archviz-app.html')
 };
 const PAGE_PREVIEW = PAGE_PREVIEWS['al-rashed'];
 const ASSET_DIR = path.resolve(ROOT, '..', 'assets', 'al-rashed');
@@ -44,6 +45,7 @@ const COLLEGE_ASSET_DIR = path.resolve(ROOT, '..', 'assets',
 const AFRICAN_ASSET_DIR = path.resolve(ROOT, '..', 'assets', 'african-cafeteria');
 const HAMA_ASSET_DIR = path.resolve(ROOT, '..', 'assets', 'residentia-neighborhood');
 const MARINE_ASSET_DIR = path.resolve(ROOT, '..', 'assets', 'marine-research-center');
+const ARCHVIZ_ASSET_DIR = path.resolve(ROOT, '..', 'assets', 'archviz-app');
 const PAGE_CODE = 'al-rashed';
 const ASSET_PREFIX = '/assets/al-rashed/';
 const CELLPHONE_ASSET_PREFIX = '/assets/cellphone-store/';
@@ -53,6 +55,7 @@ const COLLEGE_ASSET_PREFIX = '/assets/college-of-architecture-and-arts/';
 const AFRICAN_ASSET_PREFIX = '/assets/african-cafeteria/';
 const HAMA_ASSET_PREFIX = '/assets/residentia-neighborhood/';
 const MARINE_ASSET_PREFIX = '/assets/marine-research-center/';
+const ARCHVIZ_ASSET_PREFIX = '/assets/archviz-app/';
 const PORT = Number(process.env.PILOT_PORT || 4173);
 
 const IMAGE_TYPES = {
@@ -176,6 +179,11 @@ function createPilotServer() {
       return;
     }
 
+    if (url.pathname.startsWith(ARCHVIZ_ASSET_PREFIX)) {
+      serveAsset(response, url.pathname, ARCHVIZ_ASSET_PREFIX, ARCHVIZ_ASSET_DIR);
+      return;
+    }
+
     // Only the two single-item endpoints exist. Nothing else is routed, so
     // the server can never expose a gallery or a file listing.
     if (url.pathname !== '/exec') {
@@ -261,7 +269,8 @@ module.exports = {
   COLLEGE_ASSET_DIR,
   AFRICAN_ASSET_DIR,
   HAMA_ASSET_DIR,
-  MARINE_ASSET_DIR
+  MARINE_ASSET_DIR,
+  ARCHVIZ_ASSET_DIR
 };
 
 if (require.main === module) {
