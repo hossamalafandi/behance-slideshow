@@ -1,4 +1,4 @@
-# ArchViz App — TODECORE Experience — standalone Behance embed
+﻿# ArchViz App â€” TODECORE Experience â€” standalone Behance embed
 
 Status: **ready for manual copy/paste. Nothing has been published or replaced.**
 Built 2026-12-03 as a new standalone page. This page is independent of the 48
@@ -31,7 +31,7 @@ Keep `width="100%"` and `height="3825"`.
 | DEMO + FILM | A sand `DEMO BUILD` card with `DEMO CAN BE DOWNLOADED HERE` and the launcher button, the Vimeo film facade, and the complete original build note |
 | FEATURES | An interactive eight-system console: main menu, interactive system, real-time navigation, measure mode, advanced photo mode, image gallery, realistic movement and options |
 | TOOLS USED | 3ds Max, Revit, AutoCAD, Unreal Engine, Photoshop |
-| Footer | `© 2025 HOSSAM ALAFANDI. All rights reserved.` |
+| Footer | `Â© 2025 HOSSAM ALAFANDI. All rights reserved.` |
 
 The page has no Google Sites header, logo, navigation, cookie banner, or footer.
 
@@ -80,16 +80,16 @@ served through jsDelivr at
 ## Demo and film
 
 - **Demo launcher:** `https://todecore.systeme.io/c825b03e`
-- **Film:** `https://vimeo.com/1245598883` — the owner's `TDExperience Vid`
-  upload, 05:55, 1280 × 720.
+- **Film:** `https://vimeo.com/1245598883` â€” the owner's `TDExperience Vid`
+  upload, 05:55, 1280 Ã— 720.
 
 The page uses the Vimeo player, not the old Google Drive preview. The facade
 loads it with `autoplay=1` only after the play button is clicked.
 
 ## Layout and height
 
-The embed is **987 × 3825** on the Behance desktop column and **390 × 3825** on
-a phone. Both layouts fill 3825 px on the primary sizes; 320–430 px phones stay
+The embed is **987 Ã— 3825** on the Behance desktop column and **390 Ã— 3825** on
+a phone. Both layouts fill 3825 px on the primary sizes; 320â€“430 px phones stay
 within the same height. There is no large empty space at the page end.
 
 - Desktop: two-column overview and demo/film panels, then the full-width
@@ -124,7 +124,7 @@ node test-archviz-app.js
 ```
 
 `test-archviz-app.js` loads the page inside Behance-like sandboxed frames at
-987×3825 and 390×3825 and checks the exact overview and feature notes, the
+987Ã—3825 and 390Ã—3825 and checks the exact overview and feature notes, the
 eight-system console, Measure Mode's two-image inset, the film facade, demo
 links, five tools, exact height and no horizontal overflow. It stubs remote
 images, Vimeo and fonts. Result: **60/60**.
@@ -137,7 +137,7 @@ node test-live-archviz-app.js https://script.google.com/macros/s/AKfycbzV7OufIj8
 
 It verifies the 19 jsDelivr page assets, the new page route, the unchanged other
 page/slide/tools routes, both Behance-like frames, the feature console and the
-film facade.
+film facade. Result: **71/71**.
 
 ## Rollback
 

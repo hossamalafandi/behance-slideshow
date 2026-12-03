@@ -1,0 +1,377 @@
+{
+  "url": "https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec",
+  "scope": {
+    "page": "?page=archviz-app",
+    "behanceFrames": [
+      "987x3825",
+      "390x3825"
+    ],
+    "features": 8,
+    "featureImages": 9,
+    "tools": 5,
+    "assets": 19
+  },
+  "browser": "Chrome 159.0.8154.33",
+  "checks": 71,
+  "passed": 71,
+  "failed": 0,
+  "blockedImgurRequests": 44,
+  "failures": [],
+  "results": [
+    {
+      "name": "deployment URL matches the shared deployment ID",
+      "passed": true,
+      "detail": "https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec"
+    },
+    {
+      "name": "jsDelivr: hero-1600.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"hero-1600.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":132082}"
+    },
+    {
+      "name": "jsDelivr: feature-01-1100.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-01-1100.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":79182}"
+    },
+    {
+      "name": "jsDelivr: feature-01-768.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-01-768.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":45647}"
+    },
+    {
+      "name": "jsDelivr: feature-02-1100.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-02-1100.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":128301}"
+    },
+    {
+      "name": "jsDelivr: feature-02-768.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-02-768.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":72136}"
+    },
+    {
+      "name": "jsDelivr: feature-03-1100.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-03-1100.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":63524}"
+    },
+    {
+      "name": "jsDelivr: feature-03-768.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-03-768.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":37342}"
+    },
+    {
+      "name": "jsDelivr: feature-04-1100.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-04-1100.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":53933}"
+    },
+    {
+      "name": "jsDelivr: feature-04-768.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-04-768.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":33734}"
+    },
+    {
+      "name": "jsDelivr: feature-05-1100.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-05-1100.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":69777}"
+    },
+    {
+      "name": "jsDelivr: feature-05-768.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-05-768.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":40187}"
+    },
+    {
+      "name": "jsDelivr: feature-06-1100.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-06-1100.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":87162}"
+    },
+    {
+      "name": "jsDelivr: feature-06-768.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-06-768.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":51360}"
+    },
+    {
+      "name": "jsDelivr: feature-07-1100.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-07-1100.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":32301}"
+    },
+    {
+      "name": "jsDelivr: feature-07-768.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-07-768.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":18839}"
+    },
+    {
+      "name": "jsDelivr: feature-08-1100.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-08-1100.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":82050}"
+    },
+    {
+      "name": "jsDelivr: feature-08-768.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-08-768.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":49921}"
+    },
+    {
+      "name": "jsDelivr: feature-09-1100.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-09-1100.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":63537}"
+    },
+    {
+      "name": "jsDelivr: feature-09-768.jpg resolves as a JPEG",
+      "passed": true,
+      "detail": "{\"name\":\"feature-09-768.jpg\",\"status\":200,\"type\":\"image/jpeg\",\"length\":37397}"
+    },
+    {
+      "name": "route: ?page=archviz-app returns the standalone page",
+      "passed": true,
+      "detail": "page"
+    },
+    {
+      "name": "route: page title is exact",
+      "passed": true,
+      "detail": "ArchViz App — TODECORE Experience — Hossam Alafandi"
+    },
+    {
+      "name": "route: page has 8 feature tabs",
+      "passed": true,
+      "detail": "8"
+    },
+    {
+      "name": "route: page has the feature console and film facade",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route: page embeds the Vimeo film and no Drive or YouTube",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route: page has all 19 copied assets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route: page has no Google Sites chrome",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route: ?page=al-rashed still returns its page",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route: ?page=marine-research-center still returns its page",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route: ?slide=P004-S01 still returns its 7-slide page",
+      "passed": true,
+      "detail": "slides / 7"
+    },
+    {
+      "name": "route: ?tools=P004 still returns a logo strip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "route: rejects (no query)",
+      "passed": true,
+      "detail": "neutral"
+    },
+    {
+      "name": "route: rejects ?page=",
+      "passed": true,
+      "detail": "neutral"
+    },
+    {
+      "name": "route: rejects ?page=nope",
+      "passed": true,
+      "detail": "neutral"
+    },
+    {
+      "name": "route: rejects ?page=archviz-app/",
+      "passed": true,
+      "detail": "neutral"
+    },
+    {
+      "name": "route: rejects ?page=archviz-app&page=archviz-app",
+      "passed": true,
+      "detail": "neutral"
+    },
+    {
+      "name": "route: rejects ?page=archviz-app&slide=P004-S01",
+      "passed": true,
+      "detail": "neutral"
+    },
+    {
+      "name": "route: rejects ?slide=P004-S01&page=archviz-app",
+      "passed": true,
+      "detail": "neutral"
+    },
+    {
+      "name": "route: rejects ?page=archviz-app&tools=P004",
+      "passed": true,
+      "detail": "no user-code frame"
+    },
+    {
+      "name": "desktop 987x3825: the live sandboxed page frame loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: title is exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: frame viewport is 987x3825",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: live page fills exactly 3825 px",
+      "passed": true,
+      "detail": "{\"scroll\":[987,3825],\"body\":[987,3825],\"main\":3825}"
+    },
+    {
+      "name": "desktop 987x3825: no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: hero uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: live feature stage starts on the main menu",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: eight feature tabs and five tools are present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: five live tool logos are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: live film poster uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: three demo links point to the launcher",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: all reveals are visible without an inner scroll",
+      "passed": true,
+      "detail": "13/13"
+    },
+    {
+      "name": "desktop 987x3825: the live feature console changes systems",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: live feature arrows move to the next system",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: live film facade loads the Vimeo player",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop 987x3825: no page errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone 390x3825: the live sandboxed page frame loads",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: title is exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: frame viewport is 390x3825",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: live page fills exactly 3825 px",
+      "passed": true,
+      "detail": "{\"scroll\":[390,3825],\"body\":[390,3825],\"main\":3825}"
+    },
+    {
+      "name": "phone 390x3825: no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: hero uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: live feature stage starts on the main menu",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: eight feature tabs and five tools are present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: five live tool logos are exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: live film poster uses the right source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: three demo links point to the launcher",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: all reveals are visible without an inner scroll",
+      "passed": true,
+      "detail": "13/13"
+    },
+    {
+      "name": "phone 390x3825: the live feature console changes systems",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: live feature arrows move to the next system",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: live film facade loads the Vimeo player",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "phone 390x3825: no page errors",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

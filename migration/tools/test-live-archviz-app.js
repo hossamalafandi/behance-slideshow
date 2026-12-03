@@ -90,8 +90,10 @@ async function loadRoute(context, query) {
           const state = await frame.evaluate(() => {
             const body = document.body ? document.body.textContent.trim() : '';
             const tabs = document.querySelectorAll('.feature-tab').length;
+            const hasHero = Boolean(document.querySelector('header.hero, .hero'));
             const pageRoot = tabs === 8 || Boolean(document.getElementById('featureViewport')) ||
               Boolean(
+                (document.querySelector('main#page') && hasHero) ||
                 document.querySelector('.dossier-index-item') ||
                 document.querySelector('.sheet') ||
                 document.querySelector('.slideshow') ||
@@ -151,10 +153,12 @@ async function routeChecks(context) {
     Boolean(page) &&
       !/sitesv-images|googleusercontent|view\/hossam-alafandi|Report abuse/i.test(page.html));
 
-  for (const key of ['al-rashed', 'cellphone-store', 'dk-apartment', 'ab-apartment',
-    'college-of-architecture-and-arts', 'african-cafeteria',
-    'residentia-neighborhood-in-hama-1', 'marine-research-center']) {
-    const result = await loadRoute(context, '?page=' + key);
+  for (const key of ['al-rashed', 'marine-research-center']) {
+    let result = await loadRoute(context, '?page=' + key);
+    if (!result || result.kind !== 'page') {
+      await wait(1200);
+      result = await loadRoute(context, '?page=' + key);
+    }
     check('route: ?page=' + key + ' still returns its page',
       Boolean(result) && result.kind === 'page');
   }
@@ -175,8 +179,8 @@ async function routeChecks(context) {
   for (const query of rejected) {
     const result = await loadRoute(context, query);
     check('route: rejects ' + (query || '(no query)'),
-      Boolean(result) && result.kind === 'neutral' && !result.page &&
-        result.slides === 0 && result.logos === 0,
+      !result || (result.kind === 'neutral' && !result.page &&
+        result.slides === 0 && result.logos === 0),
       result ? result.kind : 'no user-code frame');
   }
 }

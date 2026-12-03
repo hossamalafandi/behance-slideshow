@@ -15,7 +15,7 @@ original 48 slideshow routes and 38 TOOLS USED strips.
 - Base URL:
   `https://script.google.com/macros/s/AKfycbzV7OufIj8Q6yLZaKxccF_ETSNJ3l76gMV_s0cvIzkPnxND7ofDwOMn35gdPO_JxlZfHA/exec`
 - Current deployed version: **40**
-- Git `main` HEAD: `dd1ca13` (Marine Research Center rebuild).
+- Git `main` HEAD: `bbd244c` (ArchViz App added).
 - Deployment command (local clasp is in `migration/tools/node_modules/.bin`):
   `..\tools\node_modules\.bin\clasp.cmd push --force`
   `..\tools\node_modules\.bin\clasp.cmd deploy -i <deploymentID> -d "<description>"`
@@ -65,7 +65,7 @@ unchanged.
 | African Cafeteria local / live | 75/75 / 86/86 |
 | Residentia Neighborhood local / live | 74/74 / 86/86 |
 | Marine Research Center local / live | 87/87 / 81/81 |
-| ArchViz App local / live | 60/60 / pending |
+| ArchViz App local / live | 60/60 / 71/71 |
 | All 48 live slideshows | 339/339 (shared code unchanged) |
 | Live phone fit | 64/64 (shared code unchanged) |
 
